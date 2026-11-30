@@ -7,7 +7,6 @@
       "claude-fable-5.1",
       "claude-fable-5",
       "claude-opus-5.5",
-      "claude-opus-5",
       "claude-opus-4.8",
       "claude-opus-4.8-fast",
       "claude-sonnet-4.6",
@@ -21,10 +20,13 @@
       "gpt-6-luna",
       "gpt-6-astra",
       "gpt-5.6-sol",
-      "gpt-5.6-terra",
       "gpt-5.6-luna",
       "gpt-5.3-codex",
+      "mai-code-2",
+      "mai-code-2-flash",
       "mai-code-1.1-flash",
+      "gemini-4-neon",
+      "gemini-4-hydrogen",
       "gemini-4-carbon",
       "gemini-4-argon",
       "gemini-3.8-flash",
@@ -36,7 +38,7 @@
     "verified": true
   },
   "lifecycle": {
-    "fetchedAtUtc": "2026-11-20T09:13:59.1053275Z",
+    "fetchedAtUtc": "2026-11-30T08:31:24.4740231Z",
     "models": {
       "Claude Opus 4": {
         "exceptionNotes": [],
@@ -310,10 +312,10 @@
     "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
     "status": "ok"
   },
-  "observedAtUtc": "2026-11-20T09:13:58.416Z",
+  "observedAtUtc": "2026-11-30T08:31:23.679Z",
   "runtime": {
     "authenticated": true,
-    "fetchedAtUtc": "2026-11-20T09:13:58.416Z",
+    "fetchedAtUtc": "2026-11-30T08:31:23.679Z",
     "models": [
       {
         "id": "auto",
