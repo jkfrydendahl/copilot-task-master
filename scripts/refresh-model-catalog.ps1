@@ -58,8 +58,8 @@ function Update-DiscoverySdk {
 function Update-LocalModelDiscovery {
     param(
         [string]$RepoRoot=(Split-Path $PSScriptRoot -Parent),
-        [scriptblock]$RuntimeProbe={Get-RuntimeModelCatalog},
-        [scriptblock]$HelpProbe={Get-ModelAvailability},
+        [scriptblock]$RuntimeProbe={param($CliPath) Get-RuntimeModelCatalog -CliPath $CliPath},
+        [scriptblock]$HelpProbe={param($CliPath) Get-ModelAvailability -CliPath $CliPath},
         [scriptblock]$LifecycleProbe={Get-ModelLifecycleData},
         [datetime]$NowUtc=[datetime]::UtcNow,
         [scriptblock]$SdkRegistryProbe={param($Root)
@@ -70,12 +70,13 @@ function Update-LocalModelDiscovery {
     $policy=Get-ModelPolicyConfig (Join-Path $RepoRoot "config\model-policy.json")
     try { Update-DiscoverySdk $RepoRoot $SdkRegistryProbe $SdkPackageCommand }
     catch { throw "SDK maintenance failed; discovery was not published and the previous snapshot was not overwritten. Dependency changes, if any, were not rolled back. $($_.Exception.Message)" }
-    $runtime=& $RuntimeProbe
+    $cliPath=Get-LocalCopilotRuntimePath
+    $runtime=& $RuntimeProbe $cliPath
     foreach($warning in @(Get-ObjectMemberValue $runtime "metadataWarnings" | Where-Object {$_ -is [string]})){Write-Warning $warning}
     if((Get-ObjectMemberValue $runtime "status") -ne "ok" -or (Get-ObjectMemberValue $runtime "authenticated") -ne $true){
         throw "Runtime metadata preflight failed; discovery was not published and the previous snapshot was not overwritten. $((Get-ObjectMemberValue $runtime 'message'))"
     }
-    $help=& $HelpProbe
+    $help=& $HelpProbe $cliPath
     $lifecycle=& $LifecycleProbe
     if((Get-ObjectMemberValue $lifecycle "status") -ne "ok"){
         throw "Official retirement discovery failed; previous snapshot was not overwritten. $((Get-ObjectMemberValue $lifecycle 'message'))"

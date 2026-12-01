@@ -14,12 +14,12 @@ function Get-LocalCopilotRuntimePath {
 }
 
 function Get-RuntimeModelCatalog {
+    param([string]$CliPath=(Get-LocalCopilotRuntimePath))
     if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
         return @{status="unavailable";authenticated=$false;models=@();message="Node.js unavailable; install dependencies with npm ci."}
     }
     $arguments = @((Join-Path $PSScriptRoot "get-runtime-models.mjs"))
-    $cliPath = Get-LocalCopilotRuntimePath
-    if (-not [string]::IsNullOrWhiteSpace($cliPath)) { $arguments += @("--cli-path",$cliPath) }
+    if (-not [string]::IsNullOrWhiteSpace($CliPath)) { $arguments += @("--cli-path",$CliPath) }
     $output = @(& node @arguments 2>&1)
     try { $result = ConvertFrom-JsonAsHashtableCompat ($output -join "`n") }
     catch [System.ArgumentException] {

@@ -243,6 +243,16 @@ function Invoke-TaskProfileReview {
                     nextAction="Refresh discovery locally using your authenticated installed CLI, then review and commit/push the sanitized snapshot before rerunning Profile review. Force cannot bypass unverified availability."}
                 continue
             }
+            $incompleteCodes=@("capabilities_missing","capabilities_stale","vision_unknown","pricing_missing","pricing_stale","pricing_invalid")
+            $incompleteAdmissibility=@(foreach($verdict in $result.verdicts){
+                if($verdict.reasonCodes.Count -and -not @($verdict.reasonCodes | Where-Object {$_ -notin $incompleteCodes}).Count){
+                    "$($verdict.modelId)/$($verdict.effort)/$($verdict.context): $($verdict.reasonCodes -join ', ')"
+                }
+            })
+            if($incompleteAdmissibility.Count){
+                [pscustomobject]@{stage="Model admissibility";subject=$result.key;reason=($incompleteAdmissibility -join "; ");
+                    nextAction="Refresh authenticated runtime capabilities and current pricing to resolve the listed missing, unknown or stale facts, then rerun Profile review. Explicit denials, unsupported configurations and hard budget exclusions remain excluded; force cannot bypass eligibility."}
+            }
             $q=Get-ObjectMemberValue $result.selection "qualification"
             if($null -eq $q -or -not $q.enabled -or -not @($result.verdicts | Where-Object admissible).Count){continue}
             $missing=@($q.candidates | ForEach-Object {$_.checks} |

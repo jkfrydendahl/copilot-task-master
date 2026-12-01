@@ -137,6 +137,37 @@ Run-Test "Runtime discovery prefers the installed CLI and honors explicit overri
     Assert-True ((Get-LocalCopilotRuntimePath -ExplicitPath "C:\Override\copilot.exe" -InstalledCommand $installed) -ceq "C:\Override\copilot.exe") "Explicit runtime override ignored"
     Assert-True ($null -eq (Get-LocalCopilotRuntimePath -ExplicitPath "" -InstalledCommand $null)) "Missing installation manufactured a runtime path"
 }
+Run-Test "Refresh pins runtime and help to one selected CLI without cross-installation fallback" {
+    $root=Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString("N"))
+    New-Item -ItemType Directory (Join-Path $root "config") -Force | Out-Null
+    $previousPath=$env:COPILOT_CLI_PATH
+    try{
+        Copy-Item (Join-Path $PSScriptRoot "..\config\model-policy.json") (Join-Path $root "config")
+        Set-DiscoverySdkFixture $root
+        $selected=Join-Path $root "selected-cli.ps1"
+        $other=Join-Path $root "other-cli.ps1"
+        Set-Content $other 'Write-Output ''"gpt-other-installation"''; exit 0'
+        $ghCalls=[Collections.Generic.List[string]]::new()
+        function gh {$ghCalls.Add("gh"); '"gpt-other-installation"'}
+        $f=New-OnboardingFixture
+        foreach($helpAvailable in @($true,$false)){
+            Set-Content $selected $(if($helpAvailable){'Write-Output ''"gpt-selected-installation"''; exit 0'}else{'exit 1'})
+            $env:COPILOT_CLI_PATH=$selected
+            $snapshot=Update-LocalModelDiscovery -RepoRoot $root @fixtureSdkIo -RuntimeProbe {
+                param($CliPath)
+                Assert-True ($CliPath -ceq $selected) "Refresh did not pass the selected CLI to runtime discovery"
+                $env:COPILOT_CLI_PATH=$other
+                $f.RuntimeCatalog
+            } -LifecycleProbe {$f.Availability.lifecycle} -NowUtc $now
+            Assert-True ($snapshot.availability.verified -eq $helpAvailable) "Help availability was verified through another installation"
+            Assert-True (($snapshot.availability.models -contains "gpt-selected-installation") -eq $helpAvailable) "Help discovery ignored the pinned selected CLI"
+            Assert-True ($snapshot.availability.models -notcontains "gpt-other-installation" -and $ghCalls.Count -eq 0) "Selected CLI failure fell back to another installation"
+        }
+    }finally{
+        $env:COPILOT_CLI_PATH=$previousPath
+        Remove-DiscoveryFixture $root
+    }
+}
 Run-Test "Official retirement parsing preserves row headers, dates and scoped exceptions" {
     $html=Get-Content (Join-Path $PSScriptRoot "fixtures\model-discovery\github-retirements.html") -Raw
     $models=ConvertFrom-GitHubModelLifecycleHtml $html
@@ -448,6 +479,41 @@ Run-Test "Profile review exposes unknown onboarding and incomplete qualification
             $report=Get-Content (Join-Path $root "reports\task-profile-review.md") -Raw
             Assert-True ($report.Contains("## Needs attention") -and $report.Contains("Next action") -and $report.Contains("retained, not certified")) "Report lacks actionable incomplete-assessment status"
             Assert-True ((Get-Content $profiles -Raw) -ceq $before) "Reporting changed profile selection or force bypassed missing evidence"
+        }finally{Remove-DiscoveryFixture $root}
+    }
+}
+Run-Test "Profile review reports unknown vision even with no admissible candidates but keeps explicit exclusions distinct" {
+    foreach($case in @("unknown","unsupported","disabled","over-budget")){
+        $root=Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString("N"))
+        foreach($dir in @("config","data","reports")){New-Item -ItemType Directory (Join-Path $root $dir) -Force | Out-Null}
+        try{
+            $f=New-OnboardingFixture
+            $vision=if($case -eq "unsupported"){$false}else{$null}
+            $f.CapabilityCatalog.models.old.vision=$vision
+            $f.RuntimeCatalog.models[0].vision=$vision
+            if($case -eq "disabled"){
+                $f.RuntimeCatalog.models[0].policyState="disabled"
+                $f.RuntimeCatalog.models+=@{id="old";name="Old";policyState="disabled"}
+            }
+            if($case -eq "over-budget"){$f.PricingFetch.content=$f.PricingFetch.content.Replace('$1','$10').Replace('$5','$50').Replace('$0.5','$10').Replace('$2.5','$50')}
+            Copy-Item (Join-Path $PSScriptRoot "..\config\model-policy.json") (Join-Path $root "config")
+            Write-ModelJsonAtomic (Join-Path $root "config\model-capabilities.json") $f.CapabilityCatalog
+            Write-ModelJsonAtomic (Join-Path $root "config\model-ranking-aliases.json") $f.AliasConfig
+            Write-ModelJsonAtomic (Join-Path $root "config\model-pricing-aliases.json") $f.PricingAliasConfig
+            $profiles=Join-Path $root "task-profiles.json"
+            Write-ModelJsonAtomic $profiles @(@{key="visual-ui";model="old";effort="high";context="default"})
+            $before=Get-Content $profiles -Raw
+            Write-ModelJsonAtomic (Join-Path $root "data\model-discovery-snapshot.json") (New-ModelDiscoverySnapshot $f.Availability $f.RuntimeCatalog)
+            $review=Invoke-TaskProfileReview -RepoRoot $root -RequireFreshDiscovery `
+                -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -ForceImmediateApply -NowUtc $now
+            $attention=@($review.needsAttention | Where-Object {$_.stage -eq "Model admissibility" -and $_.subject -eq "visual-ui"})
+            Assert-True ($attention.Count -eq $(if($case -eq "unknown"){1}else{0})) "$case vision evidence was omitted or conflated with an explicit exclusion"
+            if($case -eq "unknown"){
+                Assert-True ($attention[0].reason.Contains("vision_unknown") -and $attention[0].nextAction.Contains("Refresh")) "Missing capability evidence has no actionable reason"
+                $report=Get-Content (Join-Path $root "reports\task-profile-review.md") -Raw
+                Assert-True ($report.Contains("Model admissibility") -and $report.Contains("vision_unknown")) "Profile-scoped unknown vision was omitted from Needs attention"
+            }
+            Assert-True ((Get-Content $profiles -Raw) -ceq $before) "Reporting bypassed eligibility or changed profiles"
         }finally{Remove-DiscoveryFixture $root}
     }
 }
