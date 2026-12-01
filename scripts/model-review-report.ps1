@@ -124,7 +124,14 @@ function Get-RoleQualificationReportLines {
     $status = if ($null -ne $recovery -and -not $recovery.roleQualified) { "not_qualified" } else { $qualification.status }
     $lines = [System.Collections.Generic.List[string]]::new()
     $lines.Add("")
-    $lines.Add("**Role qualification:** $status. Every required dimension must pass independently; then the cheapest qualified configuration wins. At least $($qualification.minimumModels) distinct eligible models are required per comparison, not per surviving intersection.")
+    $lines.Add("**Role qualification:** $status (recommendation pool, not automatic certification of the applied/current configuration). Every required dimension must pass independently; then the cheapest qualified configuration wins. At least $($qualification.minimumModels) distinct eligible models are required per comparison, not per surviving intersection.")
+    $finalQualification=Get-ObjectMemberValue $Result "finalRoleQualification"
+    if($null -ne $finalQualification){
+        $lines.Add("**Applied/current configuration qualification:** $finalQualification.")
+        if($qualification.status -eq "qualified" -and $finalQualification -ne "qualified" -and -not $Result.resolution.applied){
+            $lines.Add("**Current configuration retained, not certified:** the recommendation pool is qualified, but the retained configuration has not passed every required check.")
+        }
+    }
     $lines.Add("References are fixed before intersecting dimensions. Missing evidence is not zero or a pass; no cross-benchmark or cross-effort score substitution. These are proxy-based policy tolerances, not statistical equivalence or direct task-success measurements.")
     $lines.Add("")
     $lines.Add("| Required dimension | Selected metric | Comparison models | Reference configuration | Reference score | Allowed gap | Minimum score | Cached | Results published |")
@@ -356,12 +363,23 @@ function Get-TaskProfileReviewReport {
         $Availability,
         [datetime]$NowUtc,
         [bool]$Forced,
-        $Onboarding = $null
+        $Onboarding = $null,
+        [object[]]$NeedsAttention = @()
     )
     $lines = [System.Collections.Generic.List[string]]::new()
     $lines.Add("# Monthly task profile review ($($NowUtc.ToString('yyyy-MM-dd')))")
     $lines.Add("")
     $lines.Add("Availability: **$($Availability.verified)** ($(Format-ModelReportValue $Availability.source)); manual confirmation override: **$Forced**.")
+    if($NeedsAttention.Count){
+        $lines.Add("")
+        $lines.Add("## Needs attention")
+        $lines.Add("")
+        $lines.Add("Incomplete assessments are not findings that no better model exists. Explicit exclusions and fully evaluated losing configurations are distinct; no selection requirement is relaxed.")
+        $lines.Add("")
+        $lines.Add("| Blocking stage | Model / profile | Reason | Next action |")
+        $lines.Add("|---|---|---|---|")
+        foreach($entry in $NeedsAttention){$lines.Add((Format-ModelReportRow @($entry.stage,$entry.subject,$entry.reason,$entry.nextAction)))}
+    }
     if ($null -ne $Onboarding) {
         $lines.Add("")
         $lines.Add("## Model discovery and onboarding")

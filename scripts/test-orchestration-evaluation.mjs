@@ -185,7 +185,7 @@ test("The runner isolates tools, checks actual model settings and records tool r
                     modelId: "candidate", reasoningEffort: "high", contextTier: "default",
                 }) } },
                 sendAndWait: async () => {
-                    await options.tools.find(tool => tool.name === "view").handler({ path: "AGENTS.md" });
+                    await options.tools.definitions.find(tool => tool.name === "view").handler({ path: "AGENTS.md" });
                     return { data: { content: "Routing: inline - Small task.\nOK" } };
                 },
                 disconnect: async () => { disconnected = true; },
@@ -201,11 +201,13 @@ test("The runner isolates tools, checks actual model settings and records tool r
     assert.equal(result.status, "complete");
     assert.equal(result.turns[0].grade.passed, true);
     assert.equal(result.turns[0].calls[0].args.path, "AGENTS.md");
-    assert.equal(config.skipCustomInstructions, true);
-    assert.deepEqual(config.availableTools, ["custom:view", "custom:task", "custom:powershell"]);
-    assert.equal((await config.onPermissionRequest({})).kind, "reject");
-    assert.equal((await config.onPermissionRequest({ kind: "custom-tool", toolName: "view" })).kind, "approve-once");
-    assert.equal((await config.onPermissionRequest({ kind: "read", path: "AGENTS.md" })).kind, "reject");
+    assert.equal(config.instructions.skipCustomInstructions, true);
+    assert.equal(config.skills.enabled, false);
+    assert.equal(config.hooks.enableRepositoryHooks, false);
+    assert.deepEqual(config.tools.availableTools, ["custom:view", "custom:task", "custom:powershell"]);
+    assert.equal((await config.permissions.onRequest({})).kind, "reject");
+    assert.equal((await config.permissions.onRequest({ kind: "custom-tool", toolName: "view" })).kind, "approve-once");
+    assert.equal((await config.permissions.onRequest({ kind: "read", path: "AGENTS.md" })).kind, "reject");
     assert.equal(disconnected, true);
 });
 
@@ -224,10 +226,10 @@ test("Runtime failures invalidate a conversation, abort inference and release it
                     sends++;
                     if (failure === "timeout") throw new Error("Timed out");
                     if (failure === "empty") return undefined;
-                    if (failure === "permission") config.onPermissionRequest({ kind: "shell" });
-                    if (failure === "session") config.onEvent({ type: "session.error", data: { message: "runtime failed" } });
-                    if (failure === "model") config.onEvent({ type: "session.model_change", data: { newModel: "wrong-model" } });
-                    if (failure === "usage") config.onEvent({ type: "assistant.usage", data: { model: "wrong-model" } });
+                    if (failure === "permission") config.permissions.onRequest({ kind: "shell" });
+                    if (failure === "session") config.events.onEvent({ type: "session.error", data: { message: "runtime failed" } });
+                    if (failure === "model") config.events.onEvent({ type: "session.model_change", data: { newModel: "wrong-model" } });
+                    if (failure === "usage") config.events.onEvent({ type: "assistant.usage", data: { model: "wrong-model" } });
                     return { data: { content: "Routing: inline - Small task." } };
                 },
                 abort: async () => { aborted = true; },

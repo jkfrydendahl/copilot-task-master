@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve, win32 } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { getRuntimeClientOptions, getRuntimeToolSupport } from "./get-runtime-models.mjs";
 
 const pathKey = path => win32.normalize(path).toLowerCase();
 
@@ -98,21 +99,23 @@ export async function runConversation(client, options) {
     ];
     try {
         session = await client.createSession({
-            model: options.model, reasoningEffort: options.effort, contextTier: options.context,
+            model: options.model,
+            inference: { reasoningEffort: options.effort, contextTier: options.context },
             systemMessage: { mode: "append", content: options.systemMessage },
-            tools, availableTools: tools.map(tool => `custom:${tool.name}`),
-            skipCustomInstructions: true, enableConfigDiscovery: false, enableSkills: false,
-            enableHostGitOperations: false, enableFileHooks: false, enableSessionStore: false,
-            skipEmbeddingRetrieval: true, embeddingCacheStorage: "in-memory",
-            mcpServers: {}, customAgents: [], remoteSession: "off",
-            onPermissionRequest: request => {
+            tools: { definitions: tools, availableTools: tools.map(tool => `custom:${tool.name}`) },
+            instructions: { skipCustomInstructions: true }, enableConfigDiscovery: false,
+            skills: { enabled: false }, git: { enableHostGitOperations: false },
+            hooks: { enableRepositoryHooks: false },
+            state: { enableCrossSessionStore: false, skipEmbeddingRetrieval: true, embeddingCacheStorage: "in-memory" },
+            mcp: { servers: {} }, agents: { definitions: [] },
+            permissions: { onRequest: request => {
                 if (request.kind === "custom-tool" && tools.some(tool => tool.name === request.toolName)) {
                     return { kind: "approve-once" };
                 }
                 result.errors.push(`Unexpected host permission request: ${request.kind ?? "unknown"}`);
                 return { kind: "reject", feedback: "Only fixture-backed custom tools are authorized." };
-            },
-            onEvent: event => {
+            } },
+            events: { onEvent: event => {
                 if (event.type === "session.error") result.errors.push(errorText(event.data.message));
                 if (event.type === "session.model_change") result.errors.push(`Unexpected model change: ${event.data.newModel}`);
                 if (event.type === "assistant.usage") {
@@ -123,7 +126,7 @@ export async function runConversation(client, options) {
                     });
                     if (event.data.model !== options.model) result.errors.push(`Unexpected inference model: ${event.data.model}`);
                 }
-            },
+            } },
         });
         for (const scenario of options.scenarios) {
             calls = [];
@@ -379,12 +382,11 @@ async function main() {
         return;
     }
     const workbench = await loadWorkbench(root);
-    const { CopilotClient } = await import("@github/copilot-sdk");
-    const client = new CopilotClient({
-        mode: "copilot-cli", logLevel: "none", workingDirectory: root,
-        baseDirectory: join(process.env.USERPROFILE, ".copilot"),
-        env: { ...process.env, COPILOT_CLI_PATH: options.cliPath },
-    });
+    const { CopilotClient } = await import("@microsoft/copilot-sdk");
+    const clientOptions = getRuntimeClientOptions(["--cli-path", options.cliPath]);
+    clientOptions.runtime.workingDirectory = root;
+    clientOptions.runtime.baseDirectory = join(process.env.USERPROFILE, ".copilot");
+    const client = new CopilotClient(clientOptions);
     const report = {
         schemaVersion: 1, suite: "orchestration-routing-v1", scoringVersion: 2, status: "running",
         generatedAtUtc: new Date().toISOString(),
@@ -401,10 +403,10 @@ async function main() {
         await client.start();
         if (!(await client.getAuthStatus()).isAuthenticated) throw new Error("Authenticated local Copilot runtime required.");
         report.runtimeVersion = (await client.getStatus()).version;
-        const catalog = await client.listModels();
+        const { models: catalog } = await client.rpc.models.list({});
         for (const model of options.models) {
             const entry = catalog.find(row => row.id === model);
-            if (!entry || entry.policy?.state === "disabled" || entry.capabilities?.supports?.tool_calls !== true ||
+            if (!entry || entry.policy?.state === "disabled" || getRuntimeToolSupport(entry) !== true ||
                 !entry.supportedReasoningEfforts?.includes("high")) {
                 throw new Error(`Model is unavailable or does not verify high-effort tool use: ${model}`);
             }

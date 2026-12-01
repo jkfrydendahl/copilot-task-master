@@ -27,7 +27,7 @@ function New-ModelDiscoverySnapshot {
     $models = @(foreach ($model in @(Get-ObjectMemberValue $RuntimeCatalog "models")) {
         $clean = @{}
         foreach ($field in @("id","name","vision","toolCalls","reasoningEffort","maxContextTokens",
-            "supportedReasoningEfforts","supportedContextTiers","policyState")) {
+            "supportedReasoningEfforts","supportedContextTiers","policyState","tokenPriceUnit")) {
             if (-not (Test-ObjectMember $model $field)) { continue }
             $value=$model.$field
             $valid=if($null -eq $value){$true}
@@ -35,6 +35,7 @@ function New-ModelDiscoverySnapshot {
                     $value -is [array] -and -not @($value | Where-Object {$_ -isnot [string]}).Count
                 }elseif($field -in @("vision","toolCalls","reasoningEffort")){$value -is [bool]}
                 elseif($field -eq "maxContextTokens"){Test-ModelScore $value 0 ([double]::MaxValue)}
+                elseif($field -eq "tokenPriceUnit"){$value -in @("ai_credits","nano_aiu")}
                 else{$value -is [string]}
             if($valid){$clean[$field]=$value}
         }
@@ -65,6 +66,7 @@ function New-ModelDiscoverySnapshot {
             authenticated=(Get-ObjectMemberValue $RuntimeCatalog "authenticated")
             source="copilot-sdk models.list; captured locally"
             runtimeVersion=$(if((Get-ObjectMemberValue $RuntimeCatalog "runtimeVersion") -is [string]){$RuntimeCatalog.runtimeVersion}else{$null})
+            sdkVersion=$(if((Get-ObjectMemberValue $RuntimeCatalog "sdkVersion") -match '^\d+\.\d+\.\d+$'){$RuntimeCatalog.sdkVersion}else{$null})
             fetchedAtUtc=(Get-ObjectMemberValue $RuntimeCatalog "fetchedAtUtc")
             models=$models
         }

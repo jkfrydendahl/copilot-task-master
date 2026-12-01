@@ -261,6 +261,7 @@ function Resolve-ModelOnboarding {
         if ($null -eq $after.benchmarks) { $reasons.Add("benchmark_aliases_missing; structured agent evidence is resolved separately") }
         $rows.Add(@{model=$id;runtimeListed=($null -ne $record);helpListed=($Availability.verified -and $id -in $Availability.models);lifecycle=$lifecycle;
             status=$(if ($id -in $blocked -or $null -eq $after.capability) { "blocked" } elseif ($reasons.Count) { "partial" } else { "ready_for_comparison" })
+            needsAttention=($id -notin $blocked -and @($reasons | Where-Object {$_ -notmatch '^retirement_(scheduled|scope)'}).Count -gt 0)
             reasons=@($reasons)})
     }
     foreach ($name in @($prices.Keys | Where-Object { $_ -notin $pricingAliases.aliases.Values } | Sort-Object)) {

@@ -2,7 +2,7 @@
   "name": "copilot-task-master",
   "private": true,
   "dependencies": {
-    "@github/copilot-sdk": "1.0.14"
+    "@microsoft/copilot-sdk": "2.0.5"
   },
   "engines": {
     "node": ">=22.12.0"

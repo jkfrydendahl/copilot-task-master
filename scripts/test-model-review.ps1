@@ -381,6 +381,11 @@ Run-Test "Nine-role offline review writes the measured Xhigh pair and preserves 
         $options=@{RepoRoot=$root;Availability=@{models=@("gpt-one","gpt-two");verified=$true;source="fixture"};Sources=$sources;FetchPricing=$fetch;NowUtc=[datetime]"2026-09-22Z"}
         $first=Invoke-TaskProfileReview @options
         Assert-True ($first.results.Count -eq 9 -and @($first.results | Where-Object { $_.resolution.state.pending.count -eq 1 }).Count -eq 9) "Not all role contracts reached pending"
+        $quick=$first.results | Where-Object key -eq "quick"
+        Assert-True (@($quick.selection.qualification.candidates | Where-Object {$_.model -eq "gpt-two" -and $_.effort -eq "high" -and $_.qualified}).Count -eq 1 -and
+            $quick.selection.winner.effort -eq "xhigh" -and @($first.needsAttention | Where-Object {$_.stage -eq "Role qualification" -and $_.subject -eq "quick"}).Count -eq 0) "A complete comparison or fully qualified losing configuration was mislabeled as missing evidence"
+        Assert-True ($quick.finalRoleQualification -eq "not_qualified" -and
+            (Get-Content (Join-Path $root "reports\task-profile-review.md") -Raw).Contains("retained, not certified")) "A qualified recommendation falsely certified the retained incumbent"
         foreach($row in $componentModels.Values) { $row.lcr=0.99 }
         $sources.artificialAnalysisComponents.sourceVersion="unrelated-page-change"
         $same=Invoke-TaskProfileReview @options
@@ -413,6 +418,8 @@ Run-Test "Nine-role offline review writes the measured Xhigh pair and preserves 
         $orchestrator=$outage.results | Where-Object key -eq orchestrator
         Assert-True ($mechanical.resolution.status -eq "retained_cached_evidence" -and $mechanical.finalModel -eq "gpt-two") "General coding replaced required workflow evidence"
         Assert-True (-not $orchestrator.resolution.applied -and $orchestrator.resolution.status -eq "retained_cached_evidence") "Cached workflow evidence authorized promotion"
+        Assert-True ($orchestrator.finalRoleQualification -eq "incomplete" -and
+            @($outage.needsAttention | Where-Object {$_.stage -eq "Role qualification" -and $_.subject -eq "orchestrator" -and $_.reason -match "cached"}).Count -eq 1) "Cached required evidence was presented as fresh certification without an actionable outcome"
         Assert-True ($outage.snapshot.sources.artificialAnalysisComponents.status -eq "cached" -and
             $outage.snapshot.sources.artificialAnalysisComponents.models["gpt-two-high"].automationBench -eq 0.91) "Malformed observation overwrote good component cache"
         $agentCache=$outage.snapshot.sources.artificialAnalysisCodingAgents
