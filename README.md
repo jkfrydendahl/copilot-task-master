@@ -149,11 +149,15 @@ node .\scripts\evaluate-orchestration.mjs `
 ```
 
 Use your actual CLI executable path. The SDK's bundled runtime can differ from the
-installed CLI; the report records the runtime queried and verifies actual
+installed CLI; the runner explicitly spawns your selected installed CLI with no
+bundled-runtime fallback. The report records the runtime queried and verifies actual
 model/effort/context before every turn. Candidates run at `high` / `default`, with
 rotated order and three fresh six-turn conversations each. A run with runtime errors,
 unexpected host access or configuration mismatches is invalid, not a zero score.
 This command consumes inference credits; `test-all.ps1` runs only offline harness tests.
+The v2 SDK exposes no public replacement for the old `remoteSession: "off"` option.
+The runner restricts advertised tools and rejects permission requests; these are
+harness controls, not OS-level isolation or a guarantee about runtime session storage.
 
 The six turns cover scoped instructions/untrusted data, architecture, approved bulk
 formatting, ordinary review, visual assessment, and returning to a tiny inline task.
@@ -272,11 +276,14 @@ The process is **refresh models locally using your own credentials, commit and p
 On your local machine, with Node.js 22.12+ and your CLI authenticated using your own account:
 
 ```powershell
-npm ci
 .\scripts\refresh-model-catalog.ps1
 ```
 
-Review `data/model-discovery-snapshot.json`, commit and push that file using your normal Git workflow, then run **Monthly task profile review** from GitHub Actions on the branch containing the metadata. The refresh command does not stage, commit or push anything. It only exports allowlisted model metadata, never credentials or account identity, and runs no inference. A failed local refresh does not overwrite a previously valid snapshot. Discovery prefers the installed CLI executable; `COPILOT_CLI_PATH` explicitly overrides that choice. If no CLI executable is installed, the SDK's bundled runtime is used. The snapshot records the runtime version actually queried, not the SDK package version.
+Each explicit local refresh resolves the latest stable official SDK, including major releases, and synchronizes its exact manifest version, lockfile and installed package before preflight. Previews are rejected. Current installations receive an engine-strict dry run rather than a reinstall; package lifecycle scripts are not executed. This maintenance never runs on launcher startup, profile selection, advisory evaluation or CI review. CI installs only committed locked dependencies with `npm ci`.
+
+Review the dependency changes and `data/model-discovery-snapshot.json`, then commit and push them using your normal Git workflow before running **Monthly task profile review** on that branch. Refresh never stages, commits, pushes or creates tracker items. If an SDK update succeeds but later discovery fails, dependency changes stay visible, are not rolled back, and the old snapshot remains unchanged. Resolve the reported compatibility/authentication/source failure and rerun refresh; do not treat an unchanged old snapshot as newly verified.
+
+Discovery only exports allowlisted model metadata, never credentials or account identity, and runs no inference. A failed local refresh does not overwrite or redate a previously valid snapshot. Discovery requires an installed CLI executable; `COPILOT_CLI_PATH` explicitly overrides that choice. Runtime and help discovery use the same selected executable; help failure does not switch to another installation through PATH or `gh copilot`. There is no bundled-runtime fallback or CLI auto-update. The successor `@microsoft/copilot-sdk` explicitly spawns this selected CLI; setting an environment variable alone does not select v2's runtime hosting mode. Discovery records both actual SDK and CLI versions, checks authentication/catalog access, and uses raw metadata rather than convenience defaults. Verified SDK billing amounts retain their `ai_credits` or `nano_aiu` unit; unknown units omit amounts with a warning. Profile costs still use separately verified public GitHub pricing.
 
 Snapshot schema **2** also captures GitHub's official [model retirement history](https://docs.github.com/en/copilot/reference/ai-models/supported-models#model-retirement-history), including source URL, retrieval time, effective dates and exception notes. Older snapshots must be refreshed. A failed or malformed retirement fetch aborts the refresh without overwriting the previous snapshot; the remote Action consumes the recorded evidence and does not fetch account metadata or renew these timestamps.
 
@@ -299,13 +306,17 @@ Review changes before merging. Run manually with `force_benchmark_consensus` to 
 
 ### Automatic model onboarding
 
-The local refresh captures CLI-help discovery and authenticated `models.list` metadata from the pinned official Copilot SDK using the user's own credentials. Before comparing profiles, the remote review reconciles those recorded sources. Neither list is assumed exhaustive: a model missing from one list is not automatically unavailable. Explicit runtime denials, the denylist, duplicate identities and the virtual `auto` router are excluded. Unverified hardcoded fallback IDs never become verified just because another model appears in the runtime.
+The local refresh captures CLI-help discovery and authenticated `models.list` metadata from the official successor Copilot SDK using the user's own credentials. Before comparing profiles, the remote review reconciles those recorded sources. Neither list is assumed exhaustive: a model missing from one list is not automatically unavailable. Explicit runtime denials, the denylist, duplicate identities and the virtual `auto` router are excluded. Unverified hardcoded fallback IDs never become verified just because another model appears in the runtime.
 
 New models need enabled runtime metadata with explicit supported efforts and tool support. Vision remains unknown when not published. A default execution context is established by the runtime's valid context limit; `long_context` additionally requires an explicitly advertised tier or structured long-context billing metadata. A large context limit alone is not enough. Capability timestamps use the original local observation time, not the Action's run time. Repeated remote reviews cannot renew discovery or capability freshness. Missing context/vision facts do not silently renew an older record.
 
 The onboarding resolver adds exact runtime-display-name matches to GitHub pricing rows. AA aliases require structured release identity and effort metadata; LiveBench aliases require an exact model ID with an explicit effort suffix (or a native no-effort model). Cosmetic punctuation normalization must resolve uniquely. Existing conflicting mappings are not overwritten. AA onboarding proofs bind aliases to their published release identity and effort; a later contradictory identity quarantines that mapping for selection without silently rewriting it. Composite/fallback-served benchmarks, contradictory labels, ambiguous identities, missing efforts and family-level guesses are not accepted. A benchmark or pricing listing alone is not proof that a model is available in Copilot.
 
 Verified facts are persisted and can enter comparison in the same run. Missing pricing, capabilities or configuration-matched benchmark evidence still blocks the affected candidates. Onboarding is not qualification: all existing profile budgets, bands, required dimensions, recency rules and confirmation requirements remain in force. Reports show discovered, partial, blocked and comparison-ready models; the onboarding snapshot retains unmapped benchmark variants and exact catalog changes.
+
+**Needs attention** identifies incomplete Model onboarding, admissibility or Role qualification in the terminal and review report, with the affected model/profile, blocking stage, reason and next action. Unknown required capabilities, such as vision for Visual/UI, remain actionable even when no candidates pass admissibility. Missing or cached required evidence is not a complete finding that no better model exists. The report distinguishes the qualified recommendation pool from the applied/current configuration; retention does not certify the incumbent. Explicit exclusions and fully evaluated losing configurations are not relabeled as missing evidence.
+
+The repaired refresh does not guarantee onboarding or selection of the newest model. Current native SDK/CLI metadata can omit policy, and the published provider diagnostic has no verified mapping from these native rows to its canonical selection identity. That selectability work remains deferred in #98: omitted policy stays unknown, not enabled, and no diagnostic ID or entitlement is guessed. Other models with verified evidence continue through the existing independent gates. Once onboarding is possible, a model must still pass role evidence, quality, cost and confirmation requirements before replacing a profile.
 
 The Action's normal repository `GITHUB_TOKEN` is used for repository operations, not Copilot account discovery. The separate `ARTIFICIAL_ANALYSIS_API_KEY` secret remains necessary for AA API benchmarks. Local and remote invocations of `review-task-profiles.ps1` both consume the committed discovery snapshot; only `refresh-model-catalog.ps1` authenticates locally.
 

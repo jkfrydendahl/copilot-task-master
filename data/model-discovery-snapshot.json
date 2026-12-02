@@ -38,7 +38,7 @@
     "verified": true
   },
   "lifecycle": {
-    "fetchedAtUtc": "2026-11-30T08:31:24.4740231Z",
+    "fetchedAtUtc": "2026-12-01T13:26:38.2266274Z",
     "models": {
       "Claude Opus 4": {
         "exceptionNotes": [],
@@ -312,15 +312,48 @@
     "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
     "status": "ok"
   },
-  "observedAtUtc": "2026-11-30T08:31:23.679Z",
+  "observedAtUtc": "2026-12-01T13:26:36.425Z",
   "runtime": {
     "authenticated": true,
-    "fetchedAtUtc": "2026-11-30T08:31:23.679Z",
+    "fetchedAtUtc": "2026-12-01T13:26:36.425Z",
     "models": [
       {
         "id": "auto",
-        "maxContextTokens": 0,
         "name": "Auto"
+      },
+      {
+        "id": "claude-sonnet-5.5",
+        "maxContextTokens": 1000000,
+        "name": "Claude Sonnet 5.5",
+        "policyState": "enabled",
+        "reasoningEffort": true,
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "tokenPrices": {
+          "batchSize": 1000000,
+          "cacheReadPrice": 10,
+          "cacheWrite1hPrice": 400,
+          "cacheWritePrice": 250,
+          "inputPrice": 200,
+          "longContext": {
+            "cacheReadPrice": 10,
+            "cacheWrite1hPrice": 400,
+            "cacheWritePrice": 250,
+            "inputPrice": 200,
+            "maxPromptTokens": 936000,
+            "outputPrice": 1000
+          },
+          "maxPromptTokens": 200000,
+          "outputPrice": 1000
+        },
+        "tokenPriceUnit": "ai_credits",
+        "toolCalls": true,
+        "vision": true
       },
       {
         "id": "claude-sonnet-5",
@@ -337,18 +370,14 @@
         ],
         "tokenPrices": {
           "batchSize": 1000000,
-          "cachePrice": 20,
           "cacheReadPrice": 20,
           "cacheWrite1hPrice": 400,
           "cacheWritePrice": 250,
-          "contextMax": 200000,
           "inputPrice": 200,
           "longContext": {
-            "cachePrice": 20,
             "cacheReadPrice": 20,
             "cacheWrite1hPrice": 400,
             "cacheWritePrice": 250,
-            "contextMax": 936000,
             "inputPrice": 200,
             "maxPromptTokens": 936000,
             "outputPrice": 1000
@@ -356,252 +385,7 @@
           "maxPromptTokens": 200000,
           "outputPrice": 1000
         },
-        "toolCalls": true,
-        "vision": true
-      },
-      {
-        "id": "claude-opus-4.8-fast",
-        "maxContextTokens": 1000000,
-        "name": "Claude Opus 4.8 (fast mode)",
-        "policyState": "enabled",
-        "reasoningEffort": true,
-        "supportedReasoningEfforts": [
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ],
-        "tokenPrices": {
-          "batchSize": 1000000,
-          "cachePrice": 100,
-          "cacheReadPrice": 100,
-          "cacheWrite1hPrice": 2000,
-          "cacheWritePrice": 1250,
-          "contextMax": 200000,
-          "inputPrice": 1000,
-          "longContext": {
-            "cachePrice": 100,
-            "cacheReadPrice": 100,
-            "cacheWrite1hPrice": 2000,
-            "cacheWritePrice": 1250,
-            "contextMax": 936000,
-            "inputPrice": 1000,
-            "maxPromptTokens": 936000,
-            "outputPrice": 5000
-          },
-          "maxPromptTokens": 200000,
-          "outputPrice": 5000
-        },
-        "toolCalls": true,
-        "vision": true
-      },
-      {
-        "id": "claude-haiku-4.5",
-        "maxContextTokens": 200000,
-        "name": "Claude Haiku 4.5",
-        "policyState": "enabled",
-        "reasoningEffort": false,
-        "tokenPrices": {
-          "batchSize": 1000000,
-          "cachePrice": 10,
-          "cacheReadPrice": 10,
-          "cacheWritePrice": 125,
-          "inputPrice": 100,
-          "outputPrice": 500
-        },
-        "toolCalls": true,
-        "vision": true
-      },
-      {
-        "id": "gpt-6-astra",
-        "maxContextTokens": 1050000,
-        "name": "GPT-6 Astra",
-        "policyState": "enabled",
-        "reasoningEffort": true,
-        "supportedReasoningEfforts": [
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ],
-        "tokenPrices": {
-          "batchSize": 1000000,
-          "cachePrice": 100,
-          "cacheReadPrice": 100,
-          "cacheWritePrice": 1250,
-          "contextMax": 272000,
-          "inputPrice": 1000,
-          "longContext": {
-            "cachePrice": 200,
-            "cacheReadPrice": 200,
-            "cacheWritePrice": 2500,
-            "contextMax": 1050000,
-            "inputPrice": 2000,
-            "maxPromptTokens": 1050000,
-            "outputPrice": 7500
-          },
-          "maxPromptTokens": 272000,
-          "outputPrice": 5000
-        },
-        "toolCalls": true,
-        "vision": true
-      },
-      {
-        "id": "gpt-5.6-sol",
-        "maxContextTokens": 1050000,
-        "name": "GPT-5.6 Sol",
-        "policyState": "enabled",
-        "reasoningEffort": true,
-        "supportedReasoningEfforts": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ],
-        "tokenPrices": {
-          "batchSize": 1000000,
-          "cachePrice": 40,
-          "cacheReadPrice": 40,
-          "cacheWritePrice": 500,
-          "contextMax": 272000,
-          "inputPrice": 400,
-          "longContext": {
-            "cachePrice": 80,
-            "cacheReadPrice": 80,
-            "cacheWritePrice": 1000,
-            "contextMax": 922000,
-            "inputPrice": 800,
-            "maxPromptTokens": 922000,
-            "outputPrice": 3000
-          },
-          "maxPromptTokens": 272000,
-          "outputPrice": 2000
-        },
-        "toolCalls": true,
-        "vision": true
-      },
-      {
-        "id": "gpt-5.6-luna",
-        "maxContextTokens": 1050000,
-        "name": "GPT-5.6 Luna",
-        "policyState": "enabled",
-        "reasoningEffort": true,
-        "supportedReasoningEfforts": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ],
-        "tokenPrices": {
-          "batchSize": 1000000,
-          "cachePrice": 2,
-          "cacheReadPrice": 2,
-          "cacheWritePrice": 25,
-          "contextMax": 200000,
-          "inputPrice": 20,
-          "longContext": {
-            "cachePrice": 4,
-            "cacheReadPrice": 4,
-            "cacheWritePrice": 50,
-            "contextMax": 922000,
-            "inputPrice": 40,
-            "maxPromptTokens": 922000,
-            "outputPrice": 180
-          },
-          "maxPromptTokens": 200000,
-          "outputPrice": 120
-        },
-        "toolCalls": true,
-        "vision": true
-      },
-      {
-        "id": "gpt-5.3-codex",
-        "maxContextTokens": 400000,
-        "name": "GPT-5.3-Codex",
-        "reasoningEffort": true,
-        "supportedReasoningEfforts": [
-          "low",
-          "medium",
-          "high",
-          "xhigh"
-        ],
-        "tokenPrices": {
-          "batchSize": 1000000,
-          "cachePrice": 17.5,
-          "cacheReadPrice": 17.5,
-          "cacheWritePrice": 0,
-          "contextMax": 272000,
-          "inputPrice": 175,
-          "maxPromptTokens": 272000,
-          "outputPrice": 1400
-        },
-        "toolCalls": true,
-        "vision": true
-      },
-      {
-        "id": "mai-code-1.1-flash",
-        "maxContextTokens": 256000,
-        "name": "MAI-Code-1.1-Flash",
-        "policyState": "enabled",
-        "reasoningEffort": true,
-        "supportedReasoningEfforts": [
-          "low",
-          "medium",
-          "high"
-        ],
-        "tokenPrices": {
-          "batchSize": 1000000,
-          "cachePrice": 2,
-          "cacheReadPrice": 2,
-          "cacheWritePrice": 25,
-          "contextMax": 128000,
-          "inputPrice": 20,
-          "maxPromptTokens": 128000,
-          "outputPrice": 120
-        },
-        "toolCalls": true,
-        "vision": true
-      },
-      {
-        "id": "claude-haiku-5.5",
-        "maxContextTokens": 1000000,
-        "name": "Claude Haiku 5.5",
-        "policyState": "enabled",
-        "reasoningEffort": true,
-        "supportedReasoningEfforts": [
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ],
-        "tokenPrices": {
-          "batchSize": 1000000,
-          "cachePrice": 1,
-          "cacheReadPrice": 1,
-          "cacheWrite1hPrice": 20,
-          "cacheWritePrice": 12.5,
-          "contextMax": 100000,
-          "inputPrice": 10,
-          "longContext": {
-            "cachePrice": 5,
-            "cacheReadPrice": 5,
-            "cacheWrite1hPrice": 100,
-            "cacheWritePrice": 62.5,
-            "contextMax": 936000,
-            "inputPrice": 50,
-            "maxPromptTokens": 936000,
-            "outputPrice": 250
-          },
-          "maxPromptTokens": 100000,
-          "outputPrice": 50
-        },
+        "tokenPriceUnit": "ai_credits",
         "toolCalls": true,
         "vision": true
       },
@@ -620,18 +404,14 @@
         ],
         "tokenPrices": {
           "batchSize": 1000000,
-          "cachePrice": 20,
           "cacheReadPrice": 20,
           "cacheWrite1hPrice": 800,
           "cacheWritePrice": 500,
-          "contextMax": 200000,
           "inputPrice": 400,
           "longContext": {
-            "cachePrice": 20,
             "cacheReadPrice": 20,
             "cacheWrite1hPrice": 800,
             "cacheWritePrice": 500,
-            "contextMax": 1000000,
             "inputPrice": 400,
             "maxPromptTokens": 1000000,
             "outputPrice": 2000
@@ -639,13 +419,14 @@
           "maxPromptTokens": 200000,
           "outputPrice": 2000
         },
+        "tokenPriceUnit": "ai_credits",
         "toolCalls": true,
         "vision": true
       },
       {
-        "id": "claude-sonnet-5.5",
+        "id": "claude-haiku-5.5",
         "maxContextTokens": 1000000,
-        "name": "Claude Sonnet 5.5",
+        "name": "Claude Haiku 5.5",
         "policyState": "enabled",
         "reasoningEffort": true,
         "supportedReasoningEfforts": [
@@ -657,145 +438,101 @@
         ],
         "tokenPrices": {
           "batchSize": 1000000,
-          "cachePrice": 10,
-          "cacheReadPrice": 10,
-          "cacheWrite1hPrice": 400,
-          "cacheWritePrice": 250,
-          "contextMax": 200000,
-          "inputPrice": 200,
+          "cacheReadPrice": 1,
+          "cacheWrite1hPrice": 20,
+          "cacheWritePrice": 12.5,
+          "inputPrice": 10,
           "longContext": {
-            "cachePrice": 10,
-            "cacheReadPrice": 10,
-            "cacheWrite1hPrice": 400,
-            "cacheWritePrice": 250,
-            "contextMax": 936000,
-            "inputPrice": 200,
+            "cacheReadPrice": 5,
+            "cacheWrite1hPrice": 100,
+            "cacheWritePrice": 62.5,
+            "inputPrice": 50,
             "maxPromptTokens": 936000,
-            "outputPrice": 1000
+            "outputPrice": 250
           },
-          "maxPromptTokens": 200000,
-          "outputPrice": 1000
+          "maxPromptTokens": 100000,
+          "outputPrice": 50
         },
+        "tokenPriceUnit": "ai_credits",
         "toolCalls": true,
         "vision": true
       },
       {
-        "id": "gemini-4-argon",
-        "maxContextTokens": 1048576,
-        "name": "Gemini 4 Argon",
+        "id": "claude-haiku-4.5",
+        "maxContextTokens": 200000,
+        "name": "Claude Haiku 4.5",
         "policyState": "enabled",
+        "reasoningEffort": false,
+        "tokenPrices": {
+          "batchSize": 1000000,
+          "cacheReadPrice": 10,
+          "cacheWritePrice": 125,
+          "inputPrice": 100,
+          "outputPrice": 500
+        },
+        "tokenPriceUnit": "ai_credits",
+        "toolCalls": true,
+        "vision": true
+      },
+      {
+        "id": "gpt-6.2-sol",
+        "maxContextTokens": 1050000,
+        "name": "GPT-6.2 Sol",
         "reasoningEffort": true,
         "supportedReasoningEfforts": [
           "low",
           "medium",
-          "high"
+          "high",
+          "xhigh",
+          "max"
         ],
         "tokenPrices": {
           "batchSize": 1000000,
-          "cachePrice": 10,
           "cacheReadPrice": 10,
-          "cacheWritePrice": 0,
-          "contextMax": 200000,
+          "cacheWritePrice": 250,
           "inputPrice": 200,
           "longContext": {
-            "cachePrice": 10,
-            "cacheReadPrice": 10,
-            "cacheWritePrice": 0,
-            "contextMax": 983040,
-            "inputPrice": 200,
-            "maxPromptTokens": 983040,
-            "outputPrice": 1000
-          },
-          "maxPromptTokens": 200000,
-          "outputPrice": 1000
-        },
-        "toolCalls": true,
-        "vision": true
-      },
-      {
-        "id": "gemini-4-carbon",
-        "maxContextTokens": 1000000,
-        "name": "Gemini 4 Carbon",
-        "reasoningEffort": true,
-        "supportedReasoningEfforts": [
-          "low",
-          "medium",
-          "high"
-        ],
-        "tokenPrices": {
-          "batchSize": 1000000,
-          "cachePrice": 10,
-          "cacheReadPrice": 10,
-          "cacheWritePrice": 0,
-          "contextMax": 200000,
-          "inputPrice": 200,
-          "longContext": {
-            "cachePrice": 10,
-            "cacheReadPrice": 10,
-            "cacheWritePrice": 0,
-            "contextMax": 936000,
-            "inputPrice": 200,
-            "maxPromptTokens": 936000,
-            "outputPrice": 1000
-          },
-          "maxPromptTokens": 200000,
-          "outputPrice": 1000
-        },
-        "toolCalls": true,
-        "vision": true
-      },
-      {
-        "id": "gemini-4-hydrogen",
-        "maxContextTokens": 1048576,
-        "name": "Gemini 4 Hydrogen",
-        "reasoningEffort": true,
-        "supportedReasoningEfforts": [
-          "low",
-          "medium",
-          "high"
-        ],
-        "tokenPrices": {
-          "batchSize": 1000000,
-          "cachePrice": 7.5,
-          "cacheReadPrice": 7.5,
-          "cacheWritePrice": 0,
-          "contextMax": 983040,
-          "inputPrice": 150,
-          "maxPromptTokens": 983040,
-          "outputPrice": 750
-        },
-        "toolCalls": true,
-        "vision": true
-      },
-      {
-        "id": "gemini-4-neon",
-        "maxContextTokens": 1048576,
-        "name": "Gemini 4 Neon",
-        "reasoningEffort": true,
-        "supportedReasoningEfforts": [
-          "low",
-          "medium",
-          "high"
-        ],
-        "tokenPrices": {
-          "batchSize": 1000000,
-          "cachePrice": 15,
-          "cacheReadPrice": 15,
-          "cacheWritePrice": 0,
-          "contextMax": 200000,
-          "inputPrice": 300,
-          "longContext": {
-            "cachePrice": 15,
-            "cacheReadPrice": 15,
-            "cacheWritePrice": 0,
-            "contextMax": 983040,
-            "inputPrice": 300,
-            "maxPromptTokens": 983040,
+            "cacheReadPrice": 20,
+            "cacheWritePrice": 500,
+            "inputPrice": 400,
+            "maxPromptTokens": 1050000,
             "outputPrice": 1500
           },
-          "maxPromptTokens": 200000,
-          "outputPrice": 1500
+          "maxPromptTokens": 272000,
+          "outputPrice": 1000
         },
+        "tokenPriceUnit": "ai_credits",
+        "toolCalls": true,
+        "vision": true
+      },
+      {
+        "id": "gpt-6.2-astra",
+        "maxContextTokens": 1050000,
+        "name": "GPT-6.2 Astra",
+        "reasoningEffort": true,
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "tokenPrices": {
+          "batchSize": 1000000,
+          "cacheReadPrice": 40,
+          "cacheWritePrice": 1000,
+          "inputPrice": 800,
+          "longContext": {
+            "cacheReadPrice": 80,
+            "cacheWritePrice": 2000,
+            "inputPrice": 1600,
+            "maxPromptTokens": 1050000,
+            "outputPrice": 6000
+          },
+          "maxPromptTokens": 272000,
+          "outputPrice": 4000
+        },
+        "tokenPriceUnit": "ai_credits",
         "toolCalls": true,
         "vision": true
       },
@@ -814,16 +551,12 @@
         ],
         "tokenPrices": {
           "batchSize": 1000000,
-          "cachePrice": 10,
           "cacheReadPrice": 10,
           "cacheWritePrice": 250,
-          "contextMax": 272000,
           "inputPrice": 200,
           "longContext": {
-            "cachePrice": 20,
             "cacheReadPrice": 20,
             "cacheWritePrice": 500,
-            "contextMax": 922000,
             "inputPrice": 400,
             "maxPromptTokens": 922000,
             "outputPrice": 1500
@@ -831,6 +564,7 @@
           "maxPromptTokens": 272000,
           "outputPrice": 1000
         },
+        "tokenPriceUnit": "ai_credits",
         "toolCalls": true,
         "vision": true
       },
@@ -848,16 +582,12 @@
         ],
         "tokenPrices": {
           "batchSize": 1000000,
-          "cachePrice": 5,
           "cacheReadPrice": 5,
           "cacheWritePrice": 125,
-          "contextMax": 272000,
           "inputPrice": 100,
           "longContext": {
-            "cachePrice": 10,
             "cacheReadPrice": 10,
             "cacheWritePrice": 250,
-            "contextMax": 1000000,
             "inputPrice": 200,
             "maxPromptTokens": 1000000,
             "outputPrice": 750
@@ -865,42 +595,7 @@
           "maxPromptTokens": 272000,
           "outputPrice": 500
         },
-        "toolCalls": true,
-        "vision": true
-      },
-      {
-        "id": "gpt-6-luna",
-        "maxContextTokens": 1000000,
-        "name": "GPT-6 Luna",
-        "policyState": "enabled",
-        "reasoningEffort": true,
-        "supportedReasoningEfforts": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ],
-        "tokenPrices": {
-          "batchSize": 1000000,
-          "cachePrice": 1,
-          "cacheReadPrice": 1,
-          "cacheWritePrice": 12.5,
-          "contextMax": 272000,
-          "inputPrice": 10,
-          "longContext": {
-            "cachePrice": 2,
-            "cacheReadPrice": 2,
-            "cacheWritePrice": 25,
-            "contextMax": 872000,
-            "inputPrice": 20,
-            "maxPromptTokens": 872000,
-            "outputPrice": 75
-          },
-          "maxPromptTokens": 272000,
-          "outputPrice": 50
-        },
+        "tokenPriceUnit": "ai_credits",
         "toolCalls": true,
         "vision": true
       },
@@ -920,16 +615,12 @@
         ],
         "tokenPrices": {
           "batchSize": 1000000,
-          "cachePrice": 20,
           "cacheReadPrice": 20,
           "cacheWritePrice": 250,
-          "contextMax": 272000,
           "inputPrice": 200,
           "longContext": {
-            "cachePrice": 40,
             "cacheReadPrice": 40,
             "cacheWritePrice": 500,
-            "contextMax": 872000,
             "inputPrice": 400,
             "maxPromptTokens": 872000,
             "outputPrice": 1500
@@ -937,15 +628,18 @@
           "maxPromptTokens": 272000,
           "outputPrice": 1000
         },
+        "tokenPriceUnit": "ai_credits",
         "toolCalls": true,
         "vision": true
       },
       {
-        "id": "gpt-6.2-astra",
-        "maxContextTokens": 1050000,
-        "name": "GPT-6.2 Astra",
+        "id": "gpt-6-luna",
+        "maxContextTokens": 1000000,
+        "name": "GPT-6 Luna",
+        "policyState": "enabled",
         "reasoningEffort": true,
         "supportedReasoningEfforts": [
+          "none",
           "low",
           "medium",
           "high",
@@ -954,30 +648,28 @@
         ],
         "tokenPrices": {
           "batchSize": 1000000,
-          "cachePrice": 40,
-          "cacheReadPrice": 40,
-          "cacheWritePrice": 1000,
-          "contextMax": 272000,
-          "inputPrice": 800,
+          "cacheReadPrice": 1,
+          "cacheWritePrice": 12.5,
+          "inputPrice": 10,
           "longContext": {
-            "cachePrice": 80,
-            "cacheReadPrice": 80,
-            "cacheWritePrice": 2000,
-            "contextMax": 1050000,
-            "inputPrice": 1600,
-            "maxPromptTokens": 1050000,
-            "outputPrice": 6000
+            "cacheReadPrice": 2,
+            "cacheWritePrice": 25,
+            "inputPrice": 20,
+            "maxPromptTokens": 872000,
+            "outputPrice": 75
           },
           "maxPromptTokens": 272000,
-          "outputPrice": 4000
+          "outputPrice": 50
         },
+        "tokenPriceUnit": "ai_credits",
         "toolCalls": true,
         "vision": true
       },
       {
-        "id": "gpt-6.2-sol",
+        "id": "gpt-6-astra",
         "maxContextTokens": 1050000,
-        "name": "GPT-6.2 Sol",
+        "name": "GPT-6 Astra",
+        "policyState": "enabled",
         "reasoningEffort": true,
         "supportedReasoningEfforts": [
           "low",
@@ -988,23 +680,352 @@
         ],
         "tokenPrices": {
           "batchSize": 1000000,
-          "cachePrice": 10,
-          "cacheReadPrice": 10,
-          "cacheWritePrice": 250,
-          "contextMax": 272000,
-          "inputPrice": 200,
+          "cacheReadPrice": 100,
+          "cacheWritePrice": 1250,
+          "inputPrice": 1000,
           "longContext": {
-            "cachePrice": 20,
-            "cacheReadPrice": 20,
-            "cacheWritePrice": 500,
-            "contextMax": 1050000,
-            "inputPrice": 400,
+            "cacheReadPrice": 200,
+            "cacheWritePrice": 2500,
+            "inputPrice": 2000,
             "maxPromptTokens": 1050000,
+            "outputPrice": 7500
+          },
+          "maxPromptTokens": 272000,
+          "outputPrice": 5000
+        },
+        "tokenPriceUnit": "ai_credits",
+        "toolCalls": true,
+        "vision": true
+      },
+      {
+        "id": "gpt-5.6-sol",
+        "maxContextTokens": 1050000,
+        "name": "GPT-5.6 Sol",
+        "policyState": "enabled",
+        "reasoningEffort": true,
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "tokenPrices": {
+          "batchSize": 1000000,
+          "cacheReadPrice": 40,
+          "cacheWritePrice": 500,
+          "inputPrice": 400,
+          "longContext": {
+            "cacheReadPrice": 80,
+            "cacheWritePrice": 1000,
+            "inputPrice": 800,
+            "maxPromptTokens": 922000,
+            "outputPrice": 3000
+          },
+          "maxPromptTokens": 272000,
+          "outputPrice": 2000
+        },
+        "tokenPriceUnit": "ai_credits",
+        "toolCalls": true,
+        "vision": true
+      },
+      {
+        "id": "gpt-5.6-luna",
+        "maxContextTokens": 1050000,
+        "name": "GPT-5.6 Luna",
+        "policyState": "enabled",
+        "reasoningEffort": true,
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "tokenPrices": {
+          "batchSize": 1000000,
+          "cacheReadPrice": 2,
+          "cacheWritePrice": 25,
+          "inputPrice": 20,
+          "longContext": {
+            "cacheReadPrice": 4,
+            "cacheWritePrice": 50,
+            "inputPrice": 40,
+            "maxPromptTokens": 922000,
+            "outputPrice": 180
+          },
+          "maxPromptTokens": 200000,
+          "outputPrice": 120
+        },
+        "tokenPriceUnit": "ai_credits",
+        "toolCalls": true,
+        "vision": true
+      },
+      {
+        "id": "gpt-5.3-codex",
+        "maxContextTokens": 400000,
+        "name": "GPT-5.3-Codex",
+        "reasoningEffort": true,
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "tokenPrices": {
+          "batchSize": 1000000,
+          "cacheReadPrice": 17.5,
+          "cacheWritePrice": 0,
+          "inputPrice": 175,
+          "maxPromptTokens": 272000,
+          "outputPrice": 1400
+        },
+        "tokenPriceUnit": "ai_credits",
+        "toolCalls": true,
+        "vision": true
+      },
+      {
+        "id": "mai-code-2",
+        "maxContextTokens": 1050000,
+        "name": "MAI Code 2",
+        "policyState": "enabled",
+        "reasoningEffort": true,
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "tokenPrices": {
+          "batchSize": 1000000,
+          "cacheReadPrice": 5,
+          "cacheWritePrice": 0,
+          "inputPrice": 100,
+          "outputPrice": 500
+        },
+        "tokenPriceUnit": "ai_credits",
+        "toolCalls": true,
+        "vision": true
+      },
+      {
+        "id": "mai-code-2-flash",
+        "maxContextTokens": 1050000,
+        "name": "MAI Code 2 Flash",
+        "policyState": "enabled",
+        "reasoningEffort": true,
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "tokenPrices": {
+          "batchSize": 1000000,
+          "cacheReadPrice": 1,
+          "cacheWritePrice": 0,
+          "inputPrice": 10,
+          "outputPrice": 50
+        },
+        "tokenPriceUnit": "ai_credits",
+        "toolCalls": true,
+        "vision": true
+      },
+      {
+        "id": "mai-code-1.1-flash",
+        "maxContextTokens": 256000,
+        "name": "MAI-Code-1.1-Flash",
+        "policyState": "enabled",
+        "reasoningEffort": true,
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "tokenPrices": {
+          "batchSize": 1000000,
+          "cacheReadPrice": 2,
+          "cacheWritePrice": 25,
+          "inputPrice": 20,
+          "maxPromptTokens": 128000,
+          "outputPrice": 120
+        },
+        "tokenPriceUnit": "ai_credits",
+        "toolCalls": true,
+        "vision": true
+      },
+      {
+        "id": "gemini-4-neon",
+        "maxContextTokens": 1048576,
+        "name": "Gemini 4 Neon",
+        "reasoningEffort": true,
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "tokenPrices": {
+          "batchSize": 1000000,
+          "cacheReadPrice": 15,
+          "cacheWritePrice": 0,
+          "inputPrice": 300,
+          "longContext": {
+            "cacheReadPrice": 15,
+            "cacheWritePrice": 0,
+            "inputPrice": 300,
+            "maxPromptTokens": 983040,
             "outputPrice": 1500
           },
-          "maxPromptTokens": 272000,
+          "maxPromptTokens": 200000,
+          "outputPrice": 1500
+        },
+        "tokenPriceUnit": "ai_credits",
+        "toolCalls": true,
+        "vision": true
+      },
+      {
+        "id": "gemini-4-hydrogen",
+        "maxContextTokens": 1048576,
+        "name": "Gemini 4 Hydrogen",
+        "reasoningEffort": true,
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "tokenPrices": {
+          "batchSize": 1000000,
+          "cacheReadPrice": 7.5,
+          "cacheWritePrice": 0,
+          "inputPrice": 150,
+          "maxPromptTokens": 983040,
+          "outputPrice": 750
+        },
+        "tokenPriceUnit": "ai_credits",
+        "toolCalls": true,
+        "vision": true
+      },
+      {
+        "id": "gemini-4-carbon",
+        "maxContextTokens": 1000000,
+        "name": "Gemini 4 Carbon",
+        "reasoningEffort": true,
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "tokenPrices": {
+          "batchSize": 1000000,
+          "cacheReadPrice": 10,
+          "cacheWritePrice": 0,
+          "inputPrice": 200,
+          "longContext": {
+            "cacheReadPrice": 10,
+            "cacheWritePrice": 0,
+            "inputPrice": 200,
+            "maxPromptTokens": 936000,
+            "outputPrice": 1000
+          },
+          "maxPromptTokens": 200000,
           "outputPrice": 1000
         },
+        "tokenPriceUnit": "ai_credits",
+        "toolCalls": true,
+        "vision": true
+      },
+      {
+        "id": "gemini-4-argon",
+        "maxContextTokens": 1048576,
+        "name": "Gemini 4 Argon",
+        "policyState": "enabled",
+        "reasoningEffort": true,
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "tokenPrices": {
+          "batchSize": 1000000,
+          "cacheReadPrice": 10,
+          "cacheWritePrice": 0,
+          "inputPrice": 200,
+          "longContext": {
+            "cacheReadPrice": 10,
+            "cacheWritePrice": 0,
+            "inputPrice": 200,
+            "maxPromptTokens": 983040,
+            "outputPrice": 1000
+          },
+          "maxPromptTokens": 200000,
+          "outputPrice": 1000
+        },
+        "tokenPriceUnit": "ai_credits",
+        "toolCalls": true,
+        "vision": true
+      },
+      {
+        "id": "gemini-3.8-flash",
+        "maxContextTokens": 1048576,
+        "name": "Gemini 3.8 Flash",
+        "policyState": "enabled",
+        "reasoningEffort": true,
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "tokenPrices": {
+          "batchSize": 1000000,
+          "cacheReadPrice": 7.5,
+          "cacheWritePrice": 0,
+          "inputPrice": 75,
+          "longContext": {
+            "cacheReadPrice": 7.5,
+            "cacheWritePrice": 0,
+            "inputPrice": 75,
+            "maxPromptTokens": 983040,
+            "outputPrice": 375
+          },
+          "maxPromptTokens": 200000,
+          "outputPrice": 375
+        },
+        "tokenPriceUnit": "ai_credits",
+        "toolCalls": true,
+        "vision": true
+      },
+      {
+        "id": "grok-4.7",
+        "maxContextTokens": 500000,
+        "name": "Grok 4.7",
+        "reasoningEffort": true,
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "tokenPrices": {
+          "batchSize": 1000000,
+          "cacheReadPrice": 50,
+          "cacheWritePrice": 0,
+          "inputPrice": 200,
+          "longContext": {
+            "cacheReadPrice": 100,
+            "cacheWritePrice": 0,
+            "inputPrice": 400,
+            "maxPromptTokens": 500000,
+            "outputPrice": 1200
+          },
+          "maxPromptTokens": 200000,
+          "outputPrice": 600
+        },
+        "tokenPriceUnit": "ai_credits",
         "toolCalls": true,
         "vision": true
       },
@@ -1021,16 +1042,12 @@
         ],
         "tokenPrices": {
           "batchSize": 1000000,
-          "cachePrice": 50,
           "cacheReadPrice": 50,
           "cacheWritePrice": 0,
-          "contextMax": 200000,
           "inputPrice": 200,
           "longContext": {
-            "cachePrice": 100,
             "cacheReadPrice": 100,
             "cacheWritePrice": 0,
-            "contextMax": 500000,
             "inputPrice": 400,
             "maxPromptTokens": 500000,
             "outputPrice": 1200
@@ -1038,87 +1055,13 @@
           "maxPromptTokens": 200000,
           "outputPrice": 600
         },
-        "toolCalls": true,
-        "vision": true
-      },
-      {
-        "id": "grok-4.7",
-        "maxContextTokens": 500000,
-        "name": "Grok 4.7",
-        "reasoningEffort": true,
-        "supportedReasoningEfforts": [
-          "low",
-          "medium",
-          "high"
-        ],
-        "tokenPrices": {
-          "batchSize": 1000000,
-          "cachePrice": 50,
-          "cacheReadPrice": 50,
-          "cacheWritePrice": 0,
-          "contextMax": 200000,
-          "inputPrice": 200,
-          "longContext": {
-            "cachePrice": 100,
-            "cacheReadPrice": 100,
-            "cacheWritePrice": 0,
-            "contextMax": 500000,
-            "inputPrice": 400,
-            "maxPromptTokens": 500000,
-            "outputPrice": 1200
-          },
-          "maxPromptTokens": 200000,
-          "outputPrice": 600
-        },
-        "toolCalls": true,
-        "vision": true
-      },
-      {
-        "id": "mai-code-2-flash",
-        "maxContextTokens": 1050000,
-        "name": "MAI Code 2 Flash",
-        "policyState": "enabled",
-        "reasoningEffort": true,
-        "supportedReasoningEfforts": [
-          "low",
-          "medium",
-          "high"
-        ],
-        "tokenPrices": {
-          "batchSize": 1000000,
-          "cachePrice": 1,
-          "cacheReadPrice": 1,
-          "cacheWritePrice": 0,
-          "inputPrice": 10,
-          "outputPrice": 50
-        },
-        "toolCalls": true,
-        "vision": true
-      },
-      {
-        "id": "mai-code-2",
-        "maxContextTokens": 1050000,
-        "name": "MAI Code 2",
-        "policyState": "enabled",
-        "reasoningEffort": true,
-        "supportedReasoningEfforts": [
-          "low",
-          "medium",
-          "high"
-        ],
-        "tokenPrices": {
-          "batchSize": 1000000,
-          "cachePrice": 5,
-          "cacheReadPrice": 5,
-          "cacheWritePrice": 0,
-          "inputPrice": 100,
-          "outputPrice": 500
-        },
+        "tokenPriceUnit": "ai_credits",
         "toolCalls": true,
         "vision": true
       }
     ],
-    "runtimeVersion": "1.0.85",
+    "runtimeVersion": "1.0.116",
+    "sdkVersion": "2.0.5",
     "source": "copilot-sdk models.list; captured locally",
     "status": "ok"
   },

@@ -14,12 +14,12 @@ function Get-LocalCopilotRuntimePath {
 }
 
 function Get-RuntimeModelCatalog {
+    param([string]$CliPath=(Get-LocalCopilotRuntimePath))
     if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
         return @{status="unavailable";authenticated=$false;models=@();message="Node.js unavailable; install dependencies with npm ci."}
     }
     $arguments = @((Join-Path $PSScriptRoot "get-runtime-models.mjs"))
-    $cliPath = Get-LocalCopilotRuntimePath
-    if (-not [string]::IsNullOrWhiteSpace($cliPath)) { $arguments += @("--cli-path",$cliPath) }
+    if (-not [string]::IsNullOrWhiteSpace($CliPath)) { $arguments += @("--cli-path",$CliPath) }
     $output = @(& node @arguments 2>&1)
     try { $result = ConvertFrom-JsonAsHashtableCompat ($output -join "`n") }
     catch [System.ArgumentException] {
@@ -261,6 +261,7 @@ function Resolve-ModelOnboarding {
         if ($null -eq $after.benchmarks) { $reasons.Add("benchmark_aliases_missing; structured agent evidence is resolved separately") }
         $rows.Add(@{model=$id;runtimeListed=($null -ne $record);helpListed=($Availability.verified -and $id -in $Availability.models);lifecycle=$lifecycle;
             status=$(if ($id -in $blocked -or $null -eq $after.capability) { "blocked" } elseif ($reasons.Count) { "partial" } else { "ready_for_comparison" })
+            needsAttention=($id -notin $blocked -and @($reasons | Where-Object {$_ -notmatch '^retirement_(scheduled|scope)'}).Count -gt 0)
             reasons=@($reasons)})
     }
     foreach ($name in @($prices.Keys | Where-Object { $_ -notin $pricingAliases.aliases.Values } | Sort-Object)) {

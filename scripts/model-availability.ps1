@@ -31,16 +31,27 @@ function Get-ModelAvailability {
         [string[]]$Denylist = @(),
         [string[]]$FallbackModels = $script:ModelAvailabilityFallbackKnownModels,
         [scriptblock]$CliProbe = $null,
-        [scriptblock]$GhProbe = $null
+        [scriptblock]$GhProbe = $null,
+        [string]$CliPath
     )
 
     if ($null -eq $CliProbe) {
         $CliProbe = {
-            if (-not (Get-Command copilot -ErrorAction SilentlyContinue)) { return @() }
+            param($Path)
+            if ([string]::IsNullOrWhiteSpace($Path)) {
+                $command=Get-Command copilot -CommandType Application -ErrorAction SilentlyContinue
+                if ($null -eq $command) { return @() }
+                $Path=$command.Source
+            }
             try {
-                $helpText = (copilot help config 2>&1 | Out-String)
+                $helpText = (& $Path help config 2>&1 | Out-String)
+                if ($LASTEXITCODE -ne 0) {
+                    Write-Warning "Selected Copilot CLI help discovery failed (exit $LASTEXITCODE); help availability is unverified."
+                    return @()
+                }
                 return Get-ModelsFromHelpText -HelpText $helpText
             } catch {
+                Write-Warning "Selected Copilot CLI help discovery failed; help availability is unverified. $($_.Exception.Message)"
                 return @()
             }
         }
@@ -57,7 +68,7 @@ function Get-ModelAvailability {
         }
     }
 
-    $cliModels = @(& $CliProbe | Where-Object { $Denylist -notcontains $_ })
+    $cliModels = @(& $CliProbe $CliPath | Where-Object { $Denylist -notcontains $_ })
     if ($cliModels.Count -gt 0) {
         return [pscustomobject]@{
             models = $cliModels
@@ -67,7 +78,9 @@ function Get-ModelAvailability {
         }
     }
 
-    $ghModels = @(& $GhProbe | Where-Object { $Denylist -notcontains $_ })
+    $ghModels = @(if ([string]::IsNullOrWhiteSpace($CliPath)) {
+        & $GhProbe | Where-Object { $Denylist -notcontains $_ }
+    })
     if ($ghModels.Count -gt 0) {
         return [pscustomobject]@{
             models = $ghModels
@@ -79,7 +92,11 @@ function Get-ModelAvailability {
 
     return [pscustomobject]@{
         models = @($FallbackModels | Where-Object { $Denylist -notcontains $_ })
-        source = "hardcoded fallback (copilot help config not available on this runner)"
+        source = $(if ([string]::IsNullOrWhiteSpace($CliPath)) {
+            "hardcoded fallback (copilot help config not available on this runner)"
+        } else {
+            "hardcoded fallback (selected Copilot CLI help unavailable)"
+        })
         verified = $false
         confidence = "unverified"
     }

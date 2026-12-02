@@ -34,11 +34,139 @@ function New-OnboardingFixture {
         NowUtc=$now
     }
 }
+function Set-DiscoverySdkFixture($Root,[string]$Version="2.0.4"){
+    $sdkPath=Join-Path $Root "node_modules\@microsoft\copilot-sdk"
+    New-Item -ItemType Directory -Path $sdkPath -Force | Out-Null
+    @{dependencies=@{"@microsoft/copilot-sdk"=$Version}} | ConvertTo-Json -Depth 10 | Set-Content (Join-Path $Root "package.json")
+    @{packages=@{""=@{dependencies=@{"@microsoft/copilot-sdk"=$Version}};"node_modules/@microsoft/copilot-sdk"=@{version=$Version}}} |
+        ConvertTo-Json -Depth 10 | Set-Content (Join-Path $Root "package-lock.json")
+    @{version=$Version} | ConvertTo-Json | Set-Content (Join-Path $sdkPath "package.json")
+}
+function Remove-DiscoveryFixture($Root){
+    foreach($file in @(Get-ChildItem -LiteralPath $Root -File -Recurse)){Remove-Item -LiteralPath $file.FullName}
+    foreach($dir in @(Get-ChildItem -LiteralPath $Root -Directory -Recurse | Sort-Object {$_.FullName.Length} -Descending)){Remove-Item -LiteralPath $dir.FullName}
+    Remove-Item -LiteralPath $Root
+}
+$fixtureSdkIo=@{
+    SdkRegistryProbe={"2.0.4"}
+    SdkPackageCommand={param($Root,$Arguments) Assert-True ($Arguments -contains "--dry-run") "Current SDK installation unexpectedly modified"}
+}
+Run-Test "Explicit refresh upgrades a stable SDK major and synchronizes dependency evidence" {
+    $root=Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString("N"))
+    New-Item -ItemType Directory (Join-Path $root "config") -Force | Out-Null
+    try{
+        Copy-Item (Join-Path $PSScriptRoot "..\config\model-policy.json") (Join-Path $root "config")
+        Set-DiscoverySdkFixture $root "1.0.0"
+        $f=New-OnboardingFixture
+        $f.RuntimeCatalog.sdkVersion="3.0.0"
+        $f.RuntimeCatalog.models[0].tokenPriceUnit="nano_aiu"
+        $f.RuntimeCatalog.models[0].tokenPrices=@{inputPrice=50;outputPrice=100;maxPromptTokens=1000000}
+        $install={param($Root,$Arguments)
+            Assert-True ($Arguments -contains "@microsoft/copilot-sdk@3.0.0" -and $Arguments -contains "--engine-strict") "Stable major or engine validation missing"
+            Set-DiscoverySdkFixture $Root "3.0.0"
+        }
+        Update-LocalModelDiscovery -RepoRoot $root -SdkRegistryProbe {"3.0.0"} -SdkPackageCommand $install `
+            -RuntimeProbe {$f.RuntimeCatalog} -HelpProbe {$f.Availability} -LifecycleProbe {$f.Availability.lifecycle} -NowUtc $now | Out-Null
+        $manifest=Get-Content (Join-Path $root "package.json") -Raw | ConvertFrom-Json
+        Assert-True ($manifest.dependencies.'@microsoft/copilot-sdk' -eq "3.0.0" -and (Test-Path (Join-Path $root "data\model-discovery-snapshot.json"))) "Stable SDK and discovery were not published together"
+        $saved=Get-Content (Join-Path $root "data\model-discovery-snapshot.json") -Raw | ConvertFrom-Json
+        Assert-True ($saved.runtime.sdkVersion -eq "3.0.0" -and $saved.runtime.models[0].tokenPriceUnit -eq "nano_aiu" -and
+            $saved.runtime.models[0].tokenPrices.inputPrice -eq 50) "Published metadata lost the actual SDK version or verified billing units"
+    }finally{Remove-DiscoveryFixture $root}
+}
+Run-Test "SDK failures preserve discovery and later failures leave successful dependency updates visible" {
+    foreach($case in @("preview","lookup","install","later")){
+        $root=Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString("N"))
+        New-Item -ItemType Directory (Join-Path $root "config") -Force | Out-Null
+        try{
+            Copy-Item (Join-Path $PSScriptRoot "..\config\model-policy.json") (Join-Path $root "config")
+            Set-DiscoverySdkFixture $root "1.0.0"
+            $f=New-OnboardingFixture
+            $path=Join-Path $root "data\model-discovery-snapshot.json"
+            Write-ModelJsonAtomic $path (New-ModelDiscoverySnapshot $f.Availability $f.RuntimeCatalog)
+            $before=(Get-FileHash $path).Hash
+            $calls=[Collections.Generic.List[string]]::new()
+            $registry={
+                if($case -eq "lookup"){throw "registry unavailable"}
+                if($case -eq "preview"){return "3.0.0-preview.1"}
+                return "3.0.0"
+            }
+            $installer={param($Root,$Arguments)
+                $calls.Add("install")
+                if($case -eq "install"){throw "Node engine incompatible"}
+                Set-DiscoverySdkFixture $Root "3.0.0"
+            }
+            $message=$null
+            try{
+                Update-LocalModelDiscovery -RepoRoot $root -SdkRegistryProbe $registry -SdkPackageCommand $installer `
+                    -RuntimeProbe {@{status="error";authenticated=$false;message="runtime unavailable"}} `
+                    -HelpProbe {$f.Availability} -LifecycleProbe {$f.Availability.lifecycle} -NowUtc $now | Out-Null
+            }catch{$message=$_.Exception.Message}
+            Assert-True ($message -and $message.Contains("not published") -and (Get-FileHash $path).Hash -ceq $before) "$case failure replaced discovery or hid its failure"
+            if($case -in @("preview","lookup")){Assert-True ($calls.Count -eq 0) "Invalid release information invoked installation"}
+            if($case -eq "later"){
+                $manifest=Get-Content (Join-Path $root "package.json") -Raw | ConvertFrom-Json
+                Assert-True ($manifest.dependencies.'@microsoft/copilot-sdk' -eq "3.0.0") "Successful SDK update was silently rolled back"
+            }
+        }finally{Remove-DiscoveryFixture $root}
+    }
+}
+Run-Test "Refresh repairs missing installed SDK metadata and lockfile drift" {
+    foreach($case in @("missing","lock")){
+        $root=Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString("N"))
+        New-Item -ItemType Directory (Join-Path $root "config") -Force | Out-Null
+        try{
+            Copy-Item (Join-Path $PSScriptRoot "..\config\model-policy.json") (Join-Path $root "config")
+            Set-DiscoverySdkFixture $root
+            if($case -eq "missing"){Remove-Item -LiteralPath (Join-Path $root "node_modules\@microsoft\copilot-sdk\package.json")}
+            else{Set-Content (Join-Path $root "package-lock.json") '{"packages":{}}'}
+            $f=New-OnboardingFixture
+            $installer={param($Root,$Arguments)
+                Assert-True ($Arguments -contains "@microsoft/copilot-sdk@2.0.4" -and $Arguments -notcontains "--dry-run") "Dependency drift was mistaken for a current installation"
+                Set-DiscoverySdkFixture $Root
+            }
+            Update-LocalModelDiscovery -RepoRoot $root -SdkRegistryProbe {"2.0.4"} -SdkPackageCommand $installer `
+                -RuntimeProbe {$f.RuntimeCatalog} -HelpProbe {$f.Availability} -LifecycleProbe {$f.Availability.lifecycle} -NowUtc $now | Out-Null
+            Assert-True (Test-Path (Join-Path $root "data\model-discovery-snapshot.json")) "Repaired SDK did not permit discovery"
+        }finally{Remove-DiscoveryFixture $root}
+    }
+}
 Run-Test "Runtime discovery prefers the installed CLI and honors explicit overrides" {
     $installed=@{Source="C:\Program Files\Copilot\copilot.exe"}
     Assert-True ((Get-LocalCopilotRuntimePath -ExplicitPath "" -InstalledCommand $installed) -ceq $installed.Source) "Installed CLI ignored"
     Assert-True ((Get-LocalCopilotRuntimePath -ExplicitPath "C:\Override\copilot.exe" -InstalledCommand $installed) -ceq "C:\Override\copilot.exe") "Explicit runtime override ignored"
     Assert-True ($null -eq (Get-LocalCopilotRuntimePath -ExplicitPath "" -InstalledCommand $null)) "Missing installation manufactured a runtime path"
+}
+Run-Test "Refresh pins runtime and help to one selected CLI without cross-installation fallback" {
+    $root=Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString("N"))
+    New-Item -ItemType Directory (Join-Path $root "config") -Force | Out-Null
+    $previousPath=$env:COPILOT_CLI_PATH
+    try{
+        Copy-Item (Join-Path $PSScriptRoot "..\config\model-policy.json") (Join-Path $root "config")
+        Set-DiscoverySdkFixture $root
+        $selected=Join-Path $root "selected-cli.ps1"
+        $other=Join-Path $root "other-cli.ps1"
+        Set-Content $other 'Write-Output ''"gpt-other-installation"''; exit 0'
+        $ghCalls=[Collections.Generic.List[string]]::new()
+        function gh {$ghCalls.Add("gh"); '"gpt-other-installation"'}
+        $f=New-OnboardingFixture
+        foreach($helpAvailable in @($true,$false)){
+            Set-Content $selected $(if($helpAvailable){'Write-Output ''"gpt-selected-installation"''; exit 0'}else{'exit 1'})
+            $env:COPILOT_CLI_PATH=$selected
+            $snapshot=Update-LocalModelDiscovery -RepoRoot $root @fixtureSdkIo -RuntimeProbe {
+                param($CliPath)
+                Assert-True ($CliPath -ceq $selected) "Refresh did not pass the selected CLI to runtime discovery"
+                $env:COPILOT_CLI_PATH=$other
+                $f.RuntimeCatalog
+            } -LifecycleProbe {$f.Availability.lifecycle} -NowUtc $now
+            Assert-True ($snapshot.availability.verified -eq $helpAvailable) "Help availability was verified through another installation"
+            Assert-True (($snapshot.availability.models -contains "gpt-selected-installation") -eq $helpAvailable) "Help discovery ignored the pinned selected CLI"
+            Assert-True ($snapshot.availability.models -notcontains "gpt-other-installation" -and $ghCalls.Count -eq 0) "Selected CLI failure fell back to another installation"
+        }
+    }finally{
+        $env:COPILOT_CLI_PATH=$previousPath
+        Remove-DiscoveryFixture $root
+    }
 }
 Run-Test "Official retirement parsing preserves row headers, dates and scoped exceptions" {
     $html=Get-Content (Join-Path $PSScriptRoot "fixtures\model-discovery\github-retirements.html") -Raw
@@ -325,6 +453,70 @@ Run-Test "Same-run onboarding persists catalogs and enters normal profile qualif
         Remove-Item -LiteralPath $root
     }
 }
+Run-Test "Profile review exposes unknown onboarding and incomplete qualification without relabeling denial" {
+    foreach($state in @("unknown","disabled")){
+        $root=Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString("N"))
+        foreach($dir in @("config","data","reports")){New-Item -ItemType Directory (Join-Path $root $dir) -Force | Out-Null}
+        try{
+            $f=New-OnboardingFixture
+            if($state -eq "unknown"){$f.RuntimeCatalog.models[0].Remove("policyState")}else{$f.RuntimeCatalog.models[0].policyState=$state}
+            $f.CapabilityCatalog.models.old.vision=$true
+            $f.CapabilityCatalog.models.old.visionSource="fixture"
+            Copy-Item (Join-Path $PSScriptRoot "..\config\model-policy.json") (Join-Path $root "config")
+            $f.CapabilityCatalog | ConvertTo-Json -Depth 15 | Set-Content (Join-Path $root "config\model-capabilities.json")
+            $f.AliasConfig | ConvertTo-Json -Depth 15 | Set-Content (Join-Path $root "config\model-ranking-aliases.json")
+            $f.PricingAliasConfig | ConvertTo-Json -Depth 15 | Set-Content (Join-Path $root "config\model-pricing-aliases.json")
+            $profiles=Join-Path $root "task-profiles.json"
+            ConvertTo-Json -InputObject @(@{key="orchestrator";model="old";effort="high";context="default"}) | Set-Content $profiles
+            $before=Get-Content $profiles -Raw
+            Write-ModelJsonAtomic (Join-Path $root "data\model-discovery-snapshot.json") (New-ModelDiscoverySnapshot $f.Availability $f.RuntimeCatalog)
+            $review=Invoke-TaskProfileReview -RepoRoot $root -RequireFreshDiscovery `
+                -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -ForceImmediateApply -NowUtc $now
+            $attention=@(Get-ObjectMemberValue $review "needsAttention" | Where-Object {$null -ne $_})
+            $modelAttention=@($attention | Where-Object {$_.stage -eq "Model onboarding" -and $_.subject -eq "future-1.0"})
+            Assert-True ($modelAttention.Count -eq $(if($state -eq "unknown"){1}else{0})) "Unknown access and explicit denial were conflated"
+            Assert-True (@($attention | Where-Object {$_.stage -eq "Role qualification" -and $_.subject -eq "orchestrator"}).Count -eq 1) "Missing role evidence was presented as a complete comparison"
+            $report=Get-Content (Join-Path $root "reports\task-profile-review.md") -Raw
+            Assert-True ($report.Contains("## Needs attention") -and $report.Contains("Next action") -and $report.Contains("retained, not certified")) "Report lacks actionable incomplete-assessment status"
+            Assert-True ((Get-Content $profiles -Raw) -ceq $before) "Reporting changed profile selection or force bypassed missing evidence"
+        }finally{Remove-DiscoveryFixture $root}
+    }
+}
+Run-Test "Profile review reports unknown vision even with no admissible candidates but keeps explicit exclusions distinct" {
+    foreach($case in @("unknown","unsupported","disabled","over-budget")){
+        $root=Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString("N"))
+        foreach($dir in @("config","data","reports")){New-Item -ItemType Directory (Join-Path $root $dir) -Force | Out-Null}
+        try{
+            $f=New-OnboardingFixture
+            $vision=if($case -eq "unsupported"){$false}else{$null}
+            $f.CapabilityCatalog.models.old.vision=$vision
+            $f.RuntimeCatalog.models[0].vision=$vision
+            if($case -eq "disabled"){
+                $f.RuntimeCatalog.models[0].policyState="disabled"
+                $f.RuntimeCatalog.models+=@{id="old";name="Old";policyState="disabled"}
+            }
+            if($case -eq "over-budget"){$f.PricingFetch.content=$f.PricingFetch.content.Replace('$1','$10').Replace('$5','$50').Replace('$0.5','$10').Replace('$2.5','$50')}
+            Copy-Item (Join-Path $PSScriptRoot "..\config\model-policy.json") (Join-Path $root "config")
+            Write-ModelJsonAtomic (Join-Path $root "config\model-capabilities.json") $f.CapabilityCatalog
+            Write-ModelJsonAtomic (Join-Path $root "config\model-ranking-aliases.json") $f.AliasConfig
+            Write-ModelJsonAtomic (Join-Path $root "config\model-pricing-aliases.json") $f.PricingAliasConfig
+            $profiles=Join-Path $root "task-profiles.json"
+            Write-ModelJsonAtomic $profiles @(@{key="visual-ui";model="old";effort="high";context="default"})
+            $before=Get-Content $profiles -Raw
+            Write-ModelJsonAtomic (Join-Path $root "data\model-discovery-snapshot.json") (New-ModelDiscoverySnapshot $f.Availability $f.RuntimeCatalog)
+            $review=Invoke-TaskProfileReview -RepoRoot $root -RequireFreshDiscovery `
+                -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -ForceImmediateApply -NowUtc $now
+            $attention=@($review.needsAttention | Where-Object {$_.stage -eq "Model admissibility" -and $_.subject -eq "visual-ui"})
+            Assert-True ($attention.Count -eq $(if($case -eq "unknown"){1}else{0})) "$case vision evidence was omitted or conflated with an explicit exclusion"
+            if($case -eq "unknown"){
+                Assert-True ($attention[0].reason.Contains("vision_unknown") -and $attention[0].nextAction.Contains("Refresh")) "Missing capability evidence has no actionable reason"
+                $report=Get-Content (Join-Path $root "reports\task-profile-review.md") -Raw
+                Assert-True ($report.Contains("Model admissibility") -and $report.Contains("vision_unknown")) "Profile-scoped unknown vision was omitted from Needs attention"
+            }
+            Assert-True ((Get-Content $profiles -Raw) -ceq $before) "Reporting bypassed eligibility or changed profiles"
+        }finally{Remove-DiscoveryFixture $root}
+    }
+}
 Run-Test "A retired incumbent with no rankable comparison immediately migrates to its exact official successor" {
     $root=Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString("N"))
     foreach($dir in @("config","data","reports")){New-Item -ItemType Directory (Join-Path $root $dir) -Force | Out-Null}
@@ -448,12 +640,13 @@ Run-Test "Persisted discovery snapshot has canonical key order so refreshes diff
     $root=Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString("N"))
     foreach($dir in @("config","data")){New-Item -ItemType Directory (Join-Path $root $dir) -Force | Out-Null}
     try{
+        Set-DiscoverySdkFixture $root
         Copy-Item (Join-Path $PSScriptRoot "..\config\model-policy.json") (Join-Path $root "config")
         $f=New-OnboardingFixture
         $model=$f.RuntimeCatalog.models[0]
         $model.supportedContextTiers=@("default","long_context")
         $model.tokenPrices=@{outputPrice=250;inputPrice=50;cachePrice=5;longContext=@{outputPrice=300;inputPrice=60;maxPromptTokens=900000}}
-        Update-LocalModelDiscovery -RepoRoot $root -RuntimeProbe {$f.RuntimeCatalog} -HelpProbe {$f.Availability} -LifecycleProbe {$f.Availability.lifecycle} -NowUtc $now | Out-Null
+        Update-LocalModelDiscovery -RepoRoot $root @fixtureSdkIo -RuntimeProbe {$f.RuntimeCatalog} -HelpProbe {$f.Availability} -LifecycleProbe {$f.Availability.lifecycle} -NowUtc $now | Out-Null
         function Test-CanonicalKeyOrder($Node){
             if($Node -is [pscustomobject]){
                 $names=@($Node.PSObject.Properties.Name)
@@ -469,15 +662,14 @@ Run-Test "Persisted discovery snapshot has canonical key order so refreshes diff
         Assert-True (@($written.runtime.models[0].supportedReasoningEfforts).Count -eq 2 -and
             (@($written.runtime.models[0].supportedReasoningEfforts) -join ",") -ceq "low,high") "Canonical persistence reordered or lost array values"
     }finally{
-        foreach($file in @(Get-ChildItem -LiteralPath $root -File -Recurse)){Remove-Item -LiteralPath $file.FullName}
-        foreach($dir in @("config","data")){Remove-Item -LiteralPath (Join-Path $root $dir)}
-        Remove-Item -LiteralPath $root
+        Remove-DiscoveryFixture $root
     }
 }
 Run-Test "Local refresh and remote review use a sanitized persistent snapshot without remote authentication" {
     $root=Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString("N"))
     foreach($dir in @("config","data","reports")){New-Item -ItemType Directory (Join-Path $root $dir) -Force | Out-Null}
     try{
+        Set-DiscoverySdkFixture $root
         $f=New-OnboardingFixture
         Copy-Item (Join-Path $PSScriptRoot "..\config\model-policy.json") (Join-Path $root "config")
         $f.CapabilityCatalog | ConvertTo-Json -Depth 15 | Set-Content (Join-Path $root "config\model-capabilities.json")
@@ -485,11 +677,11 @@ Run-Test "Local refresh and remote review use a sanitized persistent snapshot wi
         $f.PricingAliasConfig | ConvertTo-Json -Depth 15 | Set-Content (Join-Path $root "config\model-pricing-aliases.json")
         ConvertTo-Json -InputObject @(@{key="quick";model="old";effort="low";context="default"}) | Set-Content (Join-Path $root "task-profiles.json")
         $path=Join-Path $root "data\model-discovery-snapshot.json"
-        Update-LocalModelDiscovery -RepoRoot $root -RuntimeProbe {$f.RuntimeCatalog} -HelpProbe {$f.Availability} -LifecycleProbe {$f.Availability.lifecycle} -NowUtc $now | Out-Null
+        Update-LocalModelDiscovery -RepoRoot $root @fixtureSdkIo -RuntimeProbe {$f.RuntimeCatalog} -HelpProbe {$f.Availability} -LifecycleProbe {$f.Availability.lifecycle} -NowUtc $now | Out-Null
         $before=Get-Content $path -Raw
         $failed=$false
         try{
-            Update-LocalModelDiscovery -RepoRoot $root -RuntimeProbe {@{status="error";authenticated=$false;models=@();message="fixture outage"}} `
+            Update-LocalModelDiscovery -RepoRoot $root @fixtureSdkIo -RuntimeProbe {@{status="error";authenticated=$false;models=@();message="fixture outage"}} `
                 -HelpProbe {$f.Availability} -LifecycleProbe {$f.Availability.lifecycle} -NowUtc $now | Out-Null
         }catch{$failed=$true}
         Assert-True ($failed -and (Get-Content $path -Raw) -ceq $before) "Failed refresh replaced good snapshot"
@@ -499,7 +691,7 @@ Run-Test "Local refresh and remote review use a sanitized persistent snapshot wi
         )){
             $failed=$false
             try{
-                Update-LocalModelDiscovery -RepoRoot $root -RuntimeProbe {$f.RuntimeCatalog} -HelpProbe {$f.Availability} `
+                Update-LocalModelDiscovery -RepoRoot $root @fixtureSdkIo -RuntimeProbe {$f.RuntimeCatalog} -HelpProbe {$f.Availability} `
                     -LifecycleProbe {$lifecycle} -NowUtc $now | Out-Null
             }catch{$failed=$true}
             Assert-True ($failed -and (Get-Content $path -Raw) -ceq $before) "Retirement failure overwrote or renewed valid metadata"
@@ -525,6 +717,7 @@ Run-Test "Local refresh and remote review use a sanitized persistent snapshot wi
         Remove-Item -LiteralPath $path
         $r=Invoke-TaskProfileReview -RepoRoot $root -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -ForceImmediateApply -NowUtc $now
         Assert-True (-not $r.results[0].resolution.applied -and $r.onboarding.discoverySnapshot.status -eq "missing") "Missing snapshot authorized changes"
+        Assert-True (@($r.needsAttention | Where-Object {$_.stage -eq "Model onboarding" -and $_.subject -eq "quick"}).Count -eq 1) "Missing discovery froze the profile without an actionable incomplete-assessment outcome"
         $report=Get-Content (Join-Path $root "reports\task-profile-review.md") -Raw
         Assert-True ($report.Contains("not live-verified") -and $report.Contains("7 days")) "Recorded availability presented as live"
         $future=ConvertFrom-JsonAsHashtableCompat $before
@@ -553,9 +746,7 @@ Run-Test "Local refresh and remote review use a sanitized persistent snapshot wi
             }
         }
     }finally{
-        foreach($file in @(Get-ChildItem -LiteralPath $root -File -Recurse)){Remove-Item -LiteralPath $file.FullName}
-        foreach($dir in @("config","data","reports")){Remove-Item -LiteralPath (Join-Path $root $dir)}
-        Remove-Item -LiteralPath $root
+        Remove-DiscoveryFixture $root
     }
 }
 Run-Test "Strict review entry point exits nonzero before fetching or writing when discovery is unusable" {

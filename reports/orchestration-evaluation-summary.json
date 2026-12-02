@@ -586,5 +586,5 @@
   ],
   "rawTranscript": "reports\\orchestration-evaluation.json",
   "rawTranscriptSha256": "929252f4ee38e520263ce1b99e6972b7b88533b68388bee188daa10d501ce1d5",
-  "scoringHarnessFingerprint": "5ffd2eedff5a496fe56ef2ad47bb1cd2a50e1ff2391c668d28ac0096ecb61d77"
+  "scoringHarnessFingerprint": "df4c4b864a0b669c9962a133112c916c87ba166922e5b396e1584d8c62c4fe4e"
 }
