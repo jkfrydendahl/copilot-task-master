@@ -1,9 +1,47 @@
-# Workbench Review Dispatch
+# Copilot Workbench
 
-The vocabulary for reviews dispatched by the workbench. Review scope and its
-evidence are distinct from the surrounding workspace.
+The vocabulary for model discovery, task-profile qualification and reviews
+dispatched by the workbench.
 
 ## Language
+
+### Model discovery and selection
+
+**Discovery refresh**:
+An observation of current model availability and capabilities, distinct from
+deciding which model a task profile uses.
+
+**Discovery snapshot**:
+Recorded evidence from a **Discovery refresh**, including when and how the
+observations were obtained.
+
+**Model selectability**:
+A runtime's positive indication that a model can be selected under the applicable
+account and policy context. It does not guarantee successful execution or
+establish **Role qualification**.
+
+**Model onboarding**:
+Establishing the verified identity, **Model selectability** and capability facts
+needed to compare a discovered model. Onboarding alone does not establish
+**Role qualification**.
+
+**Role qualification**:
+An assessment that a model configuration satisfies every required evidence and
+quality dimension for a task profile.
+
+**Profile review**:
+An evaluation of model configurations against a task profile's eligibility,
+evidence and value criteria. It may retain the current configuration without
+certifying its **Role qualification**.
+
+**Needs attention**:
+An outcome indicating that incomplete evidence prevents **Model onboarding** or
+**Role qualification**, distinct from a complete comparison finding no better
+configuration.
+
+### Review dispatch
+
+Review scope and its evidence are distinct from the surrounding workspace.
 
 **Review scope**:
 The task-owned changes and requirements selected for a review.

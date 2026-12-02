@@ -19,3 +19,17 @@ detection; `15-orchestrator-mode.instructions.md` owns task-class agent routing.
 Resolve settings from `task-profiles.json`. Routing supplies execution settings
 within the active delivery stage and approved plan, never workflow exemptions.
 Retain applicable BC/CE domain guidance from the scoped instructions.
+
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues for `jkfrydendahl/copilot-task-master`. Before reading or publishing work items, read `docs\agents\issue-tracker.md`.
+
+### Triage labels
+
+Five canonical triage labels. Before triaging or changing readiness labels, read `docs\agents\triage-labels.md`.
+
+### Domain docs
+
+Single-context: root glossary and ADR directory. Before exploring the codebase, read `docs\agents\domain.md`.
