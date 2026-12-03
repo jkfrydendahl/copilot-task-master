@@ -64,7 +64,7 @@ async function fixture(t) {
             scope: { owned: ["calculator.js"], excluded: [], ambiguous: [] },
             instructions: [join(repository, "AGENTS.md")],
             standards: [join(repository, "standards.md")],
-            spec: [join(repository, "spec.md")],
+            spec: { mode: "local-spec", paths: [join(repository, "spec.md")] },
             axis: "Correctness", prompt: "Assess the selected task changes against the supplied requirement.",
         },
     };
@@ -77,6 +77,28 @@ function nativeReport(prepared, overrides = {}) {
         coverage: "complete", coverageGaps: [],
         invocation: { agent_type: "review", ...prepared.handoff.requestedSettings },
         ...overrides,
+    };
+}
+
+function trackerFixture(fx) {
+    const repository = { id: 41, node_id: "repository-41", full_name: "example/project",
+        url: "https://api.github.com/repos/example/project", html_url: "https://github.com/example/project" };
+    const issue = { id: 1050, node_id: "issue-1050", number: 105,
+        body: "Authoritative issue requirement.", repository_url: repository.url,
+        url: `${repository.url}/issues/105`, html_url: `${repository.html_url}/issues/105`,
+        labels: [{ name: "INCIDENTAL_LABEL" }], state: "open" };
+    const comment = { id: 501, node_id: "comment-501", body: "Selected amendment requirement.",
+        issue_url: issue.url, url: `${repository.url}/issues/comments/501`,
+        html_url: `${issue.html_url}#issuecomment-501` };
+    const github = {
+        getRepository: async () => structuredClone(repository),
+        getIssue: async () => structuredClone(issue),
+        getComment: async () => structuredClone(comment),
+    };
+    return { repository, issue, comment, github,
+        request: { ...fx.request, spec: { mode: "tracker-backed", tracker: "github",
+            host: "github.com", repository: "example/project", issue: 105, comments: [501] } },
+        options: { ...fx.options, github },
     };
 }
 
@@ -97,6 +119,131 @@ test("A native handoff contains the complete selected evidence and records calle
     assert.equal(report.reviewCoverage, "reported-complete");
     assert.equal(report.effectiveConfiguration, null);
     assert.equal(report.effectiveTools, null);
+});
+
+test("Tracker-backed handoffs bind direct issue and selected amendment identities with generated labels", async t => {
+    const fx = await fixture(t);
+    const tracker = trackerFixture(fx);
+    const captured = await captureReview(tracker.request, tracker.options);
+    const prepared = await prepareReview(captured.packetPath, { github: tracker.github });
+    const sources = captured.packet.evidence.inputs.filter(input => input.kind === "spec");
+    assert.deepEqual(sources.map(input => input.content),
+        ["Authoritative issue requirement.", "Selected amendment requirement."]);
+    assert.deepEqual(sources.map(input => input.label),
+        ["github.com/example/project#105", "github.com/example/project#105 (comment 501)"]);
+    assert.equal(sources[0].source.repositoryId, 41);
+    assert.equal(sources[0].source.issueId, 1050);
+    assert.equal(sources[1].source.commentId, 501);
+    assert.equal(sources[1].source.issueUrl, "https://api.github.com/repos/example/project/issues/105");
+    assert.ok(sources.every(input => !input.path && input.observedAtUtc));
+    assert.match(prepared.prompt, /Selected amendment requirement/);
+    assert.doesNotMatch(prepared.prompt, /INCIDENTAL_LABEL|Requirement: the exported value must be two/);
+    const result = await recordReview(prepared.handoffPath, nativeReport(prepared));
+    assert.equal(result.specProvenance, "tracker-backed");
+    assert.equal(result.trackerFreshness, "not-revalidated-at-acceptance");
+});
+
+test("Preparation rejects changed or unavailable bound sources without treating labels or state as requirements", async t => {
+    const fx = await fixture(t);
+    const tracker = trackerFixture(fx);
+    const captured = await captureReview(tracker.request, tracker.options);
+    for (const [object, field, value, code] of [
+        [tracker.issue, "body", "Changed authoritative requirement.", "STALE_SOURCE"],
+        [tracker.comment, "body", "Changed selected amendment.", "STALE_SOURCE"],
+        [tracker.repository, "id", 42, "STALE_SOURCE"],
+        [tracker.issue, "node_id", "replacement-issue", "STALE_SOURCE"],
+        [tracker.comment, "node_id", "replacement-comment", "STALE_SOURCE"],
+        [tracker.comment, "issue_url", "https://api.github.com/repos/example/project/issues/106", "TRACKER_IDENTITY"],
+    ]) {
+        const original = object[field];
+        object[field] = value;
+        await assert.rejects(prepareReview(captured.packetPath, { github: tracker.github }), { code });
+        object[field] = original;
+    }
+    const getIssue = tracker.github.getIssue;
+    tracker.github.getIssue = async () => { throw new Error("HTTP 403; Bearer fixture-secret"); };
+    await assert.rejects(prepareReview(captured.packetPath, { github: tracker.github }), error =>
+        error.code === "TRACKER_READ_FAILED" && !error.message.includes("fixture-secret"));
+    tracker.github.getIssue = getIssue;
+    tracker.issue.labels = [{ name: "Unrelated label change" }];
+    tracker.issue.state = "closed";
+    tracker.issue.updated_at = "2030-01-01T00:00:00Z";
+    const prepared = await prepareReview(captured.packetPath, { github: tracker.github });
+    assert.match(prepared.prompt, /Authoritative issue requirement/);
+    assert.doesNotMatch(prepared.prompt, /Unrelated label change/);
+});
+
+test("Caller-labeled local artifacts and unsupported trackers cannot satisfy tracker-backed capture", async t => {
+    const fx = await fixture(t);
+    const tracker = trackerFixture(fx);
+    for (const [spec, code] of [
+        [[join(fx.repository, "spec.md")], "SPEC_MIGRATION_REQUIRED"],
+        [{ mode: "local-spec", paths: fx.request.spec.paths, label: "GitHub issue #105" }, "INVALID_SOURCE"],
+        [{ ...tracker.request.spec, paths: fx.request.spec.paths }, "INVALID_SOURCE"],
+        [{ ...tracker.request.spec, tracker: "azure-boards" }, "UNSUPPORTED_TRACKER"],
+        [{ ...tracker.request.spec, host: "enterprise.example" }, "UNSUPPORTED_TRACKER"],
+        [{ ...tracker.request.spec, repository: "../project" }, "INVALID_SOURCE"],
+        [{ ...tracker.request.spec, comments: [501, 501] }, "INVALID_SOURCE"],
+        [{ ...tracker.request.spec, comments: ["501"] }, "INVALID_SOURCE"],
+    ]) {
+        await assert.rejects(captureReview({ ...tracker.request, spec }, tracker.options), { code });
+    }
+    tracker.github.getRepository = async () => { throw new Error("HTTP 404: not found"); };
+    await assert.rejects(captureReview(tracker.request, tracker.options), { code: "TRACKER_READ_FAILED" });
+});
+
+test("Tracker capture verifies host, repository, issue and selected comment ownership instead of trusting response labels", async t => {
+    const fx = await fixture(t);
+    const tracker = trackerFixture(fx);
+    for (const [object, field, value, code] of [
+        [tracker.repository, "full_name", "other/project", "TRACKER_IDENTITY"],
+        [tracker.repository, "url", "https://api.enterprise.example/repos/example/project", "TRACKER_IDENTITY"],
+        [tracker.issue, "number", 106, "TRACKER_IDENTITY"],
+        [tracker.issue, "repository_url", "https://api.github.com/repos/other/project", "TRACKER_IDENTITY"],
+        [tracker.issue, "html_url", "https://github.com/other/project/issues/105", "TRACKER_IDENTITY"],
+        [tracker.issue, "pull_request", {}, "TRACKER_IDENTITY"],
+        [tracker.comment, "id", 502, "TRACKER_IDENTITY"],
+        [tracker.comment, "issue_url", "https://api.github.com/repos/example/project/issues/106", "TRACKER_IDENTITY"],
+        [tracker.comment, "body", undefined, "TRACKER_CONTENT"],
+        [tracker.issue, "body", undefined, "TRACKER_CONTENT"],
+    ]) {
+        const existed = Object.hasOwn(object, field);
+        const original = object[field];
+        object[field] = value;
+        await assert.rejects(captureReview(tracker.request, tracker.options), { code });
+        if (existed) object[field] = original;
+        else delete object[field];
+    }
+    tracker.issue.body = null;
+    tracker.github.getComment = async () => { throw new Error("Unselected chatter must not be fetched"); };
+    const captured = await captureReview({ ...tracker.request,
+        spec: { ...tracker.request.spec, comments: [] } }, tracker.options);
+    const sources = captured.packet.evidence.inputs.filter(input => input.kind === "spec");
+    assert.equal(sources.length, 1);
+    assert.equal(sources[0].content, "");
+    assert.equal(sources[0].bodyNull, true);
+});
+
+test("Historical local packets and handoffs remain usable without being promoted to tracker-verified evidence", async t => {
+    const fx = await fixture(t);
+    const captured = await captureReview(fx.request, fx.options);
+    const { id, ...historical } = captured.packet;
+    historical.schemaVersion = 1;
+    historical.request = { ...fx.request, spec: fx.request.spec.paths };
+    delete historical.evidence.specSource;
+    historical.id = createHash("sha256").update(JSON.stringify(historical)).digest("hex");
+    await writeFile(captured.packetPath, JSON.stringify(historical));
+    const prepared = await prepareReview(captured.packetPath);
+    assert.equal(prepared.handoff.specProvenance, "historical-local-unverified");
+    assert.doesNotMatch(prepared.prompt, /Requirement provenance: tracker-backed/);
+    const { id: handoffId, specProvenance, ...oldHandoff } = prepared.handoff;
+    oldHandoff.id = createHash("sha256").update(JSON.stringify(oldHandoff)).digest("hex");
+    await writeFile(prepared.handoffPath, JSON.stringify(oldHandoff));
+    const result = await recordReview(prepared.handoffPath, nativeReport({ handoff: oldHandoff }));
+    assert.equal(result.freshness, "current");
+    assert.equal(result.specProvenance, "historical-local-unverified");
+    assert.equal(result.trackerFreshness, "historical-unverified");
+    await assert.rejects(captureReview(historical.request, fx.options), { code: "SPEC_MIGRATION_REQUIRED" });
 });
 
 test("Changed evidence blocks native launch-material preparation", async t => {
@@ -271,10 +418,11 @@ test("Modified native prompt material cannot be recorded as the original complet
     await assert.rejects(recordReview(prepared.handoffPath, nativeReport(prepared)), { code: "INVALID_HANDOFF" });
 });
 
-test("A rehashed handoff cannot change the captured review axis or profile tool declaration", async t => {
+test("A rehashed handoff cannot change the captured review axis, provenance or profile tool declaration", async t => {
     const fx = await fixture(t);
     const captured = await captureReview(fx.request, fx.options);
-    for (const change of [{ axis: "An unrelated axis" }, { profileDeclaredTools: "verified shell access" }]) {
+    for (const change of [{ axis: "An unrelated axis" }, { specProvenance: "tracker-backed" },
+        { profileDeclaredTools: "verified shell access" }]) {
         const prepared = await prepareReview(captured.packetPath);
         const { id, ...body } = { ...prepared.handoff, ...change };
         const modified = { ...body, id: createHash("sha256").update(JSON.stringify(body)).digest("hex") };
@@ -301,10 +449,13 @@ test("Results must identify their handoff and cannot claim complete coverage wit
 
 test("A stage may explicitly report no spec without inventing requirements", async t => {
     const fx = await fixture(t);
-    await assert.rejects(captureReview({ ...fx.request, spec: [] }, fx.options), { code: "INVALID_REQUEST" });
-    const captured = await captureReview({ ...fx.request, spec: [], specUnavailable: "No spec; Spec axis skipped." }, fx.options);
+    await assert.rejects(captureReview({ ...fx.request, spec: { mode: "no-spec", reason: " " } }, fx.options),
+        { code: "INVALID_SOURCE" });
+    const captured = await captureReview({ ...fx.request,
+        spec: { mode: "no-spec", reason: "No spec; Spec axis skipped." } }, fx.options);
     const prepared = await prepareReview(captured.packetPath);
     assert.match(prepared.prompt, /No spec; Spec axis skipped/);
+    assert.equal(prepared.handoff.specProvenance, "no-spec");
 });
 
 test("Native cancellation and missing output remain incomplete and preserve partial findings safely", async t => {
