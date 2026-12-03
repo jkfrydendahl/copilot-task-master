@@ -106,7 +106,9 @@ test("A native handoff contains the complete selected evidence and records calle
     const fx = await fixture(t);
     const captured = await captureReview(fx.request, fx.options);
     const prepared = await prepareReview(captured.packetPath);
-    const result = await recordReview(prepared.handoffPath, nativeReport(prepared));
+    const result = await recordReview(prepared.handoffPath, nativeReport(prepared), {
+        github: { getRepository: () => { throw new Error("Local specs must not read tracker sources."); } },
+    });
     assert.equal(result.execution, "completed");
     assert.equal(result.freshness, "current");
     assert.equal(result.axis, "Correctness");
@@ -121,7 +123,7 @@ test("A native handoff contains the complete selected evidence and records calle
     assert.equal(report.effectiveTools, null);
 });
 
-test("Tracker-backed handoffs bind direct issue and selected amendment identities with generated labels", async t => {
+test("Tracker-backed handoffs bind selected identities and accept unchanged requirements despite incidental updates", async t => {
     const fx = await fixture(t);
     const tracker = trackerFixture(fx);
     const captured = await captureReview(tracker.request, tracker.options);
@@ -138,9 +140,134 @@ test("Tracker-backed handoffs bind direct issue and selected amendment identitie
     assert.ok(sources.every(input => !input.path && input.observedAtUtc));
     assert.match(prepared.prompt, /Selected amendment requirement/);
     assert.doesNotMatch(prepared.prompt, /INCIDENTAL_LABEL|Requirement: the exported value must be two/);
-    const result = await recordReview(prepared.handoffPath, nativeReport(prepared));
+    tracker.issue.labels = [{ name: "Unrelated label change" }];
+    tracker.issue.state = "closed";
+    tracker.issue.comments = 42;
+    tracker.issue.updated_at = "2030-01-01T00:00:00Z";
+    tracker.comment.updated_at = "2030-01-01T00:00:00Z";
+    const result = await recordReview(prepared.handoffPath, nativeReport(prepared), { github: tracker.github });
+    assert.equal(result.freshness, "current");
+    assert.deepEqual(result.errors, []);
     assert.equal(result.specProvenance, "tracker-backed");
-    assert.equal(result.trackerFreshness, "not-revalidated-at-acceptance");
+    assert.equal(result.trackerFreshness, "current-at-acceptance");
+});
+
+test("Acceptance rejects changed tracker requirements while retaining findings and provenance", async t => {
+    const fx = await fixture(t);
+    const tracker = trackerFixture(fx);
+    const amendment = { ...tracker.comment, id: 502, node_id: "comment-502",
+        body: "Second selected amendment requirement.",
+        url: `${tracker.repository.url}/issues/comments/502`,
+        html_url: `${tracker.issue.html_url}#issuecomment-502` };
+    tracker.request.spec.comments.push(502);
+    tracker.github.getComment = async (_host, _repository, id) => {
+        const comment = [tracker.comment, amendment].find(comment => comment.id === id);
+        if (!comment) throw new Error("An unselected comment must not be fetched.");
+        return structuredClone(comment);
+    };
+    const captured = await captureReview(tracker.request, tracker.options);
+    const prepared = await prepareReview(captured.packetPath, { github: tracker.github });
+    for (const [object, field, value, code] of [
+        [tracker.issue, "body", "Changed authoritative requirement after the review.", "STALE_SOURCE"],
+        [tracker.comment, "body", "Changed first selected amendment.", "STALE_SOURCE"],
+        [amendment, "body", "Changed second selected amendment.", "STALE_SOURCE"],
+        [tracker.issue, "body", null, "STALE_SOURCE"],
+        [tracker.repository, "id", 42, "STALE_SOURCE"],
+        [tracker.issue, "node_id", "replacement-issue", "STALE_SOURCE"],
+        [amendment, "node_id", "replacement-comment", "STALE_SOURCE"],
+        [amendment, "issue_url", "https://api.github.com/repos/example/project/issues/106", "TRACKER_IDENTITY"],
+        [amendment, "body", undefined, "TRACKER_CONTENT"],
+    ]) {
+        const original = object[field];
+        object[field] = value;
+        const result = await recordReview(prepared.handoffPath, nativeReport(prepared, {
+            findings: "Findings about the original requirements.",
+        }), { github: tracker.github });
+        assert.equal(result.execution, "completed");
+        assert.equal(result.freshness, "stale");
+        assert.equal(result.reviewCoverage, "incomplete-stale");
+        assert.equal(result.specProvenance, "tracker-backed");
+        assert.equal(result.trackerFreshness, "unverified-at-acceptance");
+        assert.deepEqual(result.errors.map(error => error.code), [code]);
+        assert.match(result.errors[0].message, /recapture/i);
+        const recorded = JSON.parse(await readFile(result.resultPath, "utf8"));
+        assert.equal(recorded.freshness, "stale");
+        assert.equal(recorded.findings, "Findings about the original requirements.");
+        object[field] = original;
+    }
+});
+
+test("Acceptance rejects deleted or unavailable tracker sources without fallback or promotion of rejected results", async t => {
+    const fx = await fixture(t);
+    const tracker = trackerFixture(fx);
+    const captured = await captureReview(tracker.request, tracker.options);
+    const prepared = await prepareReview(captured.packetPath, { github: tracker.github });
+    const rejected = [];
+    for (const [method, message] of [
+        ["getIssue", "HTTP 404: deleted issue"],
+        ["getComment", "HTTP 404: deleted amendment"],
+        ["getRepository", "HTTP 403: access denied"],
+        ["getIssue", "Network unavailable; Bearer fixture-secret"],
+    ]) {
+        const original = tracker.github[method];
+        tracker.github[method] = async () => { throw new Error(message); };
+        const result = await recordReview(prepared.handoffPath, nativeReport(prepared, {
+            findings: "Retained findings from before the access failure.",
+        }), { github: tracker.github });
+        assert.equal(result.freshness, "stale");
+        assert.equal(result.reviewCoverage, "incomplete-stale");
+        assert.equal(result.specProvenance, "tracker-backed");
+        assert.equal(result.trackerFreshness, "unverified-at-acceptance");
+        assert.deepEqual(result.errors.map(error => error.code), ["TRACKER_READ_FAILED"]);
+        assert.match(result.errors[0].message, /Restore access and recapture; no local fallback/);
+        assert.doesNotMatch(result.errors[0].message, /fixture-secret/);
+        rejected.push(result.resultPath);
+        tracker.github[method] = original;
+    }
+    const recaptured = await captureReview(tracker.request, tracker.options);
+    const newReview = await prepareReview(recaptured.packetPath, { github: tracker.github });
+    const current = await recordReview(newReview.handoffPath, nativeReport(newReview), { github: tracker.github });
+    assert.equal(current.freshness, "current");
+    for (const path of rejected) {
+        const recorded = JSON.parse(await readFile(path, "utf8"));
+        assert.equal(recorded.freshness, "stale");
+        assert.equal(recorded.trackerFreshness, "unverified-at-acceptance");
+        assert.equal(recorded.findings, "Retained findings from before the access failure.");
+    }
+});
+
+test("Acceptance rejects local evidence changed while authoritative tracker sources are read", async t => {
+    const fx = await fixture(t);
+    const tracker = trackerFixture(fx);
+    const captured = await captureReview(tracker.request, tracker.options);
+    const prepared = await prepareReview(captured.packetPath, { github: tracker.github });
+    const getIssue = tracker.github.getIssue;
+    tracker.github.getIssue = async (...args) => {
+        await writeFile(join(fx.repository, "calculator.js"), "export const value = 99;\n");
+        return getIssue(...args);
+    };
+    const result = await recordReview(prepared.handoffPath, nativeReport(prepared), { github: tracker.github });
+    assert.equal(result.freshness, "stale");
+    assert.equal(result.reviewCoverage, "incomplete-stale");
+    assert.equal(result.trackerFreshness, "unverified-at-acceptance");
+    assert.deepEqual(result.errors.map(error => error.code), ["STALE_PACKET"]);
+});
+
+test("Acceptance rejects handoff material changed while authoritative tracker sources are read", async t => {
+    const fx = await fixture(t);
+    const tracker = trackerFixture(fx);
+    const captured = await captureReview(tracker.request, tracker.options);
+    const prepared = await prepareReview(captured.packetPath, { github: tracker.github });
+    const getIssue = tracker.github.getIssue;
+    tracker.github.getIssue = async (...args) => {
+        await writeFile(prepared.handoff.promptPath, "Replacement material after review.");
+        return getIssue(...args);
+    };
+    const result = await recordReview(prepared.handoffPath, nativeReport(prepared), { github: tracker.github });
+    assert.equal(result.freshness, "stale");
+    assert.equal(result.reviewCoverage, "incomplete-stale");
+    assert.equal(result.trackerFreshness, "unverified-at-acceptance");
+    assert.deepEqual(result.errors.map(error => error.code), ["INVALID_HANDOFF"]);
 });
 
 test("Preparation rejects changed or unavailable bound sources without treating labels or state as requirements", async t => {
@@ -239,7 +366,9 @@ test("Historical local packets and handoffs remain usable without being promoted
     const { id: handoffId, specProvenance, ...oldHandoff } = prepared.handoff;
     oldHandoff.id = createHash("sha256").update(JSON.stringify(oldHandoff)).digest("hex");
     await writeFile(prepared.handoffPath, JSON.stringify(oldHandoff));
-    const result = await recordReview(prepared.handoffPath, nativeReport({ handoff: oldHandoff }));
+    const result = await recordReview(prepared.handoffPath, nativeReport({ handoff: oldHandoff }), {
+        github: { getRepository: () => { throw new Error("Historical evidence must not acquire tracker provenance."); } },
+    });
     assert.equal(result.freshness, "current");
     assert.equal(result.specProvenance, "historical-local-unverified");
     assert.equal(result.trackerFreshness, "historical-unverified");
@@ -456,6 +585,12 @@ test("A stage may explicitly report no spec without inventing requirements", asy
     const prepared = await prepareReview(captured.packetPath);
     assert.match(prepared.prompt, /No spec; Spec axis skipped/);
     assert.equal(prepared.handoff.specProvenance, "no-spec");
+    const result = await recordReview(prepared.handoffPath, nativeReport(prepared), {
+        github: { getRepository: () => { throw new Error("No-spec must not read tracker sources."); } },
+    });
+    assert.equal(result.freshness, "current");
+    assert.equal(result.specProvenance, "no-spec");
+    assert.equal(result.trackerFreshness, "not-applicable");
 });
 
 test("Native cancellation and missing output remain incomplete and preserve partial findings safely", async t => {

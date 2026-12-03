@@ -540,7 +540,7 @@ async function loadHandoff(handoffPath) {
     return { handoff, packet, env };
 }
 
-export async function recordReview(handoffPath, report) {
+export async function recordReview(handoffPath, report, options = {}) {
     const { handoff, packet, env } = await loadHandoff(handoffPath);
     if (report?.handoffId !== handoff.id ||
         !["completed", "failed", "cancelled"].includes(report.execution) ||
@@ -566,7 +566,7 @@ export async function recordReview(handoffPath, report) {
         effectiveConfiguration: null, effectiveTools: null, runtimeVerification: "unavailable",
         preparedAt: handoff.preparedAt,
         specProvenance: specProvenance(packet),
-        trackerFreshness: specProvenance(packet) === "tracker-backed" ? "not-revalidated-at-acceptance" :
+        trackerFreshness: specProvenance(packet) === "tracker-backed" ? "unverified-at-acceptance" :
             packet.schemaVersion === 1 ? "historical-unverified" : "not-applicable",
     };
     const expected = handoff.requestedSettings;
@@ -586,7 +586,16 @@ export async function recordReview(handoffPath, report) {
     }
     try {
         await assertCurrent(packet, env);
+        await assertSources(packet, options.github);
+        if (result.specProvenance === "tracker-backed") {
+            const current = await loadHandoff(handoffPath);
+            if (current.handoff.id !== handoff.id) {
+                fail("INVALID_HANDOFF", "Native handoff changed during source revalidation. Recapture and review the current evidence.");
+            }
+            await assertCurrent(packet, env);
+        }
         result.freshness = "current";
+        if (result.specProvenance === "tracker-backed") result.trackerFreshness = "current-at-acceptance";
     } catch (error) {
         result.freshness = "stale";
         result.errors.push({ code: error.code ?? "FRESHNESS_ERROR", message: reviewErrorText(error) });
