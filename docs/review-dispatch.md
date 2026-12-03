@@ -177,24 +177,38 @@ node $review record --handoff C:\Session\reviews\review-ID\handoff-ID.json --rep
 ```
 
 Recording verifies the handoff/prompt against the packet and checks current
-**local snapshot** freshness. Changed evidence, references, local inputs,
-profile/catalog/definition or workspace inventory makes the result `stale` / `incomplete-stale`, retaining
-findings. Inventory freshness includes same-status excluded-file content edits.
-Invocation mismatches and missing completed output fail acceptance explicitly.
-No replacement worker or credit-consuming retry starts automatically.
+**local snapshot** freshness. For tracker-backed packets it also re-fetches the
+repository, issue body and every selected amendment, verifying their identities,
+comment association and requirement content against the captured evidence.
+Handoff/prompt integrity and the local snapshot are checked again after those
+remote reads. Changed evidence, references, local inputs, profile/catalog/definition,
+workspace inventory or bound tracker requirements makes the result `stale` /
+`incomplete-stale`, retaining findings and actionable errors. Deleted, inaccessible
+or otherwise unverifiable tracker sources likewise reject acceptance; there is
+no local-spec/no-spec fallback. Inventory freshness includes same-status
+excluded-file content edits. Invocation mismatches and missing completed output
+fail acceptance explicitly. No replacement worker or credit-consuming retry
+starts automatically.
 
-Tracker-backed results currently report
-`trackerFreshness: "not-revalidated-at-acceptance"` separately from local
-`freshness`. Remote revalidation before result acceptance is the dependent #109
-slice, not a guarantee of this source-capture/preparation slice. Do not interpret
-local `freshness: "current"` as current tracker requirements or accept that
-bounded evidence as a complete tracker-freshness gate.
+An accepted tracker-backed result reports
+`trackerFreshness: "current-at-acceptance"`; a rejected freshness check leaves
+`trackerFreshness: "unverified-at-acceptance"` and records why verification failed.
+`freshness: "current"` now requires both local and tracker checks to pass for those
+packets. State, labels, update timestamps and unselected progress changes alone
+do not stale requirements. Changed requirements require authoritative recapture
+and a new review, not promotion of the old findings. Existing result artifacts
+are never rewritten or automatically promoted when access is restored.
+Historical results retain their original bounded freshness claims.
+
+Freshness is observed at preparation and acceptance boundaries, not perpetually
+or atomically across GitHub and the local workspace. Source binding and freshness
+do not replace semantic Spec review or prove the chosen requirements are correct.
 
 ## Guarantees and limits
 
 The public module interface is `captureReview(request, options)`,
-`prepareReview(packetPath, options)` and `recordReview(handoffPath, report)`.
-Capture/preparation use the selected client's existing `gh` authentication
+`prepareReview(packetPath, options)` and `recordReview(handoffPath, report, options)`.
+Capture, preparation and acceptance use the selected client's existing `gh` authentication
 without installing tools, logging in, changing tracker settings or writing to
 GitHub. Their optional `options.github` read adapter exposes
 `getRepository(host, repository)`, `getIssue(host, repository, issueNumber)` and
