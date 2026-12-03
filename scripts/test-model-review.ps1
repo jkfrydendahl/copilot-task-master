@@ -139,6 +139,22 @@ Run-Test "Workflow persists price updates and runs all new suites" {
         Assert-True ($runner.Contains($file)) "Runner omits $file"
     }
 }
+Run-Test "PR project checks stay offline and separate from monthly publication" {
+    $workflow=Get-Content (Join-Path $repo ".github\workflows\pr-project-checks.yml") -Raw
+    Assert-True ($workflow -match '(?m)^  pull_request:' -and $workflow -notmatch 'pull_request_target|paths-ignore:|paths:') "PR checks are privileged or can skip changed contributions"
+    Assert-True ($workflow -match '(?m)^permissions:\r?\n  contents: read' -and
+        $workflow -notmatch '(?m)^\s+[\w-]+:\s*write\s*$') "PR checks need only read access"
+    Assert-True ($workflow -match 'persist-credentials:\s*false' -and
+        $workflow -notmatch 'secrets\.|GH_TOKEN|COPILOT_GITHUB_TOKEN') "PR tests receive publication/account credentials"
+    Assert-True ($workflow -match 'run:\s*npm ci --ignore-scripts --no-audit --no-fund' -and
+        $workflow -notmatch 'npm (install|update)') "PR checks do not use the locked dependency baseline"
+    Assert-True ($workflow -match 'run:\s*\.\\scripts\\test-all\.ps1') "PR checks bypass the full project-check runner"
+    foreach ($command in @("refresh-model-catalog.ps1","review-task-profiles.ps1","create-pull-request")) {
+        Assert-True (-not $workflow.Contains($command)) "PR checks invoke discovery or publication: $command"
+    }
+    $monthly=Get-Content (Join-Path $repo ".github\workflows\monthly-task-profile-review.yml") -Raw
+    Assert-True ($monthly -notmatch '(?m)^  pull_request(?:_target)?:') "Monthly publication runs on a PR event"
+}
 Run-Test "Report rows preserve missing values and escape external table content" {
     $row = Format-ModelReportRow @($null, 0, $false, "pipe|value")
     Assert-True ($row -eq "| n/a | 0 | False | pipe&#124;value |") "Report column shape changed"

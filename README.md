@@ -534,6 +534,16 @@ The former combined ranking module and its legacy snapshot/bucket pipeline have 
 .\scripts\review-task-profiles.ps1
 ```
 
+The separate **PR project checks** workflow runs the same full project-check runner
+on PRs using Windows and Node.js 22, with locked dependencies installed by
+`npm ci --ignore-scripts --no-audit --no-fund`. It uses controlled test fixtures,
+read-only repository access and no account secrets, live discovery, inference,
+report generation or PR publication. The monthly review workflow remains separate.
+
+Its stable check name is **Project checks**. Workflow delivery does not make that
+check required: verify an actual PR run before separately authorizing main
+protection. PR publication requires fresh approval; the maintainer owns merges.
+
 For isolated agent-ownership coverage on Windows PowerShell 5.1 (without the PowerShell 7-only model pipeline tests), run:
 
 ```powershell
