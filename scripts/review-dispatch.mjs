@@ -74,7 +74,115 @@ function scopePath(value) {
     return path;
 }
 
-function validateRequest(request) {
+const repositoryName = /^[A-Za-z0-9-]+\/[A-Za-z0-9_.-]+$/;
+const positiveId = value => Number.isSafeInteger(value) && value > 0;
+
+function validateSpec(request, legacy) {
+    if (legacy) {
+        if (!Array.isArray(request.spec) ||
+            (!request.spec.length && (typeof request.specUnavailable !== "string" || !request.specUnavailable.trim())) ||
+            request.spec.some(path => typeof path !== "string" || !isAbsolute(path))) {
+            fail("INVALID_REQUEST", "Historical spec inputs must be absolute paths or an explained absence.");
+        }
+        return;
+    }
+    if (Array.isArray(request.spec) || request.specUnavailable !== undefined) {
+        fail("SPEC_MIGRATION_REQUIRED",
+            'Declare spec as {mode:"local-spec",paths:[absolute paths]}, {mode:"tracker-backed",...}, or {mode:"no-spec",reason:"..."}. Legacy spec paths cannot establish tracker identity.');
+    }
+    const spec = request.spec;
+    if (!spec || !["local-spec", "tracker-backed", "no-spec"].includes(spec.mode)) {
+        fail("INVALID_SOURCE", "An explicit supported spec provenance mode is required.");
+    }
+    const allowed = spec.mode === "local-spec" ? ["mode", "paths"] : spec.mode === "no-spec" ?
+        ["mode", "reason"] : ["mode", "tracker", "host", "repository", "issue", "comments"];
+    if (Object.keys(spec).some(key => !allowed.includes(key))) {
+        fail("INVALID_SOURCE", `Unexpected ${spec.mode} source fields. Do not mix provenance modes; tracker labels are generated, not caller-supplied.`);
+    }
+    if (spec.mode === "local-spec" && (!Array.isArray(spec.paths) || !spec.paths.length ||
+        spec.paths.some(path => typeof path !== "string" || !isAbsolute(path)))) {
+        fail("INVALID_SOURCE", "local-spec requires a nonempty array of absolute paths.");
+    }
+    if (spec.mode === "no-spec" && (typeof spec.reason !== "string" || !spec.reason.trim())) {
+        fail("INVALID_SOURCE", "no-spec requires a nonempty reason; the Review stage owns the skipped Spec axis.");
+    }
+    if (spec.mode === "tracker-backed") {
+        if (spec.tracker !== "github" || spec.host !== "github.com") {
+            fail("UNSUPPORTED_TRACKER", "Only GitHub Issues on github.com is supported. Select local-spec or no-spec explicitly if intended; failed tracker reads never fall back.");
+        }
+        if (typeof spec.repository !== "string" || !repositoryName.test(spec.repository) ||
+            [".", ".."].includes(spec.repository.split("/")[1]) || !positiveId(spec.issue) ||
+            !Array.isArray(spec.comments) || spec.comments.some(id => !positiveId(id)) ||
+            new Set(spec.comments).size !== spec.comments.length) {
+            fail("INVALID_SOURCE", "tracker-backed requires an owner/repository, a positive issue number and distinct selected amendment-comment IDs (or comments: []).");
+        }
+    }
+}
+
+function githubApi(host, endpoint) {
+    const stdout = execFileSync("gh", ["api", "--hostname", host, "--method", "GET", endpoint],
+        { encoding: "utf8", maxBuffer: packetLimit, timeout: 30_000,
+            env: { ...process.env, GH_PROMPT_DISABLED: "1" }, stdio: ["ignore", "pipe", "pipe"] });
+    return JSON.parse(stdout);
+}
+
+async function trackerInputs(spec, adapter) {
+    if (spec.mode !== "tracker-backed") return [];
+    const github = adapter ?? {
+        getRepository: (host, repository) => githubApi(host, `repos/${repository}`),
+        getIssue: (host, repository, issue) => githubApi(host, `repos/${repository}/issues/${issue}`),
+        getComment: (host, repository, comment) => githubApi(host, `repos/${repository}/issues/comments/${comment}`),
+    };
+    async function read(method, ...args) {
+        try {
+            return await github[method](spec.host, spec.repository, ...args);
+        } catch (error) {
+            fail("TRACKER_READ_FAILED", `Unable to verify ${spec.host}/${spec.repository} via ${method}: ${reviewErrorText(error)}. Restore access and recapture; no local fallback was used.`);
+        }
+    }
+    function requireIdentity(condition, description) {
+        if (!condition) fail("TRACKER_IDENTITY", `${description} does not match the declared GitHub source. Correct the reference and recapture.`);
+    }
+    const repository = await read("getRepository");
+    requireIdentity(repository && positiveId(repository.id) && typeof repository.node_id === "string" &&
+        repository.node_id.trim() && typeof repository.full_name === "string" &&
+        repository.full_name.toLowerCase() === spec.repository.toLowerCase() &&
+        repository.url === `https://api.github.com/repos/${repository.full_name}` &&
+        repository.html_url === `https://github.com/${repository.full_name}`, "Repository identity");
+    const issue = await read("getIssue", spec.issue);
+    const issueUrl = `${repository.url}/issues/${spec.issue}`;
+    const issueHtmlUrl = `${repository.html_url}/issues/${spec.issue}`;
+    requireIdentity(issue && positiveId(issue.id) && typeof issue.node_id === "string" && issue.node_id.trim() &&
+        issue.number === spec.issue && issue.repository_url === repository.url &&
+        issue.url === issueUrl && issue.html_url === issueHtmlUrl && !Object.hasOwn(issue, "pull_request"), "Issue identity");
+    const binding = { tracker: "github", host: spec.host, repository: repository.full_name,
+        repositoryId: repository.id, repositoryNodeId: repository.node_id,
+        issueId: issue.id, issueNodeId: issue.node_id, issueNumber: issue.number, issueUrl };
+    const label = `${spec.host}/${repository.full_name}#${issue.number}`;
+    function input(response, source, sourceLabel) {
+        const bodyNull = source.type === "issue" && response.body === null;
+        if (!bodyNull && typeof response.body !== "string") {
+            fail("TRACKER_CONTENT", `${sourceLabel} has no verifiable textual body. Restore the source and recapture.`);
+        }
+        const content = bodyNull ? "" : response.body;
+        return { kind: "spec", label: sourceLabel, source: { ...binding, ...source },
+            content: text(Buffer.from(content), sourceLabel), bodyNull, sha256: digest(content),
+            observedAtUtc: new Date().toISOString(),
+            observation: adapter ? "caller-supplied GitHub read adapter" : "gh api GET" };
+    }
+    const inputs = [input(issue, { type: "issue", url: issue.url, htmlUrl: issue.html_url }, label)];
+    for (const id of spec.comments) {
+        const comment = await read("getComment", id);
+        requireIdentity(comment && comment.id === id && typeof comment.node_id === "string" && comment.node_id.trim() &&
+            comment.issue_url === issueUrl && comment.url === `${repository.url}/issues/comments/${id}` &&
+            comment.html_url === `${issueHtmlUrl}#issuecomment-${id}`, "Selected amendment-comment identity and owning issue");
+        inputs.push(input(comment, { type: "comment", commentId: id, commentNodeId: comment.node_id,
+            url: comment.url, htmlUrl: comment.html_url }, `${label} (comment ${id})`));
+    }
+    return inputs;
+}
+
+function validateRequest(request, { legacy = false } = {}) {
     for (const name of ["repository", "base", "head", "profile", "axis", "prompt"]) {
         if (typeof request?.[name] !== "string" || !request[name].trim()) {
             fail("INVALID_REQUEST", `A nonempty ${name} is required.`);
@@ -87,14 +195,13 @@ function validateRequest(request) {
     if (!["review", "deep-reasoning"].includes(request.profile)) {
         fail("UNSUPPORTED_PROFILE", "Only review and deep-reasoning are supported.");
     }
-    for (const name of ["instructions", "standards", "spec"]) {
-        if (!Array.isArray(request[name]) ||
-            (!request[name].length && (name !== "spec" ||
-                typeof request.specUnavailable !== "string" || !request.specUnavailable.trim())) ||
+    for (const name of ["instructions", "standards"]) {
+        if (!Array.isArray(request[name]) || !request[name].length ||
             request[name].some(path => typeof path !== "string" || !isAbsolute(path))) {
             fail("INVALID_REQUEST", `${name} must identify existing inputs by absolute path.`);
         }
     }
+    validateSpec(request, legacy);
     const classified = [];
     for (const name of ["owned", "excluded", "ambiguous"]) {
         if (!Array.isArray(request.scope?.[name])) fail("INVALID_SCOPE", `scope.${name} is required.`);
@@ -168,8 +275,10 @@ async function snapshot(request, env) {
         "--ignore-submodules=none").toString("utf8");
     const inventory = await workspaceInventory(env.repository, status);
     const inputs = [];
+    const paths = { instructions: request.instructions, standards: request.standards,
+        spec: Array.isArray(request.spec) ? request.spec : request.spec.mode === "local-spec" ? request.spec.paths : [] };
     for (const kind of ["instructions", "standards", "spec"]) {
-        for (const path of request[kind]) {
+        for (const path of paths[kind]) {
             const bytes = await file(path);
             inputs.push({ kind, path, sha256: digest(bytes), content: text(bytes, path) });
         }
@@ -266,6 +375,7 @@ export async function captureReview(request, options = {}) {
     validateRequest(request);
     const env = await environment(options, request);
     const before = await snapshot(request, env);
+    const sources = await trackerInputs(request.spec, options.github);
     const selected = await reviewer(request, env);
     const changed = [...new Set([
         ...changedPaths(env.repository, before.start, before.head),
@@ -311,12 +421,13 @@ export async function captureReview(request, options = {}) {
             ...request.scope.owned), "Staged patch"),
         unstaged: text(git(env.repository, "diff", ...patchOptions, "--",
             ...request.scope.owned), "Unstaged patch"),
-        untracked, inputs: before.inputs,
-        ...(request.spec.length ? {} : { specUnavailable: request.specUnavailable }),
+        untracked, inputs: [...before.inputs, ...sources],
+        specSource: request.spec,
+        ...(request.spec.mode === "no-spec" ? { specUnavailable: request.spec.reason } : {}),
     };
     const after = await snapshot(request, env);
     if (encode(before) !== encode(after)) fail("STALE_PACKET", "Inputs changed during evidence capture.");
-    const packet = { schemaVersion: 1, request, environment: env, reviewer: selected,
+    const packet = { schemaVersion: 2, request, environment: env, reviewer: selected,
         evidence, snapshot: before, createdAt: new Date().toISOString() };
     packet.id = digest(encode(packet));
     const serialized = encode(packet);
@@ -339,8 +450,8 @@ async function outsideTarget(repository, path) {
 async function loadPacket(packetPath) {
     const parsed = JSON.parse(text(await file(packetPath), "Review packet"));
     const { id, ...body } = parsed;
-    if (parsed.schemaVersion !== 1 || id !== digest(encode(body))) fail("INVALID_PACKET", "Packet integrity check failed.");
-    validateRequest(parsed.request);
+    if (![1, 2].includes(parsed.schemaVersion) || id !== digest(encode(body))) fail("INVALID_PACKET", "Packet integrity check failed.");
+    validateRequest(parsed.request, { legacy: parsed.schemaVersion === 1 });
     const env = await environment(parsed.environment, parsed.request);
     await outsideTarget(env.repository, packetPath);
     return { packet: parsed, env };
@@ -353,9 +464,25 @@ async function assertCurrent(packet, env) {
     if (encode(current) !== encode(packet.snapshot)) fail("STALE_PACKET", "Review packet no longer matches current inputs.");
 }
 
+async function assertSources(packet, adapter) {
+    if (packet.schemaVersion === 1 || packet.request.spec.mode !== "tracker-backed") return;
+    const current = await trackerInputs(packet.request.spec, adapter);
+    const captured = packet.evidence.inputs.filter(input => input.kind === "spec");
+    const fingerprint = inputs => encode(inputs.map(({ source, label, content, sha256, bodyNull }) =>
+        ({ source, label, content, sha256, bodyNull })));
+    if (fingerprint(current) !== fingerprint(captured)) {
+        fail("STALE_SOURCE", "Bound GitHub requirement identity or content changed. Recapture the authoritative sources and prepare a new review.");
+    }
+}
+
+function specProvenance(packet) {
+    return packet.schemaVersion === 1 ? "historical-local-unverified" : packet.request.spec.mode;
+}
+
 function nativePrompt(packet) {
     return `${packet.request.prompt}\n\nReview axis: ${packet.request.axis}\n` +
         `Review packet ID: ${packet.id}\nTarget project: ${packet.environment.repository}\n` +
+        (packet.schemaVersion === 1 ? "" : `Requirement provenance: ${specProvenance(packet)}.\n`) +
         "Review without edits or delegation. Use the native reviewer's read/search tools for surrounding context. " +
         "The parent supplied the actual changes below; Git execution by the reviewer is not required. " +
         "Report incomplete coverage explicitly if any evidence is unavailable or cannot be read in full. " +
@@ -367,9 +494,10 @@ function nativePrompt(packet) {
         encode(packet.evidence);
 }
 
-export async function prepareReview(packetPath) {
+export async function prepareReview(packetPath, options = {}) {
     const { packet, env } = await loadPacket(packetPath);
     await assertCurrent(packet, env);
+    await assertSources(packet, options.github);
     const prompt = nativePrompt(packet);
     text(Buffer.from(prompt), "Native review prompt");
     const promptPath = join(dirname(resolve(packetPath)), `prompt-${randomUUID()}.txt`);
@@ -378,12 +506,14 @@ export async function prepareReview(packetPath) {
         axis: packet.request.axis, requestedSettings: packet.reviewer.settings,
         profileDeclaredTools: packet.reviewer.declaredTools,
         promptPath, promptSha256: digest(prompt), preparedAt: new Date().toISOString(),
+        specProvenance: specProvenance(packet),
     };
     handoff.id = digest(encode(handoff));
     const handoffPath = join(dirname(promptPath), `handoff-${randomUUID()}.json`);
     await writeFile(promptPath, prompt, { flag: "wx" });
     await writeFile(handoffPath, encode(handoff) + "\n", { flag: "wx" });
     await assertCurrent(packet, env);
+    await assertSources(packet, options.github);
     return { handoffPath, handoff, prompt };
 }
 
@@ -400,6 +530,8 @@ async function loadHandoff(handoffPath) {
     await outsideTarget(env.repository, handoff.promptPath);
     const prompt = await file(handoff.promptPath);
     if (handoff.packetId !== packet.id || handoff.axis !== packet.request.axis ||
+        ((packet.schemaVersion === 2 || handoff.specProvenance !== undefined) &&
+            handoff.specProvenance !== specProvenance(packet)) ||
         encode(handoff.requestedSettings) !== encode(packet.reviewer.settings) ||
         handoff.profileDeclaredTools !== packet.reviewer.declaredTools ||
         handoff.promptSha256 !== digest(prompt) || handoff.promptSha256 !== digest(nativePrompt(packet))) {
@@ -433,6 +565,9 @@ export async function recordReview(handoffPath, report) {
         profileDeclaredTools: handoff.profileDeclaredTools,
         effectiveConfiguration: null, effectiveTools: null, runtimeVerification: "unavailable",
         preparedAt: handoff.preparedAt,
+        specProvenance: specProvenance(packet),
+        trackerFreshness: specProvenance(packet) === "tracker-backed" ? "not-revalidated-at-acceptance" :
+            packet.schemaVersion === 1 ? "historical-unverified" : "not-applicable",
     };
     const expected = handoff.requestedSettings;
     if (report.invocation.model !== expected.model ||

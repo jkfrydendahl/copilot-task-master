@@ -50,6 +50,10 @@ The task-owned changes and requirements selected for a review.
 The collected evidence describing a review scope at a particular repository
 state.
 
+**Source binding**:
+A verified association between a requirement source's identity and its captured
+content. It does not establish that the requirements are correct.
+
 **Workspace inventory**:
 The complete accounting of repository changes, including changes outside the
 review scope.
