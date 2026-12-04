@@ -29,7 +29,7 @@ function Add-ReadinessBlocker([string]$Code, [string]$Message, [string]$Action) 
     $blockers.Add([ordered]@{ code=$Code; message=$Message; action=$Action })
 }
 
-function Read-PreflightText([string]$Path, [bool]$Required = $false) {
+function Read-PreflightText([string]$Path, [bool]$Required = $false, [bool]$BlockReadFailure = $true) {
     if (-not [IO.File]::Exists($Path)) {
         if ($Required) { Add-ReadinessBlocker "MISSING_FILE" "Required file is missing: $Path" "Complete and approve project setup outside preflight." }
         return $null
@@ -41,8 +41,11 @@ function Read-PreflightText([string]$Path, [bool]$Required = $false) {
         }
         return $text
     }
-    catch [IO.IOException] { Add-ReadinessBlocker "FILE_UNREADABLE" "Cannot read file: $Path" "Resolve the file access problem outside preflight."; return $null }
-    catch [UnauthorizedAccessException] { Add-ReadinessBlocker "FILE_UNREADABLE" "Cannot read file: $Path" "Resolve the file access problem outside preflight."; return $null }
+    catch [IO.IOException], [UnauthorizedAccessException] {
+        $report.observations.readFailures += @{path=$Path; reason="file-unreadable"}
+        if ($BlockReadFailure) { Add-ReadinessBlocker "FILE_UNREADABLE" "Cannot read file: $Path" "Resolve the file access problem outside preflight." }
+        return $null
+    }
 }
 
 function Read-PreflightJson([string]$Path) {
@@ -132,11 +135,13 @@ function Get-ReadOnlyWorktreeChanges([string]$Root) {
 
 function Get-TrackerObservation([string]$Path, [bool]$Required) {
     $observation = [ordered]@{configurationPath=$Path; provider=$null; repository=$null; status="configuration-missing"; capabilities=@{}; mutation="not-verified"}
-    $text = Read-PreflightText $Path
+    $text = Read-PreflightText $Path $false $Required
     $provider = if ($text) { [regex]::Match($text, '(?m)^# Issue tracker:\s*([^\r\n]+)') } else { $null }
     $binding = if ($text) { [regex]::Match($text, 'GitHub Issues for\s+`([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)`') } else { $null }
     if ($null -eq $provider -or -not $provider.Success -or $provider.Groups[1].Value.Trim() -ne "GitHub" -or -not $binding.Success) {
-        $observation.status = if ($null -eq $text) { "configuration-missing" } else { "unsupported-configuration" }
+        $observation.status = if ($null -eq $text) {
+            if ([IO.File]::Exists($Path)) { "configuration-unreadable" } else { "configuration-missing" }
+        } else { "unsupported-configuration" }
         if ($provider -and $provider.Success) { $observation.provider = $provider.Groups[1].Value.Trim() }
         if ($Required) { Add-ReadinessBlocker "TRACKER_CONFIGURATION" "No supported explicit GitHub Issues binding was observed in $Path." "Review the configured tracker with the user; do not infer it from a Git remote or fall back to another tracker." }
         return $observation
@@ -185,10 +190,24 @@ function Read-SkillMetadata([string]$Path) {
     if ($null -eq $text) { if ([IO.File]::Exists($Path)) { return $metadata }; return $null }
     $header = [regex]::Match($text, '\A(?:\uFEFF)?---\r?\n(.*?)\r?\n---(?:\r?\n|$)', "Singleline")
     if (-not $header.Success) { return $metadata }
+    $hasMapping = $false
+    foreach ($line in ($header.Groups[1].Value -split '\r?\n')) {
+        if ($line -match '^\s*(?:#.*)?$') { continue }
+        if ($line -match '^\s') {
+            if (-not $hasMapping) { return $metadata }
+            continue
+        }
+        if ($line -notmatch '^(?:[A-Za-z][A-Za-z0-9_-]*|''[A-Za-z][A-Za-z0-9_-]*''|"[A-Za-z][A-Za-z0-9_-]*")\s*:') {
+            return $metadata
+        }
+        $hasMapping = $true
+    }
+    if (-not $hasMapping) { return $metadata }
     $metadata.userInvocable = $true
     $metadata.modelInvocable = $true
     foreach ($key in @("name", "disable-model-invocation", "user-invocable")) {
-        $matches = [regex]::Matches($header.Groups[1].Value, "(?m)^${key}:\s*([^\r\n]*)")
+        $pattern = '(?m)^(?:{0}|''{0}''|"{0}")\s*:\s*([^\r\n]*)' -f [regex]::Escape($key)
+        $matches = [regex]::Matches($header.Groups[1].Value, $pattern)
         if ($matches.Count -gt 1) { return $metadata }
         if ($matches.Count -eq 0) { continue }
         $value = ($matches[0].Groups[1].Value -replace '\s+#.*$', '').Trim()
@@ -259,9 +278,13 @@ if (-not $requirements.ContainsKey($Stage)) {
     if (-not (Get-Command copilot -ErrorAction SilentlyContinue)) {
         Add-ReadinessBlocker "MISSING_COMMAND" "The native Copilot CLI command is missing." "Restore the selected client separately; preflight does not install or launch it."
     }
-    $project = [IO.Path]::GetFullPath($ProjectPath)
+    $project = $null
+    try { $project = [IO.Path]::GetFullPath($ProjectPath) }
+    catch [ArgumentException], [NotSupportedException], [IO.PathTooLongException] {
+        Add-ReadinessBlocker "INVALID_PROJECT_PATH" "The selected project path cannot be normalized." "Provide a valid target-project directory; preflight does not select a substitute."
+    }
     $root = $null
-    $gitVersionText = Invoke-PreflightRead "git" @("--no-optional-locks", "--version")
+    $gitVersionText = if ($null -ne $project) { Invoke-PreflightRead "git" @("--no-optional-locks", "--version") } else { $null }
     $gitVersion = $null
     if ($null -ne $gitVersionText) {
         if ($gitVersionText -notmatch '^git version (\d+\.\d+(?:\.\d+)?)' -or

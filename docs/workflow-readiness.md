@@ -53,6 +53,8 @@ Standard output is one JSON report. Exit status is **0** for observed readiness
 and **1** for relevant blockers. Inspect `status`, `observations` and each
 blocker's `code`, `message` and `action`; perform any authorized correction
 separately, then rerun the command.
+An invalid `-ProjectPath` returns an `INVALID_PROJECT_PATH` JSON blocker without
+selecting a substitute repository.
 
 The report keeps these facts separate:
 
@@ -72,7 +74,8 @@ The report keeps these facts separate:
   **plugin installed; company workflow activation incomplete**.
 
 Interactive planning or retrospective readiness can coexist with an explicitly
-reported tracker-read gap and incomplete activation. Stages that depend on the
+reported tracker-read gap, including unreadable tracker configuration, and
+incomplete activation. Stages that depend on the
 configured tracker fail instead of substituting another tracker or source mode.
 This command does not change the review module's explicit local-spec/no-spec
 contract; callers must resolve a blocked Main Flow tracker prerequisite with the
@@ -95,10 +98,13 @@ Copilot. Sources include project `.github\skills`, `.agents\skills` and
 absolute `skillDirectories` settings. Within project sources, the documented
 folder-kind and nearest-ancestor order applies.
 
-The reader supports simple top-level name/invocation frontmatter scalars and the
+The reader supports simple top-level name/invocation frontmatter scalars,
+including single- or double-quoted keys, and the
 observed installed-plugin registry/explicit manifest skill-folder shape from
 Copilot CLI 1.0.116. Malformed or unsupported metadata is not a missing-plugin
-diagnosis. Visible disabled skills/plugins and ignored locations remain distinct
+diagnosis. Flow mappings, merge keys and duplicate invocation fields are
+unverifiable rather than assumed to omit restrictions.
+Visible disabled skills/plugins and ignored locations remain distinct
 from missing installation. Project disabled settings are conservative visible
 blockers, not proof of effective trust or current-session configuration.
 

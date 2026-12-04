@@ -168,6 +168,22 @@ Run-Test "Publishing requires observable tracker reads without turning visible c
         Assert-True (-not ($failed.report | ConvertTo-Json -Depth 12).Contains("fixture-secret")) "Tracker diagnostics leaked authentication text."
         $planning = Invoke-Preflight $fixture "grill-with-docs"
         Assert-True ($planning.code -eq 0 -and $planning.report.observations.tracker.status -eq "read-failed") "An irrelevant tracker gap blocked interactive planning or was hidden."
+        $env:FIXTURE_TRACKER_FAIL = $previous
+        $trackerPath = Join-Path $fixture.project "docs\agents\issue-tracker.md"
+        $before = Get-FixtureSnapshot $fixture
+        $lock = [IO.File]::Open($trackerPath, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::None)
+        try {
+            foreach ($stage in @("grill-with-docs", "retro")) {
+                $optional = Invoke-Preflight $fixture $stage
+                Assert-True ($optional.code -eq 0 -and
+                    $optional.report.observations.tracker.status -eq "configuration-unreadable" -and
+                    @($optional.report.observations.readFailures | Where-Object { $_.path -eq $trackerPath -and $_.reason -eq "file-unreadable" }).Count -eq 1) "An optional tracker file read failure blocked $stage or was hidden."
+            }
+            $required = Invoke-Preflight $fixture "to-spec"
+            Assert-True ($required.code -ne 0 -and
+                @($required.report.blockers | Where-Object code -EQ "FILE_UNREADABLE").Count -eq 1) "A required unreadable tracker file did not block publishing."
+        } finally { $lock.Dispose() }
+        Assert-True ((Get-FixtureSnapshot $fixture) -ceq $before) "Tracker file read failures changed the fixture."
     } finally {
         $env:FIXTURE_TRACKER_FAIL = $previous
         $env:FIXTURE_TRACKER_BAD_METADATA = $previousMetadata
@@ -187,6 +203,13 @@ Run-Test "Implementation distinguishes model-restricted helpers from missing ski
             @($restricted.report.observations.skills | Where-Object { $_.name -eq "tdd" -and $_.status -eq "installed-user-only" }).Count -eq 1) "Model restriction was hidden or classified as a missing plugin."
         $review = Invoke-Preflight $fixture "code-review"
         Assert-True ($review.code -eq 0 -and $review.report.status -eq "ready") "Review was blocked by an unrelated implementation prerequisite."
+        foreach ($key in @('"disable-model-invocation"', "'disable-model-invocation'", "disable-model-invocation ")) {
+            Set-Content -LiteralPath $tdd -Value "---`nname: tdd`n${key}: true`n---`nInstructions."
+            $quotedRestriction = Invoke-Preflight $fixture "implement"
+            Assert-True ($quotedRestriction.code -ne 0 -and
+                @($quotedRestriction.report.blockers | Where-Object code -EQ "SKILL_INVOCATION_RESTRICTED").Count -eq 1 -and
+                @($quotedRestriction.report.observations.skills | Where-Object { $_.name -eq "tdd" -and $_.status -eq "installed-user-only" }).Count -eq 1) "Supported quoted or spaced invocation key lost its restriction: $key"
+        }
         Remove-Item -LiteralPath $tdd
         $missing = Invoke-Preflight $fixture "implement"
         Assert-True ($missing.code -ne 0 -and
@@ -208,6 +231,21 @@ Run-Test "Unverifiable installed skill metadata and visible disabling are report
         $invalidName = Invoke-Preflight $fixture "to-spec"
         Assert-True ($invalidName.code -ne 0 -and
             @($invalidName.report.blockers | Where-Object code -EQ "UNVERIFIABLE_SKILL").Count -eq 1) "An unbalanced name scalar certified usable skill metadata."
+        foreach ($header in @(
+            "{name: to-spec, disable-model-invocation: true, user-invocable: false}",
+            "defaults: &restricted`n  disable-model-invocation: true`n  user-invocable: false`nname: to-spec`n<<: *restricted",
+            "name: to-spec`nuser-invocable: true`n`"user-invocable`": false"
+        )) {
+            Set-Content -LiteralPath $entry -Value "---`n$header`n---`nInstructions."
+            $unsupported = Invoke-Preflight $fixture "to-spec"
+            Assert-True ($unsupported.code -ne 0 -and
+                @($unsupported.report.blockers | Where-Object code -EQ "UNVERIFIABLE_SKILL").Count -eq 1 -and
+                @($unsupported.report.blockers | Where-Object code -EQ "MISSING_SKILL").Count -eq 0) "Unsupported or duplicate mapping syntax silently supplied invocation defaults."
+        }
+        Set-Content -LiteralPath $entry -Value "---`n`"name`": to-spec`n'disable-model-invocation': true`n`"user-invocable`": false`n---`nInstructions."
+        $quotedEntry = Invoke-Preflight $fixture "to-spec"
+        Assert-True ($quotedEntry.code -ne 0 -and
+            @($quotedEntry.report.blockers | Where-Object code -EQ "SKILL_INVOCATION_RESTRICTED").Count -eq 1) "Quoted entry-skill keys silently granted an invocation."
         Set-Content -LiteralPath $entry -Value "---`nname: to-spec`ndisable-model-invocation: true`n---`nInstructions."
         @{enabledPlugins=@{"mattpocock-skills@fixture"="unverified"}} |
             ConvertTo-Json | Set-Content -LiteralPath (Join-Path $fixture.copilot "settings.json")
@@ -312,6 +350,21 @@ Run-Test "Project metadata inspection stops at the Git root even when the declar
         $env:FIXTURE_GIT_WORK_TREE = $previous
         Remove-ReadinessFixture $fixture
     }
+}
+
+Run-Test "Invalid project paths return JSON blockers without inspecting a substitute repository" {
+    $fixture = New-ReadinessFixture
+    try {
+        $before = Get-FixtureSnapshot $fixture
+        foreach ($path in @("", "   ")) {
+            $result = Invoke-Preflight $fixture "implement" $path
+            Assert-True ($result.code -eq 1 -and $result.report.status -eq "blocked" -and
+                @($result.report.blockers | Where-Object code -EQ "INVALID_PROJECT_PATH").Count -eq 1 -and
+                $null -eq $result.report.observations.repository) "An invalid project path escaped the JSON contract or selected another repository."
+        }
+        Assert-True (-not [IO.File]::Exists($fixture.calls) -and
+            (Get-FixtureSnapshot $fixture) -ceq $before) "An invalid project path triggered external reads or changed the fixture."
+    } finally { Remove-ReadinessFixture $fixture }
 }
 
 Run-Test "Relevant missing or unsupported prerequisites return actionable blocked reports without fallback or remediation" {
