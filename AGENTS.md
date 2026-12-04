@@ -22,6 +22,13 @@ Retain applicable BC/CE domain guidance from the scoped instructions.
 
 ## Agent skills
 
+### Workflow readiness
+
+Before this project's Main Flow stages, run the read-only preflight in
+`docs\workflow-readiness.md` for the declared stage and resolve relevant blockers
+outside preflight. Readiness is not stage approval or Company activation.
+Ordinary launch, Quick requests and Q&A do not require it.
+
 ### Issue tracker
 
 GitHub Issues for `jkfrydendahl/copilot-task-master`. Before reading or publishing work items, read `docs\agents\issue-tracker.md`.

@@ -1,0 +1,141 @@
+# Read-only Workflow readiness
+
+Run this explicit command before entering a stage of this project's approved
+Main Flow. It reports observed prerequisites, not approval to act:
+
+```powershell
+pwsh -NoProfile -File .\scripts\workflow-preflight.ps1 -Stage implement
+```
+
+`-ProjectPath` defaults to the current working directory. To inspect another
+target project from a workbench checkout, pass its directory explicitly:
+
+```powershell
+pwsh -NoProfile -File .\scripts\workflow-preflight.ps1 -Stage grill-with-docs -ProjectPath C:\Work\Customer
+```
+
+The command is scoped to PowerShell 7, Git 2.48+ and GitHub Copilot CLI on Windows. It is
+explicit or stage-triggered guidance, not an ordinary launcher check, hook or
+unattended execution route. Quick work and Q&A do not require it. Another
+project's delivery policy still decides its workflow and whether to use this
+command.
+
+## Stage prerequisites
+
+| `-Stage` | Required skill metadata | Tracker reads required | Additional project metadata |
+| --- | --- | --- | --- |
+| `grill-with-docs` | Entry skill; model-invocable `grilling`, `domain-modeling` | No | Domain guidance |
+| `to-spec` | Entry skill | Yes | Domain guidance, triage mapping |
+| `to-tickets` | Entry skill | Yes | Domain guidance, triage mapping |
+| `implement` | Entry skill; model-invocable `tdd`, `code-review` | Yes | Domain guidance |
+| `code-review` | Entry skill | Yes | Domain guidance |
+| `retro` | Entry skill; model-invocable `writing-for-agents` | No | Domain guidance |
+
+Each supported stage requires an observable native CLI command, Git repository
+and nonempty target-project instructions. The command inspects root/ancestor
+instruction files up to the Git root and scoped instruction candidates. A
+redirected worktree outside the selected project blocks target inspection;
+resolve that project binding separately. The command does
+not decide prospective file-glob applicability, interpret delivery policy or
+prove that a running agent loaded those instructions. The agent must still read
+applicable instructions and follow the active approved delivery stage.
+
+Native entry skills may be user-only: `disable-model-invocation: true` is an
+invocation restriction, not a missing plugin. Invoke them through the user's
+native slash command rather than an automatic model call. A model-only skill can
+satisfy a model-invoked helper; a user-only helper cannot silently substitute for
+one. Metadata existence does not establish semantic equivalence between skill
+providers.
+
+## Observations and status
+
+Standard output is one JSON report. Exit status is **0** for observed readiness
+and **1** for relevant blockers. Inspect `status`, `observations` and each
+blocker's `code`, `message` and `action`; perform any authorized correction
+separately, then rerun the command.
+An invalid `-ProjectPath` returns an `INVALID_PROJECT_PATH` JSON blocker without
+selecting a substitute repository. Skills unavailable to inspection under that
+selection remain unverifiable, not diagnosed as missing installation.
+
+The report keeps these facts separate:
+
+- `approval: "not-granted"`: no plan, implementation, Git write or publication
+  approval is inferred.
+- Repository/branch/head, exact porcelain worktree changes and remote names:
+  facts only. `taskOwnership: "not-established"` applies even to a feature-looking
+  branch. Dirty work is reported and preserved, not discarded or automatically
+  declared a task-owned scope.
+- Tracker access and visible capability flags: GET observations only, with
+  `mutation: "not-verified"`. They do not prove a future issue update, push, PR or
+  protection change will succeed.
+- `unattendedReady: false` and incomplete `companyActivation`: visible default
+  permission settings are not native Enforcement evidence or effective-policy
+  attestation. No evidence-validity or unattended-route verifier is shipped in
+  this slice. When a plugin installation is observed, the message is
+  **plugin installed; company workflow activation incomplete**.
+
+Interactive planning or retrospective readiness can coexist with an explicitly
+reported tracker-read gap, including unreadable tracker configuration, and
+incomplete activation. Stages that depend on the
+configured tracker fail instead of substituting another tracker or source mode.
+This command does not change the review module's explicit local-spec/no-spec
+contract; callers must resolve a blocked Main Flow tracker prerequisite with the
+stage owner rather than claiming an automatic fallback.
+
+## Supported metadata and limits
+
+The tracker binding comes from `docs\agents\issue-tracker.md`, not the Git host.
+The supported convention is the existing `# Issue tracker: GitHub` heading and
+`GitHub Issues for ` followed by a backtick-quoted `owner/repo`. Only GitHub Issues
+on `github.com` are checked, using the existing authenticated `gh` command:
+repository metadata and one bounded Issues-page GET. Unsupported configuration,
+failed reads and unverifiable responses are explicit observations/blockers.
+Authentication diagnostics are not copied into the report.
+
+Skill inspection reads metadata files without executing skill bodies or starting
+Copilot. Sources include project `.github\skills`, `.agents\skills` and
+`.claude\skills` folders; personal skills under `COPILOT_HOME` (default
+`~\.copilot`) and eligible `~\.agents\skills`; installed-plugin manifests; and
+absolute `skillDirectories` settings. Within project sources, the documented
+folder-kind and nearest-ancestor order applies.
+
+The reader supports simple top-level name/invocation frontmatter scalars,
+including single- or double-quoted keys, and the
+observed installed-plugin registry/explicit manifest skill-folder shape from
+Copilot CLI 1.0.116. Malformed or unsupported metadata is not a missing-plugin
+diagnosis. Flow mappings, merge keys and duplicate invocation fields are
+unverifiable rather than assumed to omit restrictions. Indented values are
+supported below block-scalar descriptions or nested mappings, not simple scalars.
+Visible disabled skills/plugins and ignored locations remain distinct
+from missing installation. Project disabled settings are conservative visible
+blockers, not proof of effective trust or current-session configuration.
+
+Cross-source duplicate names, unverifiable `COPILOT_SKILLS_DIRS` discovery and
+`COPILOT_PLUGIN_DIR_ONLY` without a verified explicit native directory scope fail
+instead of guessing the active catalog. In-session flags, loaded catalog,
+account/session context and managed policy remain unattested. A JSON report is a
+fresh observation, not a reusable permission-safety certificate.
+
+Preflight performs no install, login, dependency/SDK/model refresh, tests,
+tracker mutation, native permission probe or remediation. Git observations use
+`--no-optional-locks` to avoid optional index writes, `--no-lazy-fetch` to prevent
+implicit object fetching, and command-scoped `core.fsmonitor=false` to prevent
+monitor callbacks or automatic daemon startup without changing Git configuration.
+Git 2.48+ provides these controls; older versions can interpret boolean monitor
+settings differently
+([Git configuration reference](https://git-scm.com/docs/git-config#Documentation/git-config.txt-corefsmonitor)).
+Index and attribute reads precede status. Explicit filter attributes (including
+LFS, ambiguous literal values and disabled attributes) and submodules block
+worktree observation rather than executing conversion
+or nested-repository callbacks, or disabling filters and reporting false changes.
+Global filter configuration alone does not block an unfiltered project. Inspect
+unsupported worktree state separately with authorization. Configuration must
+remain stable during this observation; it is not an atomic permission boundary.
+Remote URLs and credentials are not emitted. Guidance and a failing status do
+not intercept arbitrary native calls.
+
+The automated seam is this public command, exercised by
+`scripts\test-workflow-readiness.ps1` with temporary project/user trees and
+controlled external-command records. These tests are included in the existing
+`scripts\test-all.ps1` runner. File/worktree preservation and mocked tracker
+observations are automated behavior evidence, not native permission enforcement.

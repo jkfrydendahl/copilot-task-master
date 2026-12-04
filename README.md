@@ -12,6 +12,7 @@ It owns model routing, generated task-class agents and session tooling, not the 
 | `scripts/workbench-setup.ps1` | Ownership-checked task-class agent generation and launch-baseline kickoff. Importing it performs no setup. |
 | `scripts/Migrate-PersonalSkills.ps1` | One-time migration off the legacy `~/.copilot/skills` whole-root junction. Plan-only unless `-Apply` is given. See [Skills and migration](#skills-and-migration). |
 | `scripts/workbench-session.ps1` | Session markers, shared usage-record formatting, completion logging and abandoned-session recovery. |
+| `scripts/workflow-preflight.ps1` | Explicit read-only Workflow readiness for a declared Main Flow stage; see [the preflight](docs/workflow-readiness.md). |
 | `scripts/review-dispatch.mjs` | Complete evidence preparation and result freshness checks for native reviews; see [the handoff](docs/review-dispatch.md). |
 | `repos.json` | Registry of your working repos (`name`, `type`, `path`). |
 | `task-profiles.json` | Maps each task class → `{ model, effort, context }`. The source of truth for model selection. |
@@ -116,6 +117,12 @@ If your work is mixed/evolving and you want one session to pick the right model 
 These agent profiles pin the class model in frontmatter (`model: ...`), so the orchestrator can route self-contained work that benefits from separate context without restarting the session. The active delivery stage and approved plan still own delivery; non-trivial work alone does not require delegation. The caller must also pass `model`, `reasoning_effort` (when supported) and `context_tier` explicitly from the current approved profile. Generated descriptions include those arguments, but Markdown does not enforce execution effort/context, and inherited orchestrator settings are not a substitute. If the task tool cannot express the required configuration, use the direct profile launcher instead. This is additive: for long, interactive single-class work, the normal per-process launch class still gives the cleanest workflow.
 
 > Cost note: routing/delegation can improve quality and context isolation, but can also increase total AI-credit usage (more independent LLM round-trips). It's not automatically cheaper.
+
+### Read-only Workflow readiness
+
+Before this project's Main Flow stages, use the [read-only preflight](docs/workflow-readiness.md).
+It reports observed prerequisites and actionable blockers separately from stage approval and
+Company activation. Ordinary launch, Quick requests and Q&A are unchanged.
 
 ### Native review evidence handoff
 
