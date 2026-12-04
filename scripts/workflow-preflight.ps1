@@ -191,22 +191,25 @@ function Read-SkillMetadata([string]$Path) {
     $header = [regex]::Match($text, '\A(?:\uFEFF)?---\r?\n(.*?)\r?\n---(?:\r?\n|$)', "Singleline")
     if (-not $header.Success) { return $metadata }
     $hasMapping = $false
+    $indentedValueAllowed = $false
     foreach ($line in ($header.Groups[1].Value -split '\r?\n')) {
         if ($line -match '^\s*(?:#.*)?$') { continue }
         if ($line -match '^\s') {
-            if (-not $hasMapping) { return $metadata }
+            if (-not $hasMapping -or -not $indentedValueAllowed) { return $metadata }
             continue
         }
-        if ($line -notmatch '^(?:[A-Za-z][A-Za-z0-9_-]*|''[A-Za-z][A-Za-z0-9_-]*''|"[A-Za-z][A-Za-z0-9_-]*")\s*:') {
+        if ($line -notmatch '^(?:[A-Za-z][A-Za-z0-9_-]*|''[A-Za-z][A-Za-z0-9_-]*''|"[A-Za-z][A-Za-z0-9_-]*")\s*:\s*(.*)$') {
             return $metadata
         }
+        $value = ($Matches[1] -replace '(?:^|\s+)#.*$', '').Trim()
+        $indentedValueAllowed = $value -match '^(?:[|>](?:[+-]?[1-9]?|[1-9][+-]?)|&[A-Za-z0-9_-]+)?$'
         $hasMapping = $true
     }
     if (-not $hasMapping) { return $metadata }
     $metadata.userInvocable = $true
     $metadata.modelInvocable = $true
     foreach ($key in @("name", "disable-model-invocation", "user-invocable")) {
-        $pattern = '(?m)^(?:{0}|''{0}''|"{0}")\s*:\s*([^\r\n]*)' -f [regex]::Escape($key)
+        $pattern = '(?m)^(?:{0}|''{0}''|"{0}")[ \t]*:[ \t]*([^\r\n]*)' -f [regex]::Escape($key)
         $matches = [regex]::Matches($header.Groups[1].Value, $pattern)
         if ($matches.Count -gt 1) { return $metadata }
         if ($matches.Count -eq 0) { continue }
@@ -438,7 +441,7 @@ if (-not $requirements.ContainsKey($Stage)) {
         $active = @($matching | Where-Object { -not $_.ignored })
         $candidate = @($(if ($active.Count) { $active[0] } elseif ($matching.Count) { $matching[0] }))
         if ($candidate.Count -eq 0) {
-            if (@($blockers | Where-Object { $_.code -in @("INVALID_METADATA", "INVALID_PLUGIN_METADATA", "SKILL_LOCATION_UNREADABLE", "UNVERIFIABLE_SKILL_LOCATION", "UNVERIFIABLE_SKILL_CATALOG", "READ_FAILED", "REPOSITORY_BINDING", "UNSUPPORTED_GIT", "MISSING_COMMAND") }).Count) {
+            if (@($blockers | Where-Object { $_.code -in @("INVALID_METADATA", "INVALID_PLUGIN_METADATA", "SKILL_LOCATION_UNREADABLE", "UNVERIFIABLE_SKILL_LOCATION", "UNVERIFIABLE_SKILL_CATALOG", "READ_FAILED", "REPOSITORY_BINDING", "INVALID_PROJECT_PATH", "UNSUPPORTED_GIT", "MISSING_COMMAND") }).Count) {
                 $report.observations.skills += @{name=$required.name; status="unverifiable"; userInvocable=$null; modelInvocable=$null}
                 Add-ReadinessBlocker "UNVERIFIABLE_SKILL" "Required skill discovery is unverifiable: $($required.name)" "Resolve the reported metadata gap separately; do not infer missing installation."
             } else {

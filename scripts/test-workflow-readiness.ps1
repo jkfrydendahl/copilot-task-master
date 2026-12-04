@@ -234,7 +234,9 @@ Run-Test "Unverifiable installed skill metadata and visible disabling are report
         foreach ($header in @(
             "{name: to-spec, disable-model-invocation: true, user-invocable: false}",
             "defaults: &restricted`n  disable-model-invocation: true`n  user-invocable: false`nname: to-spec`n<<: *restricted",
-            "name: to-spec`nuser-invocable: true`n`"user-invocable`": false"
+            "name: to-spec`nuser-invocable: true`n`"user-invocable`": false",
+            "name: to-spec`n  disable-model-invocation: true",
+            "name:`n  to-spec`n  disable-model-invocation: true"
         )) {
             Set-Content -LiteralPath $entry -Value "---`n$header`n---`nInstructions."
             $unsupported = Invoke-Preflight $fixture "to-spec"
@@ -246,6 +248,12 @@ Run-Test "Unverifiable installed skill metadata and visible disabling are report
         $quotedEntry = Invoke-Preflight $fixture "to-spec"
         Assert-True ($quotedEntry.code -ne 0 -and
             @($quotedEntry.report.blockers | Where-Object code -EQ "SKILL_INVOCATION_RESTRICTED").Count -eq 1) "Quoted entry-skill keys silently granted an invocation."
+        foreach ($content in @("description: >-`n  A folded fixture description.", "metadata: # nested record`n  purpose: fixture")) {
+            Set-Content -LiteralPath $entry -Value "---`nname: to-spec`n$content`ndisable-model-invocation: true`n---`nInstructions."
+            $nestedMetadata = Invoke-Preflight $fixture "to-spec"
+            Assert-True ($nestedMetadata.code -eq 0 -and
+                @($nestedMetadata.report.observations.skills | Where-Object status -EQ "installed-user-only").Count -eq 1) "Supported block-scalar or nested metadata was rejected or lost its invocation restriction."
+        }
         Set-Content -LiteralPath $entry -Value "---`nname: to-spec`ndisable-model-invocation: true`n---`nInstructions."
         @{enabledPlugins=@{"mattpocock-skills@fixture"="unverified"}} |
             ConvertTo-Json | Set-Content -LiteralPath (Join-Path $fixture.copilot "settings.json")
@@ -364,6 +372,18 @@ Run-Test "Invalid project paths return JSON blockers without inspecting a substi
         }
         Assert-True (-not [IO.File]::Exists($fixture.calls) -and
             (Get-FixtureSnapshot $fixture) -ceq $before) "An invalid project path triggered external reads or changed the fixture."
+        foreach ($name in @("implement", "tdd", "code-review")) {
+            $directory = Join-Path $fixture.project ".github\skills\$name"
+            [void](New-Item -ItemType Directory -Path $directory -Force)
+            [IO.File]::Copy((Join-Path $fixture.plugin "skills\$name\SKILL.md"), (Join-Path $directory "SKILL.md"))
+        }
+        @{installedPlugins=@()} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $fixture.copilot "config.json")
+        $before = Get-FixtureSnapshot $fixture
+        $projectOnly = Invoke-Preflight $fixture "implement" ""
+        Assert-True ($projectOnly.code -eq 1 -and
+            @($projectOnly.report.observations.skills | Where-Object status -EQ "unverifiable").Count -eq 3 -and
+            @($projectOnly.report.blockers | Where-Object code -EQ "MISSING_SKILL").Count -eq 0) "Invalid selection classified uninspected project-only skills as missing installation."
+        Assert-True ((Get-FixtureSnapshot $fixture) -ceq $before) "Invalid selection changed project-only skill metadata."
     } finally { Remove-ReadinessFixture $fixture }
 }
 

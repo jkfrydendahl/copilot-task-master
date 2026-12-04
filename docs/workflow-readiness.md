@@ -54,7 +54,8 @@ and **1** for relevant blockers. Inspect `status`, `observations` and each
 blocker's `code`, `message` and `action`; perform any authorized correction
 separately, then rerun the command.
 An invalid `-ProjectPath` returns an `INVALID_PROJECT_PATH` JSON blocker without
-selecting a substitute repository.
+selecting a substitute repository. Skills unavailable to inspection under that
+selection remain unverifiable, not diagnosed as missing installation.
 
 The report keeps these facts separate:
 
@@ -103,7 +104,8 @@ including single- or double-quoted keys, and the
 observed installed-plugin registry/explicit manifest skill-folder shape from
 Copilot CLI 1.0.116. Malformed or unsupported metadata is not a missing-plugin
 diagnosis. Flow mappings, merge keys and duplicate invocation fields are
-unverifiable rather than assumed to omit restrictions.
+unverifiable rather than assumed to omit restrictions. Indented values are
+supported below block-scalar descriptions or nested mappings, not simple scalars.
 Visible disabled skills/plugins and ignored locations remain distinct
 from missing installation. Project disabled settings are conservative visible
 blockers, not proof of effective trust or current-session configuration.
