@@ -1,9 +1,24 @@
 # Copilot Workbench
 
-The vocabulary for model discovery, task-profile qualification and reviews
-dispatched by the workbench.
+The vocabulary for model discovery, task-profile qualification, delivery
+guardrails and reviews dispatched by the workbench.
 
 ## Language
+
+### Delivery guardrails
+
+**Workflow readiness**:
+Observed availability of the prerequisites for a declared delivery stage,
+distinct from approval to perform that stage or **Company activation**.
+
+**Enforcement evidence**:
+Recorded native permission decisions for specified requests in an identified
+execution context. Model refusal or an operation failure alone is not enforcement
+evidence.
+
+**Company activation**:
+Verified readiness to use a company workflow unattended within a declared
+execution context and permission boundary.
 
 ### Model discovery and selection
 
