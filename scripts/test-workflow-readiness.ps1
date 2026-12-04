@@ -2,7 +2,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $script:Failed = 0
 $preflight = Join-Path $PSScriptRoot "workflow-preflight.ps1"
-$gitCommand = (Get-Command git -CommandType Application).Source
+$gitCommand = (Get-Command git -CommandType Application | Select-Object -First 1).Source
 
 function Assert-True($Condition, $Message) {
     if (-not $Condition) { throw $Message }
