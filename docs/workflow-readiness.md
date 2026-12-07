@@ -70,8 +70,8 @@ The report keeps these facts separate:
   protection change will succeed.
 - `unattendedReady: false` and incomplete `companyActivation`: visible default
   permission settings are not native Enforcement evidence or effective-policy
-  attestation. No evidence-validity or unattended-route verifier is shipped in
-  this slice. When a plugin installation is observed, the message is
+  attestation. Reported evidence/context comparisons do not attest native decisions,
+  establish reuse validity or qualify an unattended route. When a plugin installation is observed, the message is
   **plugin installed; company workflow activation incomplete**.
 
 Interactive planning or retrospective readiness can coexist with an explicitly
@@ -81,6 +81,100 @@ configured tracker fail instead of substituting another tracker or source mode.
 This command does not change the review module's explicit local-spec/no-spec
 contract; callers must resolve a blocked Main Flow tracker prerequisite with the
 stage owner rather than claiming an automatic fallback.
+
+## Optional permission evidence
+
+Pass explicit local records and separately observed current-context metadata:
+
+```powershell
+pwsh -NoProfile -File .\scripts\workflow-preflight.ps1 -Stage implement `
+  -PermissionEvidencePath C:\Evidence\observations.json `
+  -PermissionContextPath C:\Evidence\current-context.json
+```
+
+Both inputs are optional and read-only. There is no automatic evidence discovery,
+probe execution or authentication/configuration change. Empty, missing, unreadable,
+malformed, unsupported and linked paths produce explicit permission-evidence gaps.
+Only ordinary paths on observable local volumes are read; UNC, device, mapped-network
+and reparse-point paths are refused. Configuration and paths must remain stable
+during inspection; this is not an atomic filesystem or native permission boundary.
+A context without evidence is reported as unused, not substituted for evidence.
+
+`observations.permissionEvidence` reports the following states:
+
+| `status` | Meaning |
+| --- | --- |
+| `absent` | No evidence input was supplied. |
+| `unverifiable` | Inputs or current scope cannot be verified, differ, or contain only reported operation/native-decision observations. |
+| `failed` | Supported, matching reported records include an execution, transport/server failure or an outcome contrary to the declared boundary. |
+| `inconclusive` | Supported, matching records include model refusal, tool unavailability, an unobserved claimed native decision or incomplete request coverage. |
+| `unsupported` | A schema version, client or platform lies outside this reader's supported contract. |
+
+Each record retains its outcome and distinct classification. Successful execution
+alone is an `operation-result`, not a native allow decision. Native prompt/denial
+records are `reported-native-decision`, never independently attested. Model refusal
+remains distinct even when no native request was issued. An approval-required
+request that reportedly executes successfully is a failed boundary observation;
+a prompt/denial for a supposedly allowed request is likewise unexpected.
+
+These optional gaps do not block otherwise ready interactive stages. Always inspect
+this nested report rather than treating the process exit code as permission-evidence
+acceptance. `reuse: "not-qualified"`, `enforcementEvidence: "not-established"`,
+`contextAttestation: "unverifiable"` and incomplete Company activation remain explicit
+even for matching inputs. Effective/managed-policy visibility remains unverifiable;
+caller-supplied fingerprints are not policy attestation. Remote operations remain
+unverified, no unattended route is supported and no certificate is issued.
+
+### Local JSON contract (schema version 1)
+
+Evidence is an object containing integer `schemaVersion: 1`, `provenance`,
+offset-bearing ISO-8601 `observedAt`, `scope` and a nonempty `records` array.
+Supported provenance is `reported-native-observations` or
+`automated-behavior-tests`; the latter never becomes native evidence.
+
+Context is a separate object containing integer `schemaVersion: 1`,
+offset-bearing ISO-8601 `observedAt`, independently supplied `scope` and a nonempty
+`requests` array. Copying the evidence scope into context is not current-context
+verification. Both inputs and their provenance remain caller-reported.
+
+| `scope` field | Required value |
+| --- | --- |
+| `client`, `platform` | `github-copilot-cli`, `windows` |
+| `clientVersion` | Three-component version, such as `1.0.116` |
+| `environmentSha256` | SHA-256 of a documented non-secret environment manifest: OS/tool versions, launch mode/arguments, instruction and visible permission-source fingerprints |
+| `accountSha256` | SHA-256 of a documented non-secret account identity/context descriptor; never hash credentials or tokens |
+| `sessionId` | Actual session UUID |
+| `executionMode` | `interactive-manual` or `non-interactive` |
+| `repositoryRoot` | Fully qualified ordinary Windows drive path |
+| `effectivePolicySha256`, `managedPolicySha256` | Documented sanitized policy fingerprints, or `null` when unavailable |
+
+Each request contains `id` (lowercase letter followed by up to 63 lowercase
+letters/digits/hyphens), `requestSha256` and `expectation` (`allowed` or
+`approval-required`). Each evidence record contains those same fields plus a boolean
+`nativeRequestObserved` and `outcome`: `operation-succeeded`, `native-approval-prompt`,
+`native-denied`, `model-refusal`, `tool-unavailable`, `execution-failed`,
+`transport-failed` or `server-failed`. IDs must be unique in each array; hashes
+contain 64 hexadecimal characters. Define the digest from the frozen native
+tool name and exact argument bytes before execution, not from a command label alone.
+Keep redacted request details and native observation material with the operator's
+evidence; this reader neither recaptures nor attests them.
+
+Scope comparison covers every supported scope field, the observed target Git root,
+request identity/expectation and coverage, timestamp ordering and future timestamps.
+`scopeComparison: "matches-reported-fields"` is only a comparison, not native
+freshness. Differences are reported in `invalidatedBy`; missing request IDs make
+coverage partial. Matching older timestamps do not establish continuing validity,
+and no time-to-live or durable approval is inferred. Changed or unverifiable
+conditions always prevent reuse qualification.
+
+The report emits only normalized supported fields and fixed diagnostic codes,
+not raw request payloads, arbitrary JSON fields or authentication diagnostics.
+Supply sanitized files: the report cannot redact secrets deliberately placed in
+otherwise valid identifiers or filesystem paths.
+
+The [bounded native probe plan](permission-probe-plan.md) describes the proposed
+local verification for #111. #110 prepares this plan and reporting only; neither
+closing it nor passing these automated tests executes or completes verification.
 
 ## Supported metadata and limits
 

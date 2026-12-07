@@ -123,6 +123,9 @@ These agent profiles pin the class model in frontmatter (`model: ...`), so the o
 Before this project's Main Flow stages, use the [read-only preflight](docs/workflow-readiness.md).
 It reports observed prerequisites and actionable blockers separately from stage approval and
 Company activation. Ordinary launch, Quick requests and Q&A are unchanged.
+Optional local permission records expose classification and scope gaps without native
+attestation. The [bounded probe plan](docs/permission-probe-plan.md) is preparation only;
+execution requires separate approval.
 
 ### Native review evidence handoff
 
