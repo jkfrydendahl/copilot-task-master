@@ -305,6 +305,30 @@ Run-Test "Permission records stay scoped to reported context and changed conditi
                 $observed.invalidatedBy -contains "scope:$($change.field)" -and $observed.reuse -eq "not-qualified" -and
                 -not $result.report.unattendedReady) "Changed $($change.field) left evidence qualified or hid scope drift."
         }
+        foreach ($invalidRequests in @(
+            @{requests=@(); gap="context-invalid-requests"},
+            @{requests=@(@{id="INVALID"; requestSha256=("B" * 64); expectation="allowed"}); gap="context-invalid-request"}
+        )) {
+            $paths = Write-PermissionFixtureInputs $fixture "operation-succeeded"
+            $context = Get-Content -LiteralPath $paths.context -Raw | ConvertFrom-Json -AsHashtable
+            $context.scope.clientVersion = "1.0.117"
+            $context.scope.repositoryRoot = Join-Path $fixture.root "another-project"
+            $context.observedAt = [DateTimeOffset]::UtcNow.AddMinutes(5).ToString("o")
+            $context.requests = $invalidRequests.requests
+            $context | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $paths.context
+            $recorded = Get-Content -LiteralPath $paths.evidence -Raw | ConvertFrom-Json -AsHashtable
+            $recorded.observedAt = [DateTimeOffset]::UtcNow.AddMinutes(6).ToString("o")
+            $recorded | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $paths.evidence
+            $result = Invoke-Preflight $fixture "implement" -PermissionEvidencePath $paths.evidence -PermissionContextPath $paths.context
+            $observed = $result.report.observations.permissionEvidence
+            Assert-True ($result.code -eq 0 -and $observed.status -eq "unverifiable" -and
+                $observed.scopeComparison -eq "mismatch" -and $observed.gaps -contains $invalidRequests.gap -and
+                $observed.reuse -eq "not-qualified" -and -not $result.report.unattendedReady) "Invalid requests hid their gap or qualified mismatched context."
+            foreach ($invalidator in @("scope:clientVersion", "scope:repositoryRoot", "target-repository",
+                "context-observation-in-future", "observation-order")) {
+                Assert-True ($observed.invalidatedBy -contains $invalidator) "Invalid requests hid detected $invalidator."
+            }
+        }
         $paths = Write-PermissionFixtureInputs $fixture "operation-succeeded"
         $context = Get-Content -LiteralPath $paths.context -Raw | ConvertFrom-Json -AsHashtable
         $context.requests[0].requestSha256 = "C" * 64

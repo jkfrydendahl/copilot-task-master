@@ -290,6 +290,8 @@ function Get-PermissionEvidenceObservation([string]$EvidencePath, [string]$Conte
     if ($currentTime -gt [DateTimeOffset]::UtcNow) { $changes += "context-observation-in-future" }
     if ($recordedTime -gt $currentTime) { $changes += "observation-order" }
     $observation.scopeComparison = if ($changes.Count) { "mismatch" } else { "matches-reported-fields" }
+    $observation.invalidatedBy += $changes
+    $changes = @()
     if ($context["requests"] -isnot [array] -or $context["requests"].Count -eq 0) {
         $observation.status = "unverifiable"
         $observation.gaps += "context-invalid-requests"
@@ -319,7 +321,7 @@ function Get-PermissionEvidenceObservation([string]$EvidencePath, [string]$Conte
         "mismatch"
     } elseif ($observation.missingRequestIds.Count) { "partial-reported-set" } else { "complete-reported-set" }
     $observation.invalidatedBy += $changes
-    if ($changes.Count) {
+    if ($observation.scopeComparison -eq "mismatch" -or $changes.Count) {
         $observation.status = "unverifiable"
     } elseif ($observation.missingRequestIds.Count -and $reportedStatus -ne "failed") {
         $observation.status = "inconclusive"
