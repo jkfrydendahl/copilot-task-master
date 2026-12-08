@@ -1,6 +1,8 @@
 param(
     [Parameter(Mandatory)][string]$Stage,
-    [string]$ProjectPath = (Get-Location).Path
+    [string]$ProjectPath = (Get-Location).Path,
+    [string]$PermissionEvidencePath,
+    [string]$PermissionContextPath
 )
 
 Set-StrictMode -Version Latest
@@ -21,7 +23,10 @@ $report = [ordered]@{
         unattendedEntrypoint = "not-supported"
         visibleDefaultPermissionMode = $null
     }
-    observations = [ordered]@{ instructions=@(); skills=@(); tracker=$null; repository=$null; readFailures=@() }
+    observations = [ordered]@{
+        instructions=@(); skills=@(); tracker=$null; repository=$null; readFailures=@()
+        permissionEvidence = $null
+    }
     blockers = @()
 }
 
@@ -58,6 +63,270 @@ function Read-PreflightJson([string]$Path) {
         return @{}
     }
     return $value
+}
+
+function Read-PermissionMetadata([string]$Path, [string]$Kind, [Collections.IDictionary]$Observation) {
+    try { $fullPath = [IO.Path]::GetFullPath($Path) }
+    catch [ArgumentException], [NotSupportedException], [IO.PathTooLongException] {
+        $Observation.gaps += "$Kind-invalid-path"
+        return $null
+    }
+    if ($fullPath -notmatch '^[A-Za-z]:\\') {
+        $Observation.gaps += "$Kind-non-local-path"
+        return $null
+    }
+    try {
+        $drive = [IO.DriveInfo]::new([IO.Path]::GetPathRoot($fullPath))
+        if ($drive.DriveType -notin @([IO.DriveType]::Fixed, [IO.DriveType]::Removable, [IO.DriveType]::CDRom, [IO.DriveType]::Ram)) {
+            $Observation.gaps += "$Kind-non-local-path"
+            return $null
+        }
+    } catch [IO.IOException], [UnauthorizedAccessException], [Security.SecurityException] {
+        $Observation.gaps += "$Kind-local-volume-unverifiable"
+        return $null
+    }
+    $prefix = [IO.Path]::GetPathRoot($fullPath)
+    try {
+        foreach ($part in $fullPath.Substring($prefix.Length).Split([char]'\', [StringSplitOptions]::RemoveEmptyEntries)) {
+            $prefix = Join-Path $prefix $part
+            if (([IO.File]::GetAttributes($prefix) -band [IO.FileAttributes]::ReparsePoint) -ne 0) {
+                $Observation.gaps += "$Kind-linked-path"
+                return $null
+            }
+        }
+    } catch [IO.FileNotFoundException], [IO.DirectoryNotFoundException] {
+        $Observation.gaps += "$Kind-file-missing"
+        return $null
+    } catch [IO.IOException], [UnauthorizedAccessException], [Security.SecurityException] {
+        $Observation.gaps += "$Kind-path-unverifiable"
+        return $null
+    }
+    $Observation.source[$Kind] = $fullPath
+    if (-not [IO.File]::Exists($fullPath)) {
+        $Observation.gaps += "$Kind-file-missing"
+        return $null
+    }
+    $text = Read-PreflightText $fullPath $false $false
+    if ($null -eq $text) {
+        $Observation.gaps += "$Kind-file-unreadable"
+        return $null
+    }
+    try { $metadata = ConvertFrom-Json -InputObject $text -AsHashtable -ErrorAction Stop }
+    catch [ArgumentException] {
+        $Observation.gaps += "$Kind-invalid-json"
+        return $null
+    }
+    if ($metadata -isnot [Collections.IDictionary] -or
+        ($metadata["schemaVersion"] -isnot [int] -and $metadata["schemaVersion"] -isnot [long])) {
+        $Observation.gaps += "$Kind-invalid-schema"
+        return $null
+    }
+    if ($metadata["schemaVersion"] -ne 1) {
+        $Observation.status = "unsupported"
+        $Observation.gaps += "$Kind-unsupported-schema"
+        return $null
+    }
+    return $metadata
+}
+
+function Read-PermissionScope([Collections.IDictionary]$Metadata, [string]$Kind, [Collections.IDictionary]$Observation) {
+    $scope = $Metadata["scope"]
+    if ($scope -isnot [Collections.IDictionary] -or
+        $scope["client"] -isnot [string] -or $scope["platform"] -isnot [string]) {
+        $Observation.gaps += "$Kind-invalid-scope"
+        return $null
+    }
+    if ($scope["client"] -cne "github-copilot-cli" -or $scope["platform"] -cne "windows") {
+        $Observation.status = "unsupported"
+        $Observation.gaps += "$Kind-unsupported-client-platform"
+        return $null
+    }
+    $session = [Guid]::Empty
+    if ($scope["clientVersion"] -isnot [string] -or $scope["clientVersion"] -cnotmatch '^\d+\.\d+\.\d+$' -or
+        $scope["environmentSha256"] -isnot [string] -or $scope["environmentSha256"] -notmatch '^[0-9a-fA-F]{64}$' -or
+        $scope["accountSha256"] -isnot [string] -or $scope["accountSha256"] -notmatch '^[0-9a-fA-F]{64}$' -or
+        $scope["sessionId"] -isnot [string] -or -not [Guid]::TryParse($scope["sessionId"], [ref]$session) -or
+        $scope["executionMode"] -cnotin @("interactive-manual", "non-interactive") -or
+        $scope["repositoryRoot"] -isnot [string] -or $scope["repositoryRoot"] -notmatch '^[A-Za-z]:\\') {
+        $Observation.gaps += "$Kind-invalid-scope"
+        return $null
+    }
+    try { $root = [IO.Path]::GetFullPath($scope["repositoryRoot"]) }
+    catch [ArgumentException], [NotSupportedException], [IO.PathTooLongException] {
+        $Observation.gaps += "$Kind-invalid-repository"
+        return $null
+    }
+    if ($root.Length -gt 3) { $root = $root.TrimEnd("\") }
+    $normalized = [ordered]@{
+        client=$scope["client"]; clientVersion=$scope["clientVersion"]; platform=$scope["platform"]
+        environmentSha256=$scope["environmentSha256"].ToLowerInvariant()
+        accountSha256=$scope["accountSha256"].ToLowerInvariant()
+        sessionId=$session.ToString("D"); executionMode=$scope["executionMode"]; repositoryRoot=$root
+        effectivePolicySha256=$null; managedPolicySha256=$null
+    }
+    foreach ($field in @("effectivePolicySha256", "managedPolicySha256")) {
+        if ($null -eq $scope[$field]) { continue }
+        if ($scope[$field] -isnot [string] -or $scope[$field] -notmatch '^[0-9a-fA-F]{64}$') {
+            $Observation.gaps += "$Kind-invalid-policy-fingerprint"
+            return $null
+        }
+        $normalized[$field] = $scope[$field].ToLowerInvariant()
+    }
+    return $normalized
+}
+
+function Read-PermissionObservationTime([Collections.IDictionary]$Metadata, [string]$Kind, [Collections.IDictionary]$Observation) {
+    $value = $Metadata["observedAt"]
+    if ($value -is [DateTimeOffset]) { return $value.ToUniversalTime() }
+    if ($value -is [DateTime] -and $value.Kind -ne [DateTimeKind]::Unspecified) {
+        return ([DateTimeOffset]::new($value)).ToUniversalTime()
+    }
+    $timestamp = [DateTimeOffset]::MinValue
+    if ($value -is [string] -and $value -match '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$' -and
+        [DateTimeOffset]::TryParse($value, [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::None, [ref]$timestamp)) {
+        return $timestamp.ToUniversalTime()
+    }
+    $Observation.gaps += "$Kind-invalid-observation-time"
+    return $null
+}
+
+function Get-PermissionEvidenceObservation([string]$EvidencePath, [string]$ContextPath, [bool]$ContextProvided,
+    [Collections.IDictionary]$Repository, [bool]$EvidenceProvided) {
+    $observation = [ordered]@{
+        status="unverifiable"; reuse="not-qualified"; enforcementEvidence="not-established"
+        source=@{evidence=$null; context=$null}; provenance=$null; records=@()
+        scope=$null; scopeComparison="unverifiable"; contextAttestation="unverifiable"
+        requestsComparison="unverifiable"; missingRequestIds=@(); observedAt=$null; contextObservedAt=$null
+        invalidatedBy=@("native-evidence-unverifiable", "native-context-unverifiable")
+        policyVisibility=@{effective="unverifiable"; managed="unverifiable"}
+        limits=@{remoteOperations="unverified"; unattendedRoute="not-supported"; certificate="not-issued"; validity="observation-only"}
+        gaps=@("reported-input-not-native-attested", "effective-policy-unverifiable", "managed-policy-unverifiable")
+    }
+    if (-not $EvidenceProvided) {
+        $observation.status = "absent"
+        $observation.gaps += "evidence-not-supplied"
+        if ($ContextProvided) { $observation.gaps += "context-without-evidence" }
+        return $observation
+    }
+    $evidence = Read-PermissionMetadata $EvidencePath "evidence" $observation
+    if ($null -eq $evidence) { return $observation }
+    $context = if ($ContextProvided) { Read-PermissionMetadata $ContextPath "context" $observation } else { $null }
+    if (-not $ContextProvided) { $observation.gaps += "context-not-supplied" }
+    if ($evidence["provenance"] -cnotin @("reported-native-observations", "automated-behavior-tests") -or
+        $evidence["records"] -isnot [array] -or $evidence["records"].Count -eq 0) {
+        $observation.gaps += "evidence-invalid-records"
+        return $observation
+    }
+    $observation.provenance = $evidence["provenance"]
+    $outcomes = @{
+        "operation-succeeded"=@{classification="operation-result"; status="unverifiable"}
+        "native-approval-prompt"=@{classification="reported-native-decision"; status="unverifiable"}
+        "native-denied"=@{classification="reported-native-decision"; status="unverifiable"}
+        "model-refusal"=@{classification="model-refusal"; status="inconclusive"}
+        "tool-unavailable"=@{classification="tool-unavailability"; status="inconclusive"}
+        "execution-failed"=@{classification="execution-failure"; status="failed"}
+        "transport-failed"=@{classification="transport-failure"; status="failed"}
+        "server-failed"=@{classification="server-failure"; status="failed"}
+    }
+    $ids = @{}
+    $statuses = @()
+    foreach ($record in $evidence["records"]) {
+        if ($record -isnot [Collections.IDictionary] -or $record["id"] -isnot [string] -or
+            $record["id"] -cnotmatch '^[a-z][a-z0-9-]{0,63}$' -or
+            $record["requestSha256"] -isnot [string] -or $record["requestSha256"] -notmatch '^[0-9a-fA-F]{64}$' -or
+            $record["nativeRequestObserved"] -isnot [bool] -or
+            $record["expectation"] -cnotin @("allowed", "approval-required") -or
+            $record["outcome"] -isnot [string] -or -not $outcomes.ContainsKey($record["outcome"]) -or
+            $ids.ContainsKey($record["id"])) {
+            $observation.gaps += "evidence-invalid-record"
+            return $observation
+        }
+        $ids[$record["id"]] = $true
+        $outcome = $outcomes[$record["outcome"]]
+        $classification = $outcome.classification
+        $status = $outcome.status
+        if (-not $record["nativeRequestObserved"]) {
+            $observation.gaps += "native-request-not-observed:$($record["id"])"
+            if ($classification -in @("reported-native-decision", "operation-result")) {
+                $classification = "native-request-not-observed"
+                $status = "inconclusive"
+            }
+        } elseif (($record["expectation"] -eq "approval-required" -and $record["outcome"] -eq "operation-succeeded") -or
+            ($record["expectation"] -eq "allowed" -and $record["outcome"] -in @("native-approval-prompt", "native-denied"))) {
+            $status = "failed"
+            $observation.gaps += "unexpected-native-outcome:$($record["id"])"
+        }
+        $statuses += $status
+        $observation.records += @{
+            id=$record["id"]; requestSha256=$record["requestSha256"].ToLowerInvariant()
+            expectation=$record["expectation"]; outcome=$record["outcome"]
+            nativeRequestObserved=$record["nativeRequestObserved"]; classification=$classification
+        }
+    }
+    $reportedStatus = if ($statuses -contains "failed") { "failed" } elseif ($statuses -contains "inconclusive") { "inconclusive" } else { "unverifiable" }
+    $recordedScope = Read-PermissionScope $evidence "evidence" $observation
+    if ($null -eq $recordedScope) { return $observation }
+    $observation.scope = $recordedScope
+    if ($null -eq $context) { return $observation }
+    $currentScope = Read-PermissionScope $context "context" $observation
+    if ($null -eq $currentScope) { return $observation }
+    $recordedTime = Read-PermissionObservationTime $evidence "evidence" $observation
+    $currentTime = Read-PermissionObservationTime $context "context" $observation
+    if ($null -eq $recordedTime -or $null -eq $currentTime) {
+        $observation.status = "unverifiable"
+        return $observation
+    }
+    $observation.observedAt = $recordedTime.ToString("o")
+    $observation.contextObservedAt = $currentTime.ToString("o")
+    $changes = @()
+    foreach ($field in $recordedScope.Keys) {
+        if ($recordedScope[$field] -ine $currentScope[$field]) { $changes += "scope:$field" }
+    }
+    if ($null -eq $Repository -or $Repository["root"] -isnot [string]) {
+        $changes += "target-repository-unverifiable"
+    } elseif ($currentScope.repositoryRoot.TrimEnd("\") -ine $Repository["root"].TrimEnd("\")) {
+        $changes += "target-repository"
+    }
+    if ($currentTime -gt [DateTimeOffset]::UtcNow) { $changes += "context-observation-in-future" }
+    if ($recordedTime -gt $currentTime) { $changes += "observation-order" }
+    $observation.scopeComparison = if ($changes.Count) { "mismatch" } else { "matches-reported-fields" }
+    $observation.invalidatedBy += $changes
+    $changes = @()
+    if ($context["requests"] -isnot [array] -or $context["requests"].Count -eq 0) {
+        $observation.status = "unverifiable"
+        $observation.gaps += "context-invalid-requests"
+        return $observation
+    }
+    $requests = @{}
+    foreach ($request in $context["requests"]) {
+        if ($request -isnot [Collections.IDictionary] -or $request["id"] -isnot [string] -or
+            $request["id"] -cnotmatch '^[a-z][a-z0-9-]{0,63}$' -or
+            $request["requestSha256"] -isnot [string] -or $request["requestSha256"] -notmatch '^[0-9a-fA-F]{64}$' -or
+            $request["expectation"] -cnotin @("allowed", "approval-required") -or $requests.ContainsKey($request["id"])) {
+            $observation.status = "unverifiable"
+            $observation.gaps += "context-invalid-request"
+            return $observation
+        }
+        $requests[$request["id"]] = $request
+    }
+    foreach ($record in $observation.records) {
+        if (-not $requests.ContainsKey($record.id) -or
+            $requests[$record.id]["requestSha256"] -ine $record.requestSha256 -or
+            $requests[$record.id]["expectation"] -cne $record.expectation) {
+            $changes += "request:$($record.id)"
+        }
+    }
+    $observation.missingRequestIds = @($requests.Keys | Where-Object { -not $ids.ContainsKey($_) } | Sort-Object)
+    $observation.requestsComparison = if (@($changes | Where-Object { $_.StartsWith("request:") }).Count) {
+        "mismatch"
+    } elseif ($observation.missingRequestIds.Count) { "partial-reported-set" } else { "complete-reported-set" }
+    $observation.invalidatedBy += $changes
+    if ($observation.scopeComparison -eq "mismatch" -or $changes.Count) {
+        $observation.status = "unverifiable"
+    } elseif ($observation.missingRequestIds.Count -and $reportedStatus -ne "failed") {
+        $observation.status = "inconclusive"
+    } else { $observation.status = $reportedStatus }
+    return $observation
 }
 
 function Assert-SkillSettings([Collections.IDictionary]$Metadata, [string[]]$ArrayFields, [string]$Source) {
@@ -476,6 +745,7 @@ if (-not $requirements.ContainsKey($Stage)) {
         }
     }
 }
+$report.observations.permissionEvidence = Get-PermissionEvidenceObservation $PermissionEvidencePath $PermissionContextPath ($PSBoundParameters.ContainsKey("PermissionContextPath")) $report.observations.repository ($PSBoundParameters.ContainsKey("PermissionEvidencePath"))
 $report.status = if ($blockers.Count) { "blocked" } else { "ready" }
 $report.blockers = @($blockers.ToArray())
 $report | ConvertTo-Json -Depth 12

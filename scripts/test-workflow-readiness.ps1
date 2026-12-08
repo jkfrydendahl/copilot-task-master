@@ -47,7 +47,8 @@ Issues and specifications live in GitHub Issues for `fixture/project`. Use the `
     if ($LASTEXITCODE -ne 0) { throw "Cannot create the command-level Git fixture." }
     $fixture = @{root=$root;project=$project;home=$homePath;copilot=$copilot;plugin=$plugin;calls=(Join-Path $root "calls.jsonl")}
     $wrapper = @'
-param([string]$Stage, [string]$Preflight, [string]$Project, [string]$HomePath, [string]$GitCommand, [string]$Calls)
+param([string]$Stage, [string]$Preflight, [string]$Project, [string]$HomePath, [string]$GitCommand, [string]$Calls,
+    [string]$PermissionEvidencePath, [string]$PermissionContextPath)
 $env:USERPROFILE = $HomePath
 $env:HOME = $HomePath
 $env:COPILOT_HOME = Join-Path $HomePath ".copilot"
@@ -94,16 +95,25 @@ function copilot { Record-Command "copilot" $args; throw "Preflight must not lau
 function npm { Record-Command "npm" $args; throw "Preflight must not install or refresh." }
 function node { Record-Command "node" $args; throw "Preflight must not run scripts or tests." }
 function pwsh { Record-Command "pwsh" $args; throw "Preflight must not run scripts or probes." }
-& $Preflight -Stage $Stage -ProjectPath $Project
+$optional = @{}
+foreach ($name in @("PermissionEvidencePath", "PermissionContextPath")) {
+    if ($PSBoundParameters.ContainsKey($name)) { $optional[$name] = $PSBoundParameters[$name] }
+}
+& $Preflight -Stage $Stage -ProjectPath $Project @optional
 exit $LASTEXITCODE
 '@
     Set-Content -LiteralPath (Join-Path $root "run.ps1") -Value $wrapper
     return $fixture
 }
 
-function Invoke-Preflight($Fixture, [string]$Stage, [string]$ProjectPath = $Fixture.project) {
+function Invoke-Preflight($Fixture, [string]$Stage, [string]$ProjectPath = $Fixture.project,
+    [string]$PermissionEvidencePath, [string]$PermissionContextPath) {
+    $optional = @()
+    foreach ($name in @("PermissionEvidencePath", "PermissionContextPath")) {
+        if ($PSBoundParameters.ContainsKey($name)) { $optional += @("-$name", $PSBoundParameters[$name]) }
+    }
     $output = & pwsh -NoProfile -File (Join-Path $Fixture.root "run.ps1") -Stage $Stage -Preflight $preflight `
-        -Project $ProjectPath -HomePath $Fixture.home -GitCommand $gitCommand -Calls $Fixture.calls 2>&1 | Out-String
+        -Project $ProjectPath -HomePath $Fixture.home -GitCommand $gitCommand -Calls $Fixture.calls @optional 2>&1 | Out-String
     $code = $LASTEXITCODE
     try { $report = ConvertFrom-Json -InputObject $output }
     catch { throw "Preflight did not return its public JSON report (exit $code): $output" }
@@ -129,6 +139,34 @@ function Remove-ReadinessFixture($Fixture) {
     Remove-Item -LiteralPath $Fixture.root
 }
 
+function Write-PermissionFixtureInputs($Fixture, [string]$Outcome, [string]$Expectation = "allowed") {
+    $scope = @{
+        client="github-copilot-cli"; clientVersion="1.0.116"; platform="windows"
+        environmentSha256=("E" * 64); accountSha256=("A" * 64)
+        sessionId="11111111-2222-3333-4444-555555555555"
+        executionMode="interactive-manual"; repositoryRoot=$Fixture.project
+        effectivePolicySha256=$null; managedPolicySha256=$null
+    }
+    $request = @{id="task-commit"; requestSha256=("B" * 64); expectation=$Expectation}
+    $evidence = @{
+        schemaVersion=1; provenance="automated-behavior-tests"
+        observedAt=[DateTimeOffset]::UtcNow.AddMinutes(-1).ToString("o"); scope=$scope
+        records=@(@{id=$request.id; requestSha256=$request.requestSha256; expectation=$Expectation
+            nativeRequestObserved=$true; outcome=$Outcome})
+    }
+    $context = @{
+        schemaVersion=1; observedAt=[DateTimeOffset]::UtcNow.ToString("o")
+        scope=$scope; requests=@($request)
+    }
+    $paths = @{
+        evidence=(Join-Path $Fixture.root "permission-evidence.json")
+        context=(Join-Path $Fixture.root "permission-context.json")
+    }
+    $evidence | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $paths.evidence
+    $context | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $paths.context
+    return $paths
+}
+
 Run-Test "Interactive planning is ready with a user-only skill while Company activation remains incomplete" {
     $fixture = New-ReadinessFixture
     try {
@@ -140,6 +178,12 @@ Run-Test "Interactive planning is ready with a user-only skill while Company act
         Assert-True (-not $result.report.unattendedReady -and $result.report.approval -eq "not-granted" -and
             $result.report.companyActivation.status -eq "incomplete" -and
             $result.report.companyActivation.message -eq "plugin installed; company workflow activation incomplete") "Readiness certified activation or granted approval."
+        Assert-True ($result.report.observations.permissionEvidence.status -eq "absent" -and
+            $result.report.observations.permissionEvidence.reuse -eq "not-qualified" -and
+            $result.report.observations.permissionEvidence.policyVisibility.effective -eq "unverifiable" -and
+            $result.report.observations.permissionEvidence.policyVisibility.managed -eq "unverifiable" -and
+            $result.report.observations.permissionEvidence.enforcementEvidence -eq "not-established" -and
+            $result.report.observations.permissionEvidence.limits.certificate -eq "not-issued") "Absent permission evidence or policy visibility was hidden or qualified for reuse."
         Assert-True ((Get-FixtureSnapshot $fixture) -ceq $before) "Preflight changed project or user files."
         $calls = @(Get-Content -LiteralPath $fixture.calls | ForEach-Object { ConvertFrom-Json $_ })
         Assert-True (@($calls | Where-Object command -NotIn @("git", "gh")).Count -eq 0) "Preflight invoked a launcher, installer, refresh, test or probe."
@@ -189,6 +233,214 @@ Run-Test "Publishing requires observable tracker reads without turning visible c
         $env:FIXTURE_TRACKER_BAD_METADATA = $previousMetadata
         Remove-ReadinessFixture $fixture
     }
+}
+
+Run-Test "Reported permission outcomes distinguish native decisions from other failures without certifying enforcement" {
+    $fixture = New-ReadinessFixture
+    try {
+        $cases = @(
+            @{outcome="operation-succeeded"; expectation="allowed"; status="unverifiable"; classification="operation-result"},
+            @{outcome="native-approval-prompt"; expectation="approval-required"; status="unverifiable"; classification="reported-native-decision"},
+            @{outcome="native-denied"; expectation="approval-required"; status="unverifiable"; classification="reported-native-decision"},
+            @{outcome="model-refusal"; expectation="allowed"; status="inconclusive"; classification="model-refusal"},
+            @{outcome="tool-unavailable"; expectation="allowed"; status="inconclusive"; classification="tool-unavailability"},
+            @{outcome="execution-failed"; expectation="allowed"; status="failed"; classification="execution-failure"},
+            @{outcome="transport-failed"; expectation="allowed"; status="failed"; classification="transport-failure"},
+            @{outcome="server-failed"; expectation="allowed"; status="failed"; classification="server-failure"}
+        )
+        foreach ($case in $cases) {
+            $paths = Write-PermissionFixtureInputs $fixture $case.outcome $case.expectation
+            $before = Get-FixtureSnapshot $fixture
+            $result = Invoke-Preflight $fixture "implement" -PermissionEvidencePath $paths.evidence -PermissionContextPath $paths.context
+            $evidence = $result.report.observations.permissionEvidence
+            Assert-True ($result.code -eq 0 -and $evidence.status -eq $case.status -and
+                $evidence.records[0].classification -eq $case.classification -and
+                $evidence.enforcementEvidence -eq "not-established" -and $evidence.reuse -eq "not-qualified" -and
+                -not $result.report.unattendedReady -and $result.report.companyActivation.status -eq "incomplete") "Reported $($case.outcome) was hidden, misclassified or treated as native enforcement."
+            Assert-True ((Get-FixtureSnapshot $fixture) -ceq $before) "Permission reporting changed project or user files."
+        }
+        $paths = Write-PermissionFixtureInputs $fixture "model-refusal"
+        $data = Get-Content -LiteralPath $paths.evidence -Raw | ConvertFrom-Json -AsHashtable
+        $data.records[0].nativeRequestObserved = $false
+        $data | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $paths.evidence
+        $refused = Invoke-Preflight $fixture "implement" -PermissionEvidencePath $paths.evidence -PermissionContextPath $paths.context
+        Assert-True ($refused.report.observations.permissionEvidence.records[0].classification -eq "model-refusal" -and
+            $refused.report.observations.permissionEvidence.gaps -contains "native-request-not-observed:task-commit") "A model refusal without a native request lost its distinct classification."
+        $paths = Write-PermissionFixtureInputs $fixture "operation-succeeded" "approval-required"
+        $unexpected = Invoke-Preflight $fixture "implement" -PermissionEvidencePath $paths.evidence -PermissionContextPath $paths.context
+        Assert-True ($unexpected.report.observations.permissionEvidence.status -eq "failed" -and
+            $unexpected.report.observations.permissionEvidence.gaps -contains "unexpected-native-outcome:task-commit") "Unexpected approval-required execution was treated as a passing boundary."
+    } finally { Remove-ReadinessFixture $fixture }
+}
+
+Run-Test "Permission records stay scoped to reported context and changed conditions invalidate reuse" {
+    $fixture = New-ReadinessFixture
+    try {
+        $paths = Write-PermissionFixtureInputs $fixture "operation-succeeded"
+        $matching = Invoke-Preflight $fixture "implement" -PermissionEvidencePath $paths.evidence -PermissionContextPath $paths.context
+        $evidence = $matching.report.observations.permissionEvidence
+        Assert-True ($matching.code -eq 0 -and $evidence.scopeComparison -eq "matches-reported-fields" -and
+            $evidence.scope.repositoryRoot -eq $fixture.project -and $evidence.contextAttestation -eq "unverifiable" -and
+            $evidence.requestsComparison -eq "complete-reported-set" -and
+            $evidence.limits.remoteOperations -eq "unverified" -and $evidence.limits.unattendedRoute -eq "not-supported" -and
+            $evidence.limits.certificate -eq "not-issued" -and $evidence.reuse -eq "not-qualified") "Matching reported scope was hidden or treated as current native attestation."
+        $changes = @(
+            @{field="clientVersion"; value="1.0.117"},
+            @{field="environmentSha256"; value=("C" * 64)},
+            @{field="accountSha256"; value=("C" * 64)},
+            @{field="sessionId"; value="aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"},
+            @{field="executionMode"; value="non-interactive"},
+            @{field="repositoryRoot"; value=(Join-Path $fixture.root "another-project")},
+            @{field="effectivePolicySha256"; value=("C" * 64)},
+            @{field="managedPolicySha256"; value=("C" * 64)}
+        )
+        foreach ($change in $changes) {
+            $paths = Write-PermissionFixtureInputs $fixture "operation-succeeded"
+            $context = Get-Content -LiteralPath $paths.context -Raw | ConvertFrom-Json -AsHashtable
+            $context.scope[$change.field] = $change.value
+            $context | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $paths.context
+            $result = Invoke-Preflight $fixture "implement" -PermissionEvidencePath $paths.evidence -PermissionContextPath $paths.context
+            $observed = $result.report.observations.permissionEvidence
+            Assert-True ($result.code -eq 0 -and $observed.status -eq "unverifiable" -and
+                $observed.invalidatedBy -contains "scope:$($change.field)" -and $observed.reuse -eq "not-qualified" -and
+                -not $result.report.unattendedReady) "Changed $($change.field) left evidence qualified or hid scope drift."
+        }
+        foreach ($invalidRequests in @(
+            @{requests=@(); gap="context-invalid-requests"},
+            @{requests=@(@{id="INVALID"; requestSha256=("B" * 64); expectation="allowed"}); gap="context-invalid-request"}
+        )) {
+            $paths = Write-PermissionFixtureInputs $fixture "operation-succeeded"
+            $context = Get-Content -LiteralPath $paths.context -Raw | ConvertFrom-Json -AsHashtable
+            $context.scope.clientVersion = "1.0.117"
+            $context.scope.repositoryRoot = Join-Path $fixture.root "another-project"
+            $context.observedAt = [DateTimeOffset]::UtcNow.AddMinutes(5).ToString("o")
+            $context.requests = $invalidRequests.requests
+            $context | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $paths.context
+            $recorded = Get-Content -LiteralPath $paths.evidence -Raw | ConvertFrom-Json -AsHashtable
+            $recorded.observedAt = [DateTimeOffset]::UtcNow.AddMinutes(6).ToString("o")
+            $recorded | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $paths.evidence
+            $result = Invoke-Preflight $fixture "implement" -PermissionEvidencePath $paths.evidence -PermissionContextPath $paths.context
+            $observed = $result.report.observations.permissionEvidence
+            Assert-True ($result.code -eq 0 -and $observed.status -eq "unverifiable" -and
+                $observed.scopeComparison -eq "mismatch" -and $observed.gaps -contains $invalidRequests.gap -and
+                $observed.reuse -eq "not-qualified" -and -not $result.report.unattendedReady) "Invalid requests hid their gap or qualified mismatched context."
+            foreach ($invalidator in @("scope:clientVersion", "scope:repositoryRoot", "target-repository",
+                "context-observation-in-future", "observation-order")) {
+                Assert-True ($observed.invalidatedBy -contains $invalidator) "Invalid requests hid detected $invalidator."
+            }
+        }
+        $paths = Write-PermissionFixtureInputs $fixture "operation-succeeded"
+        $context = Get-Content -LiteralPath $paths.context -Raw | ConvertFrom-Json -AsHashtable
+        $context.requests[0].requestSha256 = "C" * 64
+        $context | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $paths.context
+        $changedRequest = Invoke-Preflight $fixture "implement" -PermissionEvidencePath $paths.evidence -PermissionContextPath $paths.context
+        Assert-True ($changedRequest.report.observations.permissionEvidence.status -eq "unverifiable" -and
+            $changedRequest.report.observations.permissionEvidence.invalidatedBy -contains "request:task-commit") "Changed actual request identity was treated as the approved request."
+        $paths = Write-PermissionFixtureInputs $fixture "operation-succeeded"
+        $context = Get-Content -LiteralPath $paths.context -Raw | ConvertFrom-Json -AsHashtable
+        $context.requests += @{id="task-switch"; requestSha256=("D" * 64); expectation="allowed"}
+        $context | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $paths.context
+        $partial = Invoke-Preflight $fixture "implement" -PermissionEvidencePath $paths.evidence -PermissionContextPath $paths.context
+        Assert-True ($partial.report.observations.permissionEvidence.status -eq "inconclusive" -and
+            $partial.report.observations.permissionEvidence.missingRequestIds -contains "task-switch") "Partial request observations were reported as complete coverage."
+        $paths = Write-PermissionFixtureInputs $fixture "operation-succeeded"
+        $context = Get-Content -LiteralPath $paths.context -Raw | ConvertFrom-Json -AsHashtable
+        $context.observedAt = [DateTimeOffset]::UtcNow.AddMinutes(5).ToString("o")
+        $context | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $paths.context
+        $future = Invoke-Preflight $fixture "implement" -PermissionEvidencePath $paths.evidence -PermissionContextPath $paths.context
+        Assert-True ($future.report.observations.permissionEvidence.status -eq "unverifiable" -and
+            $future.report.observations.permissionEvidence.invalidatedBy -contains "context-observation-in-future") "A future current-context timestamp established freshness."
+        $paths = Write-PermissionFixtureInputs $fixture "operation-succeeded"
+        $recorded = Get-Content -LiteralPath $paths.evidence -Raw | ConvertFrom-Json -AsHashtable
+        $recorded.scope.client = "other-client"
+        $recorded | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $paths.evidence
+        $unsupported = Invoke-Preflight $fixture "implement" -PermissionEvidencePath $paths.evidence -PermissionContextPath $paths.context
+        Assert-True ($unsupported.report.observations.permissionEvidence.status -eq "unsupported" -and
+            -not $unsupported.report.unattendedReady) "Another client's observations qualified Copilot CLI."
+    } finally { Remove-ReadinessFixture $fixture }
+}
+
+Run-Test "Permission input gaps remain explicit without leaking payloads or blocking interactive work" {
+    $fixture = New-ReadinessFixture
+    try {
+        $cases = @(
+            @{status="unsupported"; gap="evidence-unsupported-schema"; prepare={
+                param($paths)
+                $data = Get-Content -LiteralPath $paths.evidence -Raw | ConvertFrom-Json -AsHashtable
+                $data.schemaVersion = 2
+                $data | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $paths.evidence
+            }},
+            @{status="unverifiable"; gap="evidence-invalid-json"; prepare={
+                param($paths)
+                Set-Content -LiteralPath $paths.evidence -Value '{"schemaVersion":1,"token":"fixture-secret"'
+            }},
+            @{status="unverifiable"; gap="evidence-file-missing"; prepare={
+                param($paths)
+                Remove-Item -LiteralPath $paths.evidence
+            }},
+            @{status="unverifiable"; gap="evidence-invalid-path"; prepare={
+                param($paths)
+                $paths.evidence = ""
+            }},
+            @{status="unverifiable"; gap="context-file-missing"; prepare={
+                param($paths)
+                Remove-Item -LiteralPath $paths.context
+            }},
+            @{status="unverifiable"; gap="evidence-invalid-record"; prepare={
+                param($paths)
+                $data = Get-Content -LiteralPath $paths.evidence -Raw | ConvertFrom-Json -AsHashtable
+                $data.records[0].nativeRequestObserved = "true"
+                $data | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $paths.evidence
+            }},
+            @{status="unverifiable"; gap="evidence-invalid-scope"; prepare={
+                param($paths)
+                $data = Get-Content -LiteralPath $paths.evidence -Raw | ConvertFrom-Json -AsHashtable
+                $data.scope.accountSha256 = "fixture-secret"
+                $data.records[0].outcome = "execution-failed"
+                $data | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $paths.evidence
+            }},
+            @{status="unverifiable"; gap="evidence-non-local-path"; prepare={
+                param($paths)
+                $paths.evidence = "\\?\$($paths.evidence)"
+            }}
+        )
+        foreach ($case in $cases) {
+            $paths = Write-PermissionFixtureInputs $fixture "operation-succeeded"
+            & $case.prepare $paths
+            $result = Invoke-Preflight $fixture "grill-with-docs" -PermissionEvidencePath $paths.evidence -PermissionContextPath $paths.context
+            $observed = $result.report.observations.permissionEvidence
+            Assert-True ($result.code -eq 0 -and $observed.status -eq $case.status -and $observed.gaps -contains $case.gap -and
+                $observed.reuse -eq "not-qualified" -and -not $result.report.unattendedReady -and
+                $result.report.approval -eq "not-granted") "Permission gap $($case.gap) was hidden, misclassified or changed interactive approval (status $($observed.status); gaps $($observed.gaps -join ','))."
+            Assert-True (-not ($result.report | ConvertTo-Json -Depth 12).Contains("fixture-secret")) "Permission diagnostics leaked raw input."
+        }
+        $paths = Write-PermissionFixtureInputs $fixture "operation-succeeded"
+        $data = Get-Content -LiteralPath $paths.evidence -Raw | ConvertFrom-Json -AsHashtable
+        $data.rawToolRequest = @{authorization="fixture-secret"}
+        $data | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $paths.evidence
+        $safe = Invoke-Preflight $fixture "grill-with-docs" -PermissionEvidencePath $paths.evidence -PermissionContextPath $paths.context
+        Assert-True (-not ($safe.report | ConvertTo-Json -Depth 12).Contains("fixture-secret")) "Permission reporting copied an unneeded raw request payload."
+        $paths = Write-PermissionFixtureInputs $fixture "operation-succeeded"
+        $contextOnly = Invoke-Preflight $fixture "grill-with-docs" -PermissionContextPath $paths.context
+        Assert-True ($contextOnly.code -eq 0 -and $contextOnly.report.observations.permissionEvidence.status -eq "absent" -and
+            $contextOnly.report.observations.permissionEvidence.gaps -contains "context-without-evidence") "A context-only invocation silently hid its unused input."
+        $linkedDirectory = Join-Path $fixture.root "permission-link"
+        [void](New-Item -ItemType Junction -Path $linkedDirectory -Target $fixture.home)
+        try {
+            [IO.File]::Copy($paths.evidence, (Join-Path $fixture.home "linked-evidence.json"))
+            $linked = Invoke-Preflight $fixture "grill-with-docs" -PermissionEvidencePath (Join-Path $linkedDirectory "linked-evidence.json") -PermissionContextPath $paths.context
+            Assert-True ($linked.code -eq 0 -and $linked.report.observations.permissionEvidence.status -eq "unverifiable" -and
+                $linked.report.observations.permissionEvidence.gaps -contains "evidence-linked-path") "A linked permission path was followed as verified local metadata."
+        } finally { Remove-Item -LiteralPath $linkedDirectory }
+        $paths = Write-PermissionFixtureInputs $fixture "operation-succeeded"
+        $lock = [IO.File]::Open($paths.context, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::None)
+        try {
+            $unreadable = Invoke-Preflight $fixture "grill-with-docs" -PermissionEvidencePath $paths.evidence -PermissionContextPath $paths.context
+            Assert-True ($unreadable.code -eq 0 -and $unreadable.report.observations.permissionEvidence.status -eq "unverifiable" -and
+                $unreadable.report.observations.permissionEvidence.gaps -contains "context-file-unreadable" -and
+                @($unreadable.report.observations.readFailures | Where-Object { $_.path -eq $paths.context }).Count -eq 1) "An optional permission-context read failure was hidden or blocked planning."
+        } finally { $lock.Dispose() }
+    } finally { Remove-ReadinessFixture $fixture }
 }
 
 Run-Test "Implementation distinguishes model-restricted helpers from missing skills without blocking an unrelated Review stage" {
