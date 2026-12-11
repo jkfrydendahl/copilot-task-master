@@ -1,3 +1,5 @@
+param([switch]$VerifySelectability)
+
 Set-StrictMode -Version Latest
 $ErrorActionPreference="Stop"
 . (Join-Path $PSScriptRoot "model-onboarding.ps1")
@@ -58,7 +60,8 @@ function Update-DiscoverySdk {
 function Update-LocalModelDiscovery {
     param(
         [string]$RepoRoot=(Split-Path $PSScriptRoot -Parent),
-        [scriptblock]$RuntimeProbe={param($CliPath) Get-RuntimeModelCatalog -CliPath $CliPath},
+        [switch]$VerifySelectability,
+        [scriptblock]$RuntimeProbe={param($CliPath,$Verify) Get-RuntimeModelCatalog -CliPath $CliPath -VerifySelectability:$Verify},
         [scriptblock]$HelpProbe={param($CliPath) Get-ModelAvailability -CliPath $CliPath},
         [scriptblock]$LifecycleProbe={Get-ModelLifecycleData},
         [datetime]$NowUtc=[datetime]::UtcNow,
@@ -71,7 +74,7 @@ function Update-LocalModelDiscovery {
     try { Update-DiscoverySdk $RepoRoot $SdkRegistryProbe $SdkPackageCommand }
     catch { throw "SDK maintenance failed; discovery was not published and the previous snapshot was not overwritten. Dependency changes, if any, were not rolled back. $($_.Exception.Message)" }
     $cliPath=Get-LocalCopilotRuntimePath
-    $runtime=& $RuntimeProbe $cliPath
+    $runtime=& $RuntimeProbe $cliPath ([bool]$VerifySelectability)
     foreach($warning in @(Get-ObjectMemberValue $runtime "metadataWarnings" | Where-Object {$_ -is [string]})){Write-Warning $warning}
     if((Get-ObjectMemberValue $runtime "status") -ne "ok" -or (Get-ObjectMemberValue $runtime "authenticated") -ne $true){
         throw "Runtime metadata preflight failed; discovery was not published and the previous snapshot was not overwritten. $((Get-ObjectMemberValue $runtime 'message'))"
@@ -96,4 +99,4 @@ function Update-LocalModelDiscovery {
     return $snapshot
 }
 
-if($MyInvocation.InvocationName -ne '.'){Update-LocalModelDiscovery | Out-Null}
+if($MyInvocation.InvocationName -ne '.'){Update-LocalModelDiscovery -VerifySelectability:$VerifySelectability | Out-Null}
