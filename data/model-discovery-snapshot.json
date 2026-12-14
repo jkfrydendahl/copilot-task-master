@@ -32,13 +32,16 @@
       "gemini-3.8-flash",
       "grok-4.7",
       "grok-4.6",
-      "kimi-k3"
+      "kimi-k3",
+      "claude-mythos-5",
+      "claude-mythos-5.1",
+      "claude-mythos-5.2"
     ],
     "source": "locally captured CLI help",
     "verified": true
   },
   "lifecycle": {
-    "fetchedAtUtc": "2026-12-01T13:26:38.2266274Z",
+    "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
     "models": {
       "Claude Opus 4": {
         "exceptionNotes": [],
@@ -82,6 +85,12 @@
         ],
         "retirementDate": "2026-11-16",
         "scope": "conditional",
+        "suggestedAlternative": "Latest Claude Opus model"
+      },
+      "Claude Opus 4.8 (fast mode) (preview)": {
+        "exceptionNotes": [],
+        "retirementDate": "2026-11-30",
+        "scope": "all",
         "suggestedAlternative": "Latest Claude Opus model"
       },
       "Claude Opus 5": {
@@ -312,10 +321,10 @@
     "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
     "status": "ok"
   },
-  "observedAtUtc": "2026-12-01T13:26:36.425Z",
+  "observedAtUtc": "2026-12-14T12:56:51.216Z",
   "runtime": {
     "authenticated": true,
-    "fetchedAtUtc": "2026-12-01T13:26:36.425Z",
+    "fetchedAtUtc": "2026-12-14T12:56:51.216Z",
     "models": [
       {
         "id": "auto",
@@ -342,40 +351,6 @@
           "inputPrice": 200,
           "longContext": {
             "cacheReadPrice": 10,
-            "cacheWrite1hPrice": 400,
-            "cacheWritePrice": 250,
-            "inputPrice": 200,
-            "maxPromptTokens": 936000,
-            "outputPrice": 1000
-          },
-          "maxPromptTokens": 200000,
-          "outputPrice": 1000
-        },
-        "tokenPriceUnit": "ai_credits",
-        "toolCalls": true,
-        "vision": true
-      },
-      {
-        "id": "claude-sonnet-5",
-        "maxContextTokens": 1000000,
-        "name": "Claude Sonnet 5",
-        "policyState": "enabled",
-        "reasoningEffort": true,
-        "supportedReasoningEfforts": [
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ],
-        "tokenPrices": {
-          "batchSize": 1000000,
-          "cacheReadPrice": 20,
-          "cacheWrite1hPrice": 400,
-          "cacheWritePrice": 250,
-          "inputPrice": 200,
-          "longContext": {
-            "cacheReadPrice": 20,
             "cacheWrite1hPrice": 400,
             "cacheWritePrice": 250,
             "inputPrice": 200,
@@ -479,6 +454,17 @@
         "maxContextTokens": 1050000,
         "name": "GPT-6.2 Sol",
         "reasoningEffort": true,
+        "selectability": {
+          "observedAtUtc": "2026-12-14T12:56:51.083Z",
+          "providerId": "copilot",
+          "reasonCode": "diagnostic_available",
+          "runtimeVersion": "1.0.125",
+          "schemaVersion": 1,
+          "sdkVersion": "2.0.12",
+          "selectionId": "gpt-6.2-sol",
+          "source": "copilot-sdk session.providers.models.diagnose",
+          "state": "selectable"
+        },
         "supportedReasoningEfforts": [
           "low",
           "medium",
@@ -510,6 +496,17 @@
         "maxContextTokens": 1050000,
         "name": "GPT-6.2 Astra",
         "reasoningEffort": true,
+        "selectability": {
+          "observedAtUtc": "2026-12-14T12:56:51.084Z",
+          "providerId": "copilot",
+          "reasonCode": "diagnostic_available",
+          "runtimeVersion": "1.0.125",
+          "schemaVersion": 1,
+          "sdkVersion": "2.0.12",
+          "selectionId": "gpt-6.2-astra",
+          "source": "copilot-sdk session.providers.models.diagnose",
+          "state": "selectable"
+        },
         "supportedReasoningEfforts": [
           "low",
           "medium",
@@ -573,6 +570,17 @@
         "maxContextTokens": 1000000,
         "name": "GPT-6.1 Terra",
         "reasoningEffort": true,
+        "selectability": {
+          "observedAtUtc": "2026-12-14T12:56:51.086Z",
+          "providerId": "copilot",
+          "reasonCode": "diagnostic_available",
+          "runtimeVersion": "1.0.125",
+          "schemaVersion": 1,
+          "sdkVersion": "2.0.12",
+          "selectionId": "gpt-6.1-terra",
+          "source": "copilot-sdk session.providers.models.diagnose",
+          "state": "selectable"
+        },
         "supportedReasoningEfforts": [
           "low",
           "medium",
@@ -594,39 +602,6 @@
           },
           "maxPromptTokens": 272000,
           "outputPrice": 500
-        },
-        "tokenPriceUnit": "ai_credits",
-        "toolCalls": true,
-        "vision": true
-      },
-      {
-        "id": "gpt-6-sol",
-        "maxContextTokens": 1000000,
-        "name": "GPT-6 Sol",
-        "policyState": "enabled",
-        "reasoningEffort": true,
-        "supportedReasoningEfforts": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ],
-        "tokenPrices": {
-          "batchSize": 1000000,
-          "cacheReadPrice": 20,
-          "cacheWritePrice": 250,
-          "inputPrice": 200,
-          "longContext": {
-            "cacheReadPrice": 40,
-            "cacheWritePrice": 500,
-            "inputPrice": 400,
-            "maxPromptTokens": 872000,
-            "outputPrice": 1500
-          },
-          "maxPromptTokens": 272000,
-          "outputPrice": 1000
         },
         "tokenPriceUnit": "ai_credits",
         "toolCalls": true,
@@ -698,76 +673,21 @@
         "vision": true
       },
       {
-        "id": "gpt-5.6-sol",
-        "maxContextTokens": 1050000,
-        "name": "GPT-5.6 Sol",
-        "policyState": "enabled",
-        "reasoningEffort": true,
-        "supportedReasoningEfforts": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ],
-        "tokenPrices": {
-          "batchSize": 1000000,
-          "cacheReadPrice": 40,
-          "cacheWritePrice": 500,
-          "inputPrice": 400,
-          "longContext": {
-            "cacheReadPrice": 80,
-            "cacheWritePrice": 1000,
-            "inputPrice": 800,
-            "maxPromptTokens": 922000,
-            "outputPrice": 3000
-          },
-          "maxPromptTokens": 272000,
-          "outputPrice": 2000
-        },
-        "tokenPriceUnit": "ai_credits",
-        "toolCalls": true,
-        "vision": true
-      },
-      {
-        "id": "gpt-5.6-luna",
-        "maxContextTokens": 1050000,
-        "name": "GPT-5.6 Luna",
-        "policyState": "enabled",
-        "reasoningEffort": true,
-        "supportedReasoningEfforts": [
-          "none",
-          "low",
-          "medium",
-          "high",
-          "xhigh",
-          "max"
-        ],
-        "tokenPrices": {
-          "batchSize": 1000000,
-          "cacheReadPrice": 2,
-          "cacheWritePrice": 25,
-          "inputPrice": 20,
-          "longContext": {
-            "cacheReadPrice": 4,
-            "cacheWritePrice": 50,
-            "inputPrice": 40,
-            "maxPromptTokens": 922000,
-            "outputPrice": 180
-          },
-          "maxPromptTokens": 200000,
-          "outputPrice": 120
-        },
-        "tokenPriceUnit": "ai_credits",
-        "toolCalls": true,
-        "vision": true
-      },
-      {
         "id": "gpt-5.3-codex",
         "maxContextTokens": 400000,
         "name": "GPT-5.3-Codex",
         "reasoningEffort": true,
+        "selectability": {
+          "observedAtUtc": "2026-12-14T12:56:51.088Z",
+          "providerId": "copilot",
+          "reasonCode": "diagnostic_available",
+          "runtimeVersion": "1.0.125",
+          "schemaVersion": 1,
+          "sdkVersion": "2.0.12",
+          "selectionId": "gpt-5.3-codex",
+          "source": "copilot-sdk session.providers.models.diagnose",
+          "state": "selectable"
+        },
         "supportedReasoningEfforts": [
           "low",
           "medium",
@@ -835,33 +755,21 @@
         "vision": true
       },
       {
-        "id": "mai-code-1.1-flash",
-        "maxContextTokens": 256000,
-        "name": "MAI-Code-1.1-Flash",
-        "policyState": "enabled",
-        "reasoningEffort": true,
-        "supportedReasoningEfforts": [
-          "low",
-          "medium",
-          "high"
-        ],
-        "tokenPrices": {
-          "batchSize": 1000000,
-          "cacheReadPrice": 2,
-          "cacheWritePrice": 25,
-          "inputPrice": 20,
-          "maxPromptTokens": 128000,
-          "outputPrice": 120
-        },
-        "tokenPriceUnit": "ai_credits",
-        "toolCalls": true,
-        "vision": true
-      },
-      {
         "id": "gemini-4-neon",
         "maxContextTokens": 1048576,
         "name": "Gemini 4 Neon",
         "reasoningEffort": true,
+        "selectability": {
+          "observedAtUtc": "2026-12-14T12:56:51.090Z",
+          "providerId": "copilot",
+          "reasonCode": "diagnostic_available",
+          "runtimeVersion": "1.0.125",
+          "schemaVersion": 1,
+          "sdkVersion": "2.0.12",
+          "selectionId": "gemini-4-neon",
+          "source": "copilot-sdk session.providers.models.diagnose",
+          "state": "selectable"
+        },
         "supportedReasoningEfforts": [
           "low",
           "medium",
@@ -892,6 +800,17 @@
         "maxContextTokens": 1048576,
         "name": "Gemini 4 Hydrogen",
         "reasoningEffort": true,
+        "selectability": {
+          "observedAtUtc": "2026-12-14T12:56:51.091Z",
+          "providerId": "copilot",
+          "reasonCode": "diagnostic_available",
+          "runtimeVersion": "1.0.125",
+          "schemaVersion": 1,
+          "sdkVersion": "2.0.12",
+          "selectionId": "gemini-4-hydrogen",
+          "source": "copilot-sdk session.providers.models.diagnose",
+          "state": "selectable"
+        },
         "supportedReasoningEfforts": [
           "low",
           "medium",
@@ -915,6 +834,17 @@
         "maxContextTokens": 1000000,
         "name": "Gemini 4 Carbon",
         "reasoningEffort": true,
+        "selectability": {
+          "observedAtUtc": "2026-12-14T12:56:51.093Z",
+          "providerId": "copilot",
+          "reasonCode": "diagnostic_available",
+          "runtimeVersion": "1.0.125",
+          "schemaVersion": 1,
+          "sdkVersion": "2.0.12",
+          "selectionId": "gemini-4-carbon",
+          "source": "copilot-sdk session.providers.models.diagnose",
+          "state": "selectable"
+        },
         "supportedReasoningEfforts": [
           "low",
           "medium",
@@ -922,18 +852,18 @@
         ],
         "tokenPrices": {
           "batchSize": 1000000,
-          "cacheReadPrice": 10,
+          "cacheReadPrice": 20,
           "cacheWritePrice": 0,
-          "inputPrice": 200,
+          "inputPrice": 400,
           "longContext": {
-            "cacheReadPrice": 10,
+            "cacheReadPrice": 20,
             "cacheWritePrice": 0,
-            "inputPrice": 200,
+            "inputPrice": 400,
             "maxPromptTokens": 936000,
-            "outputPrice": 1000
+            "outputPrice": 2000
           },
           "maxPromptTokens": 200000,
-          "outputPrice": 1000
+          "outputPrice": 2000
         },
         "tokenPriceUnit": "ai_credits",
         "toolCalls": true,
@@ -952,18 +882,18 @@
         ],
         "tokenPrices": {
           "batchSize": 1000000,
-          "cacheReadPrice": 10,
+          "cacheReadPrice": 20,
           "cacheWritePrice": 0,
-          "inputPrice": 200,
+          "inputPrice": 400,
           "longContext": {
-            "cacheReadPrice": 10,
+            "cacheReadPrice": 20,
             "cacheWritePrice": 0,
-            "inputPrice": 200,
+            "inputPrice": 400,
             "maxPromptTokens": 983040,
-            "outputPrice": 1000
+            "outputPrice": 2000
           },
           "maxPromptTokens": 200000,
-          "outputPrice": 1000
+          "outputPrice": 2000
         },
         "tokenPriceUnit": "ai_credits",
         "toolCalls": true,
@@ -1004,6 +934,17 @@
         "maxContextTokens": 500000,
         "name": "Grok 4.7",
         "reasoningEffort": true,
+        "selectability": {
+          "observedAtUtc": "2026-12-14T12:56:51.095Z",
+          "providerId": "copilot",
+          "reasonCode": "diagnostic_available",
+          "runtimeVersion": "1.0.125",
+          "schemaVersion": 1,
+          "sdkVersion": "2.0.12",
+          "selectionId": "grok-4.7",
+          "source": "copilot-sdk session.providers.models.diagnose",
+          "state": "selectable"
+        },
         "supportedReasoningEfforts": [
           "low",
           "medium",
@@ -1034,6 +975,17 @@
         "maxContextTokens": 500000,
         "name": "Grok 4.6",
         "reasoningEffort": true,
+        "selectability": {
+          "observedAtUtc": "2026-12-14T12:56:51.096Z",
+          "providerId": "copilot",
+          "reasonCode": "diagnostic_available",
+          "runtimeVersion": "1.0.125",
+          "schemaVersion": 1,
+          "sdkVersion": "2.0.12",
+          "selectionId": "grok-4.6",
+          "source": "copilot-sdk session.providers.models.diagnose",
+          "state": "selectable"
+        },
         "supportedReasoningEfforts": [
           "low",
           "medium",
@@ -1058,10 +1010,52 @@
         "tokenPriceUnit": "ai_credits",
         "toolCalls": true,
         "vision": true
+      },
+      {
+        "id": "gpt-6.3-astra",
+        "maxContextTokens": 1050000,
+        "name": "GPT-6.3 Astra",
+        "reasoningEffort": true,
+        "selectability": {
+          "observedAtUtc": "2026-12-14T12:56:51.097Z",
+          "providerId": "copilot",
+          "reasonCode": "diagnostic_available",
+          "runtimeVersion": "1.0.125",
+          "schemaVersion": 1,
+          "sdkVersion": "2.0.12",
+          "selectionId": "gpt-6.3-astra",
+          "source": "copilot-sdk session.providers.models.diagnose",
+          "state": "selectable"
+        },
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "tokenPrices": {
+          "batchSize": 1000000,
+          "cacheReadPrice": 40,
+          "cacheWritePrice": 1000,
+          "inputPrice": 800,
+          "longContext": {
+            "cacheReadPrice": 80,
+            "cacheWritePrice": 2000,
+            "inputPrice": 1600,
+            "maxPromptTokens": 1050000,
+            "outputPrice": 6000
+          },
+          "maxPromptTokens": 272000,
+          "outputPrice": 4000
+        },
+        "tokenPriceUnit": "ai_credits",
+        "toolCalls": true,
+        "vision": true
       }
     ],
-    "runtimeVersion": "1.0.116",
-    "sdkVersion": "2.0.5",
+    "runtimeVersion": "1.0.125",
+    "sdkVersion": "2.0.12",
     "source": "copilot-sdk models.list; captured locally",
     "status": "ok"
   },
