@@ -6,11 +6,11 @@ import { createServer } from "node:net";
 import { CopilotClient, RuntimeConnection } from "@microsoft/copilot-sdk";
 import { collectRuntimeCatalog, getRuntimeClientOptions } from "./get-runtime-models.mjs";
 
-function guardedRuntimeFixture({ diagnose = async () => ({ available: true }), patch = { success: true, pluginHookCount: 0 } } = {}) {
+function guardedRuntimeFixture({ diagnose = async () => ({ available: true }), patch = { success: true, pluginHookCount: 0 },
+    plugins = { plugins: [], warnings: [] }, sessionPlugins = plugins } = {}) {
     const policy = { account: "PRIVATE_CANARY", resolved: { source: "none", failClosed: false, deviceManaged: false,
         serverManaged: false, bypassPermissionsDisabled: false, managedKeys: [] },
         layers: [{ source: "device" }, { source: "server" }], diagnostics: [] };
-    const plugins = { plugins: [], warnings: [] };
     const models = [{ id: "new-model", name: "New model", provider: { id: "copilot" } }];
     const calls = [];
     let options;
@@ -34,7 +34,7 @@ function guardedRuntimeFixture({ diagnose = async () => ({ available: true }), p
             return { sessionId: value.sessionId, permissionModeResult: { success: true, mode: "manual" }, rpc: {
                 options: { update: async () => patch }, permissions: { getMode: async () => ({ mode: "manual" }) },
                 gitHubAuth: { getStatus: async () => ({ isAuthenticated: true, hasGitHubToken: true, login: "PRIVATE_CANARY" }) },
-                managedSettings: { get: async () => policy.resolved }, plugins: { list: async () => plugins },
+                managedSettings: { get: async () => policy.resolved }, plugins: { list: async () => sessionPlugins },
                 mcp: { listConfigured: async () => ({ servers: [{ name: "private-mcp", enabled: false, live: { status: "disabled" } }] }) },
                 model: { list: async () => ({ list: models }) },
                 providers: { models: { diagnose: async pair => { calls.push("diagnose"); return diagnose(pair); } } },
@@ -62,6 +62,46 @@ test("Opted-in discovery records provider-qualified cached selectability and cle
     assert.equal(fixture.options.hooks.enableHostHooks, false);
     assert.equal(JSON.stringify(result).includes("PRIVATE_CANARY"), false);
     assert.equal(JSON.stringify(result).includes("private-mcp"), false);
+});
+
+test("Disabled plugin inventories use the published global and session contracts", async () => {
+    for (const restrictions of [{}, { required: false, managed: false, managedDesiredEnabled: false }]) {
+        const plugins = [
+            { name: "PLUGIN_PRIVATE_CANARY", marketplace: "", enabled: false, ...restrictions },
+            { name: "disabled-fixture", marketplace: "", enabled: false, ...restrictions },
+        ];
+        const fixture = guardedRuntimeFixture({ plugins: { plugins, warnings: [] }, sessionPlugins: { plugins } });
+        const result = await collectRuntimeCatalog(fixture.client, { verifySelectability: true, sdkVersion: "2.0.5" });
+        assert.equal(result.models[0].selectability?.state, "selectable");
+        assert.equal(JSON.stringify(result).includes("PLUGIN_PRIVATE_CANARY"), false);
+    }
+});
+
+test("Active, restricted, malformed or warned plugin inventories fail before diagnostics", async () => {
+    const plugin = { name: "disabled-fixture", marketplace: "", enabled: false };
+    const inventories = [
+        { plugins: [{ ...plugin, enabled: true }], warnings: [] },
+        { plugins: [{ ...plugin, enabled: "false" }], warnings: [] },
+        ...["required", "managed", "managedDesiredEnabled"].flatMap(key => [true, "false", null]
+            .map(value => ({ plugins: [{ ...plugin, [key]: value }], warnings: [] }))),
+        { plugins: [null], warnings: [] },
+        { plugins: null, warnings: [] },
+        { plugins: [], warnings: ["PLUGIN_PRIVATE_CANARY"] },
+        { plugins: [], warnings: null },
+        { plugins: [], warnings: undefined },
+    ];
+    for (const inventory of inventories) {
+        for (const stage of ["global", "session"]) {
+            const fixture = guardedRuntimeFixture(stage === "global" ? { plugins: inventory } : { sessionPlugins: inventory });
+            await assert.rejects(collectRuntimeCatalog(fixture.client, { verifySelectability: true, sdkVersion: "2.0.5" }),
+                error => /plugin sources|session plugins/.test(error.message) && !error.message.includes("PLUGIN_PRIVATE_CANARY"));
+            assert.equal(fixture.calls.includes("diagnose"), false);
+        }
+    }
+    const missingWarnings = guardedRuntimeFixture({ plugins: { plugins: [] } });
+    await assert.rejects(collectRuntimeCatalog(missingWarnings.client, { verifySelectability: true, sdkVersion: "2.0.5" }),
+        /plugin sources/);
+    assert.equal(missingWarnings.calls.includes("diagnose"), false);
 });
 
 test("Cached diagnostic problems stay model-scoped while guard and transport failures prevent publication", async () => {
@@ -274,7 +314,8 @@ test("The installed public SDK serializes guarded discovery and requires an expl
     const sdkVersion = JSON.parse(readFileSync(sdkPackage, "utf8")).version;
     const require = createRequire(sdkPackage);
     const { createMessageConnection, StreamMessageReader, StreamMessageWriter } = require("vscode-jsonrpc/node");
-    const fixture = guardedRuntimeFixture();
+    const plugins = [{ name: "disabled-fixture", marketplace: "", enabled: false }];
+    const fixture = guardedRuntimeFixture({ plugins: { plugins, warnings: [] } });
     const packets = [];
     const sockets = new Set();
     const connections = [];
@@ -305,7 +346,7 @@ test("The installed public SDK serializes guarded discovery and requires an expl
         "session.permissions.getMode": () => ({ mode: "manual" }),
         "session.gitHubAuth.getStatus": () => ({ isAuthenticated: true, hasGitHubToken: true, login: "PRIVATE_CANARY" }),
         "session.managedSettings.get": () => fixture.policy.resolved,
-        "session.plugins.list": fixture.client.rpc.plugins.list,
+        "session.plugins.list": () => ({ plugins }),
         "session.mcp.listConfigured": () => ({ servers: [{ name: "private-mcp", enabled: false, live: { status: "disabled" } }] }),
         "session.model.list": () => ({ list: fixture.models }),
         "session.providers.models.diagnose": params => {

@@ -51,9 +51,11 @@ function policyClear(value, sessionOnly = false) {
             && !Object.hasOwn(row.permissionsContext, "permissions")));
 }
 
-function pluginsClear(value) {
-    return Array.isArray(value?.plugins) && value.plugins.every(row => object(row) && row.enabled === false && row.required === false)
-        && Array.isArray(value.warnings) && value.warnings.length === 0;
+function pluginsClear(value, requireWarnings = true) {
+    return Array.isArray(value?.plugins) && value.plugins.every(row => object(row) && row.enabled === false
+        && ["required", "managed", "managedDesiredEnabled"].every(key => !Object.hasOwn(row, key) || row[key] === false))
+        && ((!requireWarnings && !Object.hasOwn(value, "warnings"))
+            || (Array.isArray(value.warnings) && value.warnings.length === 0));
 }
 
 function mcpNames(value) {
@@ -180,7 +182,7 @@ export async function collectGuardedSelectability(client, models, auth, runtimeV
             && row.enabled === false && (!Object.hasOwn(row, "live") || (object(row.live)
                 && inactive(row.live.status) && (!Object.hasOwn(row.live, "toolsLoaded")
                     || row.live.toolsLoaded === false)))), "effective MCP activity is not qualified.");
-        requireGuard(pluginsClear(await guardedCall(() => session.rpc.plugins.list())), "session plugins are not qualified.");
+        requireGuard(pluginsClear(await guardedCall(() => session.rpc.plugins.list()), false), "session plugins are not qualified.");
         const catalog = await guardedCall(() => session.rpc.model.list({}));
         requireGuard(Array.isArray(catalog?.list), "session model catalog is not qualified.");
         for (const model of candidates) {
