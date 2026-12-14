@@ -1,6 +1,7 @@
 Set-StrictMode -Version Latest
 . (Join-Path $PSScriptRoot "model-data-common.ps1")
 . (Join-Path $PSScriptRoot "model-lifecycle-data.ps1")
+. (Join-Path $PSScriptRoot "model-selectability.ps1")
 
 function New-ModelDiscoverySnapshot {
     param($Availability, $RuntimeCatalog, $LifecycleCatalog=$null)
@@ -54,6 +55,8 @@ function New-ModelDiscoverySnapshot {
                 if($tier -eq "default"){$clean.tokenPrices=$output}else{$clean.tokenPrices.longContext=$output}
             }
         }
+        $selectability=ConvertTo-ModelSelectabilityEvidence $model $RuntimeCatalog
+        if ($null -ne $selectability) { $clean.selectability=$selectability }
         $clean
     })
     return @{

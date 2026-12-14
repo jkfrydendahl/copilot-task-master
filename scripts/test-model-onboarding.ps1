@@ -137,6 +137,22 @@ Run-Test "Runtime discovery prefers the installed CLI and honors explicit overri
     Assert-True ((Get-LocalCopilotRuntimePath -ExplicitPath "C:\Override\copilot.exe" -InstalledCommand $installed) -ceq "C:\Override\copilot.exe") "Explicit runtime override ignored"
     Assert-True ($null -eq (Get-LocalCopilotRuntimePath -ExplicitPath "" -InstalledCommand $null)) "Missing installation manufactured a runtime path"
 }
+Run-Test "Explicit refresh forwards diagnostic opt-in without changing catalog-only defaults" {
+    $root=Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString("N"))
+    New-Item -ItemType Directory (Join-Path $root "config") -Force | Out-Null
+    try{
+        Copy-Item (Join-Path $PSScriptRoot "..\config\model-policy.json") (Join-Path $root "config")
+        Set-DiscoverySdkFixture $root
+        $f=New-OnboardingFixture
+        $observed=[Collections.Generic.List[bool]]::new()
+        foreach($enabled in @($false,$true)){
+            Update-LocalModelDiscovery -RepoRoot $root @fixtureSdkIo -VerifySelectability:$enabled `
+                -RuntimeProbe {param($CliPath,$Verify) $observed.Add([bool]$Verify); $f.RuntimeCatalog} `
+                -HelpProbe {$f.Availability} -LifecycleProbe {$f.Availability.lifecycle} -NowUtc $now | Out-Null
+        }
+        Assert-True ($observed.Count -eq 2 -and -not $observed[0] -and $observed[1]) "Diagnostic opt-in was dropped or enabled by default"
+    }finally{Remove-DiscoveryFixture $root}
+}
 Run-Test "Refresh pins runtime and help to one selected CLI without cross-installation fallback" {
     $root=Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString("N"))
     New-Item -ItemType Directory (Join-Path $root "config") -Force | Out-Null
@@ -453,6 +469,43 @@ Run-Test "Same-run onboarding persists catalogs and enters normal profile qualif
         Remove-Item -LiteralPath $root
     }
 }
+Run-Test "Fresh persisted positive selectability admits missing-policy metadata to candidate comparison" {
+    $root=Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString("N"))
+    foreach($dir in @("config","data","reports")){New-Item -ItemType Directory (Join-Path $root $dir) -Force | Out-Null}
+    try{
+        Set-DiscoverySdkFixture $root
+        $f=New-OnboardingFixture
+        $f.RuntimeCatalog.runtimeVersion="1.2.3"
+        $f.RuntimeCatalog.sdkVersion="2.0.4"
+        $f.RuntimeCatalog.models[0].Remove("policyState")
+        $f.RuntimeCatalog.models[0].selectability=@{
+            schemaVersion=1;state="selectable";selectionId="future-1.0";providerId="copilot"
+            source="copilot-sdk session.providers.models.diagnose";observedAtUtc="2026-09-23Z"
+            runtimeVersion="1.2.3";sdkVersion="2.0.4";reasonCode="diagnostic_available"
+            account="PRIVATE_CANARY"
+        }
+        Copy-Item (Join-Path $PSScriptRoot "..\config\model-policy.json") (Join-Path $root "config")
+        Write-ModelJsonAtomic (Join-Path $root "config\model-capabilities.json") $f.CapabilityCatalog
+        Write-ModelJsonAtomic (Join-Path $root "config\model-ranking-aliases.json") $f.AliasConfig
+        Write-ModelJsonAtomic (Join-Path $root "config\model-pricing-aliases.json") $f.PricingAliasConfig
+        Write-ModelJsonAtomic (Join-Path $root "task-profiles.json") @(@{key="quick";model="old";effort="low";context="default"})
+        Update-LocalModelDiscovery -RepoRoot $root @fixtureSdkIo -RuntimeProbe {$f.RuntimeCatalog} `
+            -HelpProbe {$f.Availability} -LifecycleProbe {$f.Availability.lifecycle} -NowUtc $now | Out-Null
+        $review=Invoke-TaskProfileReview -RepoRoot $root -RequireFreshDiscovery `
+            -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -ForceImmediateApply -NowUtc $now
+        Assert-True (@($review.results[0].verdicts | Where-Object { $_.modelId -eq "future-1.0" -and $_.admissible }).Count -gt 0) "Positive selectability never reached candidate comparison"
+        $stored=Read-ModelDiscoverySnapshot -Path (Join-Path $root "data\model-discovery-snapshot.json") -MaxAgeDays 7 -NowUtc $now
+        $model=@($stored.runtime.models | Where-Object id -eq "future-1.0")[0]
+        Assert-True (-not (Test-ObjectMember $model "policyState") -and $model.selectability.state -eq "selectable") "Selectability was dropped or invented enabled policy"
+        $json=Get-Content (Join-Path $root "data\model-discovery-snapshot.json") -Raw
+        Assert-True (-not $json.Contains("PRIVATE_CANARY")) "Private diagnostic payload persisted"
+        $report=Get-Content (Join-Path $root "reports\task-profile-review.md") -Raw
+        $row=@($report -split "`n" | Where-Object {$_ -match '^\| future-1\.0 \|'})
+        Assert-True ($report.Contains("Runtime policy | Selectability | Evidence / provenance") -and
+            @($row | Where-Object {$_.Contains("not published | selectable") -and $_.Contains("copilot") -and
+                $_.Contains("2.0.4") -and $_.Contains("1.2.3")}).Count -eq 1) "Report conflated policy with selectability or lost evidence provenance"
+    }finally{Remove-DiscoveryFixture $root}
+}
 Run-Test "Profile review exposes unknown onboarding and incomplete qualification without relabeling denial" {
     foreach($state in @("unknown","disabled")){
         $root=Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString("N"))
@@ -479,6 +532,64 @@ Run-Test "Profile review exposes unknown onboarding and incomplete qualification
             $report=Get-Content (Join-Path $root "reports\task-profile-review.md") -Raw
             Assert-True ($report.Contains("## Needs attention") -and $report.Contains("Next action") -and $report.Contains("retained, not certified")) "Report lacks actionable incomplete-assessment status"
             Assert-True ((Get-Content $profiles -Raw) -ceq $before) "Reporting changed profile selection or force bypassed missing evidence"
+        }finally{Remove-DiscoveryFixture $root}
+    }
+}
+Run-Test "Persisted policy and diagnostic cases cannot be overridden by help, existing facts or force" {
+    foreach($case in @("unconfigured-positive","disabled-positive","enabled-negative","missing-negative","unknown",
+        "wrong-model","wrong-runtime","wrong-sdk","future","stale","malformed","string-schema")){
+        $root=Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString("N"))
+        foreach($dir in @("config","data","reports")){New-Item -ItemType Directory (Join-Path $root $dir) -Force | Out-Null}
+        try{
+            Set-DiscoverySdkFixture $root
+            $f=New-OnboardingFixture
+            $f.RuntimeCatalog.runtimeVersion="1.2.3";$f.RuntimeCatalog.sdkVersion="2.0.4"
+            $model=$f.RuntimeCatalog.models[0];$model.Remove("policyState")
+            $evidence=@{schemaVersion=1;state="selectable";selectionId="future-1.0";providerId="copilot";
+                source="copilot-sdk session.providers.models.diagnose";observedAtUtc="2026-09-23Z";
+                runtimeVersion="1.2.3";sdkVersion="2.0.4";reasonCode="diagnostic_available"}
+            switch($case){
+                "unconfigured-positive" {$model.policyState="unconfigured"}
+                "disabled-positive" {$model.policyState="disabled"}
+                "enabled-negative" {$model.policyState="enabled";$evidence.state="unavailable";$evidence.reasonCode="diagnostic_unavailable"}
+                "missing-negative" {$evidence.state="unavailable";$evidence.reasonCode="diagnostic_unavailable"}
+                "unknown" {$evidence.state="unknown";$evidence.reasonCode="diagnostic_missing_availability"}
+                "wrong-model" {$evidence.selectionId="old"}
+                "wrong-runtime" {$evidence.runtimeVersion="1.2.4"}
+                "wrong-sdk" {$evidence.sdkVersion="2.0.3"}
+                "future" {$evidence.observedAtUtc="2026-09-24Z"}
+                "stale" {$evidence.observedAtUtc="2026-09-01Z"}
+                "malformed" {$evidence="invalid"}
+                "string-schema" {$evidence.schemaVersion="1"}
+            }
+            $model.selectability=$evidence
+            $f.Availability.models+=@("future-1.0")
+            $f.CapabilityCatalog.models["future-1.0"]=$f.CapabilityCatalog.models.old.Clone()
+            $f.AliasConfig.aliases["future-1.0"]=@{artificialAnalysis=@{low="future-1-0-low"}}
+            $f.PricingAliasConfig.aliases["future-1.0"]="Future 1.0"
+            Copy-Item (Join-Path $PSScriptRoot "..\config\model-policy.json") (Join-Path $root "config")
+            Write-ModelJsonAtomic (Join-Path $root "config\model-capabilities.json") $f.CapabilityCatalog
+            Write-ModelJsonAtomic (Join-Path $root "config\model-ranking-aliases.json") $f.AliasConfig
+            Write-ModelJsonAtomic (Join-Path $root "config\model-pricing-aliases.json") $f.PricingAliasConfig
+            Write-ModelJsonAtomic (Join-Path $root "task-profiles.json") @(@{key="quick";model="old";effort="low";context="default"})
+            Update-LocalModelDiscovery -RepoRoot $root @fixtureSdkIo -RuntimeProbe {$f.RuntimeCatalog} `
+                -HelpProbe {$f.Availability} -LifecycleProbe {$f.Availability.lifecycle} -NowUtc $now | Out-Null
+            $review=Invoke-TaskProfileReview -RepoRoot $root -RequireFreshDiscovery `
+                -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -ForceImmediateApply -NowUtc $now
+            $admitted=@($review.results[0].verdicts | Where-Object { $_.modelId -eq "future-1.0" -and $_.admissible }).Count -gt 0
+            Assert-True ($admitted -eq ($case -eq "unconfigured-positive")) "$case crossed the access gate"
+            $denied=$case -in @("disabled-positive","enabled-negative","missing-negative")
+            if($case -in @("enabled-negative","missing-negative")){
+                $audit=ConvertFrom-JsonAsHashtableCompat (Get-Content (Join-Path $root "data\model-onboarding-snapshot.json") -Raw)
+                $row=@($audit.models | Where-Object model -eq "future-1.0")[0]
+                Assert-True ("diagnostic_unavailable" -in $row.reasons) "Diagnostic unavailability was mislabeled as a policy denial"
+            }
+            $attention=@($review.needsAttention | Where-Object {$_.stage -eq "Model onboarding" -and $_.subject -eq "future-1.0"})
+            Assert-True ($attention.Count -eq $(if($case -eq "unconfigured-positive" -or $denied){0}else{1})) "$case conflated unknown and denied evidence"
+            if(-not $admitted){
+                $stored=Get-ModelCapabilitiesCatalog (Join-Path $root "config\model-capabilities.json")
+                Assert-True ($stored.models["future-1.0"].asOf -eq "2026-09-08") "$case renewed capability evidence"
+            }
         }finally{Remove-DiscoveryFixture $root}
     }
 }

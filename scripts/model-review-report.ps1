@@ -390,7 +390,7 @@ function Get-TaskProfileReviewReport {
             $lines.Add("Local discovery snapshot: **$($discovery.status)**; observed **$(Format-ModelReportValue $discovery.observedAtUtc)**; validity **$($discovery.maxAgeDays) days**. Availability was verified locally, not live-verified by this review.")
             $lines.Add((Format-ModelReportValue $discovery.message))
         }
-        $lines.Add("Runtime and help catalogs are reconciled, not assumed exhaustive. Absence is not an explicit denial; runtime-disabled, ambiguous, denylisted and virtual routing models cannot enter selection. Public pricing/benchmark rows alone do not prove Copilot availability.")
+        $lines.Add("Runtime and help catalogs are reconciled, not assumed exhaustive. Absence is not an explicit denial; runtime-disabled, diagnostically unavailable, ambiguous, denylisted and virtual routing models cannot enter selection. Fresh provider-qualified cached diagnostics may prove selectability without inventing enabled policy. Unknown runtime-listed access cannot be authorized by help. Public pricing/benchmark rows alone do not prove Copilot availability.")
         $lines.Add("Help-only entries are CLI-catalog evidence, not proof of per-account entitlement. The source columns distinguish these from recorded authenticated runtime entries.")
         $lifecycle=Get-ObjectMemberValue $Onboarding "lifecycle"
         if($null -ne $lifecycle){
@@ -406,11 +406,22 @@ function Get-TaskProfileReviewReport {
         $lines.Add("<details>")
         $lines.Add("<summary>Discovered models, verified additions and remaining blockers</summary>")
         $lines.Add("")
-        $lines.Add("| Model | Runtime listed | Help listed | Lifecycle | Retirement date | Onboarding status | Blockers / limitations |")
-        $lines.Add("|---|---|---|---|---|---|---|")
+        $lines.Add("| Model | Runtime listed | Help listed | Runtime policy | Selectability | Evidence / provenance | Lifecycle | Retirement date | Onboarding status | Blockers / limitations |")
+        $lines.Add("|---|---|---|---|---|---|---|---|---|---|")
         foreach ($model in $Onboarding.models) {
             $modelLifecycle=Get-ObjectMemberValue $model "lifecycle"
+            $policyState=Get-ObjectMemberValue $model "policyState"
+            $decision=Get-ObjectMemberValue $model "selectability"
+            $evidence=Get-ObjectMemberValue $decision "evidence"
+            $provenance=@((Get-ObjectMemberValue $decision "source"),(Get-ObjectMemberValue $decision "reasonCode"))
+            if($null -ne $evidence){
+                $provenance+=@("provider $(Get-ObjectMemberValue $evidence 'providerId')",
+                    "observed $(Get-ObjectMemberValue $evidence 'observedAtUtc')",
+                    "SDK $(Get-ObjectMemberValue $evidence 'sdkVersion'); CLI $(Get-ObjectMemberValue $evidence 'runtimeVersion')")
+            }
             $lines.Add((Format-ModelReportRow @($model.model,$model.runtimeListed,$model.helpListed,
+                $(if($null -eq $policyState){"not published"}else{$policyState}),
+                (Get-ObjectMemberValue $decision "state"),($provenance -join "; "),
                 (Get-ObjectMemberValue $modelLifecycle "status"),(Get-ObjectMemberValue $modelLifecycle "retirementDate"),$model.status,($model.reasons -join "; "))))
         }
         $lines.Add("")

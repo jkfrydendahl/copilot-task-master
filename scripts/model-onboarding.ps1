@@ -2,6 +2,7 @@ Set-StrictMode -Version Latest
 . (Join-Path $PSScriptRoot "model-data-common.ps1")
 . (Join-Path $PSScriptRoot "model-pricing-data.ps1")
 . (Join-Path $PSScriptRoot "model-lifecycle-data.ps1")
+. (Join-Path $PSScriptRoot "model-selectability.ps1")
 
 function Get-LocalCopilotRuntimePath {
     param(
@@ -14,12 +15,13 @@ function Get-LocalCopilotRuntimePath {
 }
 
 function Get-RuntimeModelCatalog {
-    param([string]$CliPath=(Get-LocalCopilotRuntimePath))
+    param([string]$CliPath=(Get-LocalCopilotRuntimePath),[switch]$VerifySelectability)
     if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
         return @{status="unavailable";authenticated=$false;models=@();message="Node.js unavailable; install dependencies with npm ci."}
     }
     $arguments = @((Join-Path $PSScriptRoot "get-runtime-models.mjs"))
     if (-not [string]::IsNullOrWhiteSpace($CliPath)) { $arguments += @("--cli-path",$CliPath) }
+    if ($VerifySelectability) { $arguments += "--verify-selectability" }
     $output = @(& node @arguments 2>&1)
     try { $result = ConvertFrom-JsonAsHashtableCompat ($output -join "`n") }
     catch [System.ArgumentException] {
@@ -59,6 +61,7 @@ function Resolve-ModelOnboarding {
         catch [System.IO.InvalidDataException] { $diagnostics.Add("Onboarding pricing parse failed: $($_.Exception.Message)") }
     } else { $diagnostics.Add("Onboarding pricing fetch failed: $($PricingFetch.error)") }
     $runtimeById = @{}
+    $selectabilityById = @{}
     $componentSource=Get-ObjectMemberValue $Sources "artificialAnalysisComponents"
     $componentFresh=(Get-ObjectMemberValue $componentSource "status") -eq "ok" -and
         (Test-ModelDataFresh (Get-ObjectMemberValue $componentSource "fetchedAtUtc") $Policy.consensusPolicy.staleAfterDays $NowUtc)
@@ -87,7 +90,8 @@ function Resolve-ModelOnboarding {
         }
         if ($runtimeById.ContainsKey($id)) { $blocked += $id; $diagnostics.Add("${id}: duplicate runtime identity"); continue }
         $runtimeById[$id] = $record
-        if ((Get-ObjectMemberValue $record "policyState") -eq "disabled") { $blocked += $id }
+        $selectabilityById[$id]=Get-RuntimeModelSelectability $record $RuntimeCatalog $Policy.consensusPolicy.discoveryFreshnessDays $NowUtc
+        if ($selectabilityById[$id].state -eq "unavailable") { $blocked += $id }
     }
     $discovered = @(@($Availability.models) + @($runtimeById.Keys) + @($capabilities.models.Keys) | Sort-Object -Unique)
     $lifecycleCatalog = Get-ObjectMemberValue $Availability "lifecycle"
@@ -111,10 +115,12 @@ function Resolve-ModelOnboarding {
         } elseif ($names.Count -gt 1) { $diagnostics.Add("${id}: conflicting runtime/pricing identities; retirement scope is not assumed.") }
         if ($lifecycleByModel[$id].status -eq "retired") { $blocked += $id }
     }
-    $available = @(if ($Availability.verified) { $Availability.models | Where-Object { $_ -notin $blocked } })
+    $available = @(if ($Availability.verified) { $Availability.models | Where-Object {
+        $_ -notin $blocked -and (-not $selectabilityById.ContainsKey($_) -or $selectabilityById[$_].state -eq "selectable")
+    } })
     foreach ($id in @($runtimeById.Keys | Sort-Object)) {
         $record = $runtimeById[$id]
-        if ($id -notin $blocked -and (Get-ObjectMemberValue $record "policyState") -eq "enabled") { $available += $id }
+        if ($id -notin $blocked -and $selectabilityById[$id].state -eq "selectable") { $available += $id }
     }
     foreach ($id in $discovered) {
         $reasons = [System.Collections.Generic.List[string]]::new()
@@ -133,9 +139,13 @@ function Resolve-ModelOnboarding {
         if ($lifecycle.status -eq "retired") {
             $reasons.Add("officially_retired_on_$($lifecycle.retirementDate)")
         } elseif ($id -in $blocked) {
-            $reasons.Add("denylisted_disabled_virtual_or_ambiguous")
-        } elseif ($null -eq $record -or (Get-ObjectMemberValue $record "policyState") -ne "enabled") {
+            if ($selectabilityById.ContainsKey($id) -and $selectabilityById[$id].reasonCode -eq "diagnostic_unavailable") {
+                $reasons.Add("diagnostic_unavailable")
+            } else { $reasons.Add("denylisted_disabled_virtual_or_ambiguous") }
+        } elseif ($null -eq $record) {
             $reasons.Add("enabled_runtime_metadata_missing; existing facts retain their original verification dates")
+        } elseif ($selectabilityById[$id].state -ne "selectable") {
+            $reasons.Add("model_selectability_unknown: $($selectabilityById[$id].reasonCode); run explicit local refresh with -VerifySelectability using a supported selected CLI/SDK; existing verification dates unchanged")
         } else {
             $efforts = if(Test-ObjectMember $record "supportedReasoningEfforts"){,$record.supportedReasoningEfforts}else{$null}
             $effortMode = Get-ObjectMemberValue $record "reasoningEffort"
@@ -260,6 +270,8 @@ function Resolve-ModelOnboarding {
         if ($null -eq $after.pricing) { $reasons.Add("pricing_alias_missing") }
         if ($null -eq $after.benchmarks) { $reasons.Add("benchmark_aliases_missing; structured agent evidence is resolved separately") }
         $rows.Add(@{model=$id;runtimeListed=($null -ne $record);helpListed=($Availability.verified -and $id -in $Availability.models);lifecycle=$lifecycle;
+            policyState=(Get-ObjectMemberValue $record "policyState");
+            selectability=(Get-ObjectMemberValue $selectabilityById $id);
             status=$(if ($id -in $blocked -or $null -eq $after.capability) { "blocked" } elseif ($reasons.Count) { "partial" } else { "ready_for_comparison" })
             needsAttention=($id -notin $blocked -and @($reasons | Where-Object {$_ -notmatch '^retirement_(scheduled|scope)'}).Count -gt 0)
             reasons=@($reasons)})
