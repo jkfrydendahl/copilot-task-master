@@ -104,12 +104,60 @@ test("Guarded discovery stops at its deadline and cleans up rather than publishi
     assert.deepEqual(fixture.calls, ["create", "diagnose", "delete", "stop"]);
 });
 
+test("Deadline cleanup waits for late session creation and never resumes cleanup after unexpected activity", async () => {
+    for (const unexpected of [false, true]) {
+        const fixture = guardedRuntimeFixture();
+        const create = fixture.client.createSession;
+        fixture.client.createSession = async options => {
+            await new Promise(resolve => setTimeout(resolve, 75));
+            const session = await create(options);
+            if (unexpected) options.events.onEvent({ type: "assistant.turn_start", data: {} });
+            return session;
+        };
+        await assert.rejects(collectRuntimeCatalog(fixture.client, {
+            verifySelectability: true, sdkVersion: "2.0.5", timeoutMs: 25,
+        }), /discovery deadline exceeded|unexpected execution/);
+        assert.equal(fixture.calls.includes("diagnose"), false);
+        if (unexpected) {
+            assert.equal(fixture.calls.includes("delete"), false);
+            assert.equal(fixture.calls.at(-1), "stop");
+        } else {
+            assert.deepEqual(fixture.calls, ["create", "delete", "stop"]);
+        }
+    }
+});
+
 test("Guarded catalog failures never forward private remote messages", async () => {
     const fixture = guardedRuntimeFixture();
     fixture.client.rpc.models.list = async () => { throw new Error("Guarded selectability: PRIVATE_CANARY"); };
     await assert.rejects(collectRuntimeCatalog(fixture.client, { verifySelectability: true, sdkVersion: "2.0.5" }),
         error => !error.message.includes("PRIVATE_CANARY") && /runtime metadata/.test(error.message));
     assert.deepEqual(fixture.calls, ["stop"]);
+});
+
+test("Global guard and session-catalog failures cannot become publishable unknown diagnostics", async () => {
+    for (const kind of ["policy-rpc", "catalog-rpc", "catalog-envelope"]) {
+        const fixture = guardedRuntimeFixture();
+        if (kind === "policy-rpc") {
+            fixture.client.rpc.managedSettings.resolve = async () => {
+                throw Object.assign(new Error("PRIVATE_CANARY"), { code: -32602 });
+            };
+        } else {
+            const create = fixture.client.createSession;
+            fixture.client.createSession = async options => {
+                const session = await create(options);
+                session.rpc.model.list = async () => {
+                    if (kind === "catalog-rpc") throw Object.assign(new Error("PRIVATE_CANARY"), { code: -32601 });
+                    return { models: fixture.models };
+                };
+                return session;
+            };
+        }
+        await assert.rejects(collectRuntimeCatalog(fixture.client, { verifySelectability: true, sdkVersion: "2.0.5" }),
+            error => !error.message.includes("PRIVATE_CANARY") && /metadata preflight|session model catalog/.test(error.message));
+        assert.equal(fixture.calls.includes("diagnose"), false);
+        assert.equal(fixture.calls.at(-1), "stop");
+    }
 });
 
 test("Unexpected activity cannot leave emergency client shutdown unbounded", { timeout: 15000 }, async () => {

@@ -106,6 +106,8 @@ export async function collectGuardedSelectability(client, models, auth, runtimeV
         "SDK/runtime provenance is unavailable.");
     let owned = false;
     let attempted = false;
+    let initializationUnsupported = false;
+    let creation;
     let unexpectedActivity = false;
     let stopFailure;
     let emergencyStop;
@@ -123,6 +125,10 @@ export async function collectGuardedSelectability(client, models, auth, runtimeV
         requireGuard(!unexpectedActivity, "unexpected execution activity.");
         return value;
     };
+    const cleanupCall = (action, message) => bounded(() => {
+        requireGuard(!unexpectedActivity, `unexpected execution; stopped client cannot verify owned session cleanup (${id}).`);
+        return action();
+    }, 5_000, message);
     try {
         await guardedCall(() => client.rpc.plugins.builtin.set({ paths: [] }));
         const policy = await guardedCall(() => client.rpc.managedSettings.resolve({}));
@@ -141,7 +147,14 @@ export async function collectGuardedSelectability(client, models, auth, runtimeV
             && !existing.some(row => row.sessionId === id), "new session ownership is not established.");
         attempted = true;
         const session = await guardedCall(async () => {
-            const value = await client.createSession(guardedOptions(id, work, home, names, unexpected));
+            let value;
+            try {
+                creation = client.createSession(guardedOptions(id, work, home, names, unexpected));
+                value = await creation;
+            } catch (error) {
+                initializationUnsupported = [-32601, -32602].includes(error?.code);
+                throw error;
+            }
             if (value.sessionId === id) owned = true;
             return value;
         });
@@ -169,8 +182,9 @@ export async function collectGuardedSelectability(client, models, auth, runtimeV
                     || row.live.toolsLoaded === false)))), "effective MCP activity is not qualified.");
         requireGuard(pluginsClear(await guardedCall(() => session.rpc.plugins.list())), "session plugins are not qualified.");
         const catalog = await guardedCall(() => session.rpc.model.list({}));
+        requireGuard(Array.isArray(catalog?.list), "session model catalog is not qualified.");
         for (const model of candidates) {
-            const rows = Array.isArray(catalog?.list) ? catalog.list.filter(row => object(row) && row.id === model.id) : [];
+            const rows = catalog.list.filter(row => object(row) && row.id === model.id);
             if (rows.length !== 1 || typeof rows[0].provider?.id !== "string"
                 || !/^[a-z0-9][a-z0-9._-]{0,199}$/.test(rows[0].provider.id)
                 || (model.provider?.id !== undefined && model.provider.id !== rows[0].provider.id)) {
@@ -197,7 +211,7 @@ export async function collectGuardedSelectability(client, models, auth, runtimeV
             }
         }
     } catch (error) {
-        if (error?.code === -32601 || error?.code === -32602) {
+        if (initializationUnsupported && [-32601, -32602].includes(error?.code)) {
             for (const model of candidates) record(model, "unknown", "guarded_session_unsupported");
         } else {
             if (error instanceof GuardedDiscoveryError) throw error;
@@ -207,12 +221,15 @@ export async function collectGuardedSelectability(client, models, auth, runtimeV
     } finally {
         try {
             requireGuard(!unexpectedActivity, `unexpected execution; stopped client cannot verify owned session cleanup (${id}).`);
+            // The discovery deadline does not cancel creation; settle it before checking ownership or deleting.
+            if (creation) await bounded(() => Promise.allSettled([creation]), 5_000,
+                "Guarded selectability: session creation cleanup timed out.");
             if (attempted && !owned) {
-                const sessions = await bounded(() => client.listSessions(), 5_000, "Guarded selectability: ownership cleanup timed out.");
+                const sessions = await cleanupCall(() => client.listSessions(), "Guarded selectability: ownership cleanup timed out.");
                 requireGuard(Array.isArray(sessions), "cleanup ownership is unverifiable.");
                 owned = sessions.some(row => row?.sessionId === id);
             }
-            if (owned) await bounded(() => client.deleteSession(id), 5_000, "Guarded selectability: owned session deletion timed out.");
+            if (owned) await cleanupCall(() => client.deleteSession(id), "Guarded selectability: owned session deletion timed out.");
         } catch {
             throw new GuardedDiscoveryError(`Guarded selectability: owned session cleanup failed (${id}); discovery must not be published.`);
         } finally {
