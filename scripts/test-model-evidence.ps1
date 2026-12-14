@@ -52,7 +52,19 @@ Run-Test "Unsupported effort models use explicitly declared no-effort variant" {
 Run-Test "Structured agent evidence resolves new efforts and harnesses without aliases" {
     $root = Split-Path $PSScriptRoot -Parent
     $configuredPolicy = Get-ModelPolicyConfig (Join-Path $root "config\model-policy.json")
-    $caps = (Get-ModelCapabilitiesCatalog (Join-Path $root "config\model-capabilities.json")).models
+    $caps = @{
+        "gemini-3.8-flash"=@{
+            effortMode="unsupported";supportedEfforts=@();supportedContexts=@("default","long_context")
+        }
+        "claude-opus-5"=@{
+            effortMode="supported";supportedEfforts=@("low","medium","high","xhigh","max")
+            supportedContexts=@("default","long_context")
+        }
+        "grok-4.6"=@{
+            effortMode="supported";supportedEfforts=@("low","medium","high","xhigh")
+            supportedContexts=@("default","long_context")
+        }
+    }
     $agents = @{
         status="ok";sourceDate=$null;fetchedAtUtc="2026-09-09Z";sourceUrl="https://artificialanalysis.ai/agents/coding-agents"
         sourceVersion="fixture-agents";models=@{
@@ -85,6 +97,11 @@ Run-Test "Structured agent evidence resolves new efforts and harnesses without a
     $r = Get-ProfileBenchmarkEvidence -Profile $agentProfile -Models $models -Sources $sources `
         -Aliases @{} -Capabilities $caps -Policy $configuredPolicy -NowUtc ([datetime]"2026-09-09Z")
     Assert-True ($r.records.Count -eq 1 -and $r.records[0].model -eq "gemini-3.8-flash" -and $r.records[0].effort -eq "none") "Native evidence changed with requested profile effort"
+    $caps["gemini-3.8-flash"].effortMode="supported"
+    $caps["gemini-3.8-flash"].supportedEfforts=@("low","medium","high")
+    $r = Get-ProfileBenchmarkEvidence -Profile $agentProfile -Models $models -Sources $sources `
+        -Aliases @{} -Capabilities $caps -Policy $configuredPolicy -NowUtc ([datetime]"2026-09-09Z")
+    Assert-True ($r.records.Count -eq 0 -and $r.diagnostics -match "effort_not_explicit") "Effort-capable Gemini borrowed unlabelled native evidence"
 }
 Run-Test "Agent resolution rejects composites, unknown efforts, providers and ambiguous identities" {
     $known=@("gpt-one","claude-opus-5","gemini-3.8-flash")
