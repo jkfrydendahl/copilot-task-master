@@ -365,6 +365,7 @@ function Get-AdvisoryTaskProfileReport {
     $lines.Add("AA task cost is weighted cost per Intelligence Index task at publisher prices, not Copilot spend. When no shortlisted configuration has a comparable task cost, the report shows benchmark leaders instead of picking a value winner by token rate.")
     $lines.Add("The first observed deciding signal is used. The shortlist allows a 10% relative gap from the observed leader, or 2 score points on the general-reasoning measures for Deep Reasoning and Review. These are heuristics, not task-success thresholds. Missing evidence lowers confidence; no deciding evidence yields a trial only. The incumbent has no special protection.")
     $lines.Add("A higher score on the same benchmark breaks an AA task-cost tie. Up to 10% more AA task cost is accepted for at least 10% higher on that same benchmark; the premium rule does not use token rates.")
+    $lines.Add("Close call: show both options without a winner if the cheaper one misses the same benchmark's cutoff by at most 0.5% of the leader's score and the shortlisted pick costs over 10% more per AA task. The shortlist itself is unchanged.")
     $lines.Add("The quality alternative shows the eligible leader on the first role benchmark the value pick does not already lead. It is not an overall ranking and does not override the value advice.")
     $lines.Add("")
     $lines.Add("| Profile | Current configuration | Advisory configuration | Outcome / confidence | AA USD per task | GitHub input / output USD per M | When paying more is worth it |")
@@ -396,6 +397,20 @@ function Get-AdvisoryTaskProfileReport {
         }
         if ($recommendation.gaps.Count) {
             $lines.Add("Confidence limits: $(Format-ModelReportValue ($recommendation.gaps -join '; ')).")
+        }
+        if ($null -ne $recommendation.closeCall) {
+            $close = $recommendation.closeCall
+            $record = $close.shortlisted.evidence
+            $lines.Add("**Close call, no value winner:** $(Format-ModelReportValue $record.metricKey) cutoff $(Format-ModelReportNumber $close.cutoff), eligible leader $(Format-ModelReportNumber $close.leaderScore) ($($close.shortlisted.comparisonModels) comparable models). $(Format-ModelReportValue $record.limitation)")
+            $lines.Add("")
+            $lines.Add("| Option | Configuration | Score | AA USD per task |")
+            $lines.Add("|---|---|---|---|")
+            foreach ($row in @(@{label="Shortlisted";option=$close.shortlisted}, @{label="Cheaper, just outside shortlist";option=$close.cheaper})) {
+                $option = $row.option
+                $lines.Add((Format-ModelReportRow @($row.label, (Format-ModelReportConfiguration $option.configuration),
+                    (Format-ModelReportNumber $option.evidence.score), (Format-ModelReportNumber $option.taskCost))))
+            }
+            $lines.Add("")
         }
         if ($recommendation.qualityLeaders.Count) {
             $lines.Add("No value winner. These are benchmark observations, not recommendations. Scores are not comparable across benchmarks; any AA costs shown are for the default workload, not long-context estimates.")

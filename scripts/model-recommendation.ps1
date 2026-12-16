@@ -129,6 +129,7 @@ function Get-ProfileRecommendation {
     } elseif ($unpriced.Count) { $unpriced[0] }
     $equalPriceAlternative = $null
     $premiumBaseline = $null
+    $closeCall = $null
     if ($null -ne $pick -and -not $trial) {
         $sameMetric = @($pool | Where-Object { $_.evidence.metricKey -eq $pick.evidence.metricKey })
         $strongerAtSamePrice = $sameMetric | Where-Object {
@@ -151,8 +152,22 @@ function Get-ProfileRecommendation {
                 $pick = $worthPremium
             }
         }
+        $comparison = $evidenceBySignal[$pick.evidence.metricKey]
+        $nearMiss = $candidates | Where-Object {
+            $_.fit -eq "weaker" -and $null -ne $_.taskCost -and $pick.taskCost -gt (1.10 * $_.taskCost) -and
+                $_.evidence.metricKey -eq $pick.evidence.metricKey -and $_.evidence.score -gt 0 -and
+                ($comparison.minimum - $_.evidence.score) -le (0.005 * $comparison.leader)
+        } | Sort-Object taskCost, @{Expression={$_.evidence.score};Descending=$true},
+            @{Expression={$_.configuration.model}}, @{Expression={$_.configuration.effort}} | Select-Object -First 1
+        if ($null -ne $nearMiss) {
+            $closeCall = @{
+                shortlisted=$pick; cheaper=$nearMiss; cutoff=$comparison.minimum; leaderScore=$comparison.leader
+            }
+            $equalPriceAlternative = $null
+            $premiumBaseline = $null
+        }
     }
-    $secondaryGaps = @(if ($null -ne $pick -and -not $trial) {
+    $secondaryGaps = @(if ($null -ne $pick -and -not $trial -and $null -eq $closeCall) {
         foreach ($signal in $metrics) {
             if ($signal -eq $pick.evidence.metricKey -or -not $evidenceBySignal.ContainsKey($signal)) { continue }
             $comparison = $evidenceBySignal[$signal]
@@ -184,7 +199,7 @@ function Get-ProfileRecommendation {
         if ($Profile.context -ne "default") { "benchmark does not measure this context tier" }
     })
     $qualityComparison = $null
-    $qualityLeaders = @(if ($qualityOnly -or ($null -ne $pick -and -not $trial)) {
+    $qualityLeaders = @(if ($qualityOnly -or ($null -ne $pick -and -not $trial -and $null -eq $closeCall)) {
         foreach ($signal in $role.signals) {
             if (-not $evidenceBySignal.ContainsKey($signal) -or $evidenceBySignal[$signal].leader -le 0) { continue }
             $comparison = $evidenceBySignal[$signal]
@@ -210,11 +225,12 @@ function Get-ProfileRecommendation {
         }
     })
     return [pscustomobject]@{
-        candidate=$pick; qualityComparison=$qualityComparison; qualityLeaders=$qualityLeaders
+        candidate=$(if ($null -eq $closeCall) { $pick })
+        closeCall=$closeCall; qualityComparison=$qualityComparison; qualityLeaders=$qualityLeaders
         premium=$role.premium; gaps=$gaps; secondaryGaps=$secondaryGaps
         equalPriceAlternative=$equalPriceAlternative; premiumBaseline=$premiumBaseline
-        unpricedAlternative=$(if (-not $qualityOnly -and $known.Count -and $unpriced.Count) { $unpriced[0] })
-        status=$(if ($qualityOnly) { "Quality only" } elseif ($null -eq $pick) { "No recommendation" } elseif ($trial) { "Trial only" } else { "Provisional" })
-        confidence=$(if ($qualityOnly) { "n/a" } elseif ($null -eq $pick) { "None" } elseif ($gaps.Count) { "Low" } else { "Moderate" })
+        unpricedAlternative=$(if (-not $qualityOnly -and $null -eq $closeCall -and $known.Count -and $unpriced.Count) { $unpriced[0] })
+        status=$(if ($null -ne $closeCall) { "Close call" } elseif ($qualityOnly) { "Quality only" } elseif ($null -eq $pick) { "No recommendation" } elseif ($trial) { "Trial only" } else { "Provisional" })
+        confidence=$(if ($qualityOnly -or $null -ne $closeCall) { "n/a" } elseif ($null -eq $pick) { "None" } elseif ($gaps.Count) { "Low" } else { "Moderate" })
     }
 }

@@ -389,16 +389,19 @@ At equal AA task cost, prefer the higher score on the same metric. A costed opti
 displace the cheapest choice if it costs at most 10% more per AA task and
 scores at least 10% higher on the same role metric. Don't apply this premium
 rule to token rates or compare scores across benchmarks.
+If a costed option misses the same benchmark's cutoff by at most 0.5% of
+the leader's score and the shortlisted pick costs over 10% more per AA task,
+show both as a close call. Neither wins automatically and the shortlist is
+unchanged.
 
 **Worked example — Orchestrator.** In the December 16 evidence, GPT-6.2 Sol
 `max` scored 0.713 on AutomationBench at $1.01 per AA task. Gemini 4 Hydrogen
 `xhigh` scored 0.761 at $3.16 per AA task despite lower GitHub token rates.
-Both are within the heuristic band in this pairwise comparison, but a third
-eligible model, Gemini 4 Neon, scored 0.793. Against that leader, Sol narrowly
-misses the 10% shortlist and Hydrogen is the provisional value pick among
-the models with comparable costs and workflow scores. The premium is worth
-paying if it reliably avoids enough routing errors or rework in actual use.
-Neither the score nor the cost proxy proves that benefit in Copilot.
+Gemini 4 Neon led at 0.793, so Sol missed the 10% shortlist by 0.16 percentage
+points. The report shows a close call; Sol was chosen manually as the launch
+default because that narrow miss did not justify a 3x premium. The premium
+is worth paying if it reliably avoids enough routing errors or rework in actual
+use. Neither the score nor the cost proxy proves that benefit in Copilot.
 
 <details>
 <summary>Historical policy and frozen evidence tools (not used for advisory selection)</summary>

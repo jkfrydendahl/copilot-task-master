@@ -103,6 +103,17 @@ try {
         Assert-True ($report.Contains($phrase)) "Advisory report lacks $phrase"
     }
 
+    $sources.artificialAnalysisComponents.models.alpha.automationBench = 0.793
+    $closeRun = Invoke-TaskProfileReview @params -Sources $sources
+    $close = ($closeRun.results | Where-Object key -eq "orchestrator").recommendation
+    $closeReport = Get-Content (Join-Path $root "reports\task-profile-review.md") -Raw
+    Assert-True ($close.status -eq "Close call" -and $null -eq $close.candidate -and
+        $close.closeCall.cheaper.configuration.model -eq "beta" -and $close.closeCall.shortlisted.configuration.model -eq "alpha" -and
+        $closeReport.Contains("| Shortlisted | alpha / max / default | 0.793 | 3.16 |") -and
+        $closeReport.Contains("| Cheaper, just outside shortlist | beta / max / default | 0.713 | 1.014 |")) `
+        "A narrow miss with a large task-cost premium did not show both options without a winner"
+    $sources.artificialAnalysisComponents.models.alpha.automationBench = 0.79
+
     $tradeoffSource = Get-FixtureAATaskCosts @((New-TaskCostRow "alpha" "max" 1), (New-TaskCostRow "beta" "max" 1.10))
     $tradeoffSource.fetchedAtUtc = $date
     $tradeoffArgs = @{
@@ -139,6 +150,14 @@ try {
     $equalCost = Get-ProfileRecommendation @tradeoffArgs
     Assert-True ($equalCost.candidate.configuration.model -eq "beta" -and $equalCost.equalPriceAlternative.configuration.model -eq "alpha") `
         "Stronger evidence did not break a matched task-cost tie"
+    $tradeoffArgs.Evidence[0].score = 51.2
+    $tradeoffSource.models.beta.usdPerTask = 1.09
+    Assert-True ((Get-ProfileRecommendation @tradeoffArgs).candidate.configuration.model -eq "beta") `
+        "A marginal task-cost premium was treated as a close call"
+    $tradeoffArgs.Evidence[0].score = 50.9
+    $tradeoffSource.models.beta.usdPerTask = 3
+    Assert-True ((Get-ProfileRecommendation @tradeoffArgs).candidate.configuration.model -eq "beta") `
+        "A material benchmark miss was treated as a close call"
     $tradeoffArgs.Profile = @{key="deep-reasoning";context="long_context"}
     for ($i = 0; $i -lt $tradeoffArgs.Verdicts.Count; $i++) {
         $tradeoffArgs.Verdicts[$i].context = "long_context"
