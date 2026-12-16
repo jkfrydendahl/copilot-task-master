@@ -1,4 +1,4 @@
-# Monthly task profile review (2026-12-14)
+# Monthly task profile review (2026-12-16)
 
 Availability: **True** (local model-discovery snapshot; status=valid; observed=2026-12-14T12:56:51.216Z; validity=7 days; not live-verified by this review; recorded runtime reconciled); manual confirmation override: **False**.
 
@@ -21,7 +21,8 @@ Incomplete assessments are not findings that no better model exists. Explicit ex
 | Model onboarding | claude-sonnet-4.6 | retirement_scope_unconfirmed; Claude Sonnet 4.6 remains available to individual Copilot subscribers on annual plans. The retirement of Claude Sonnet 4.6 does not apply to these subscribers.; enabled_runtime_metadata_missing; existing facts retain their original verification dates | Refresh locally and resolve missing runtime/policy, capability or exact identity evidence. Omitted native policy remains unknown until an authoritative selectability contract is available; no diagnostic identity is guessed. |
 | Model onboarding | claude-sonnet-5 | enabled_runtime_metadata_missing; existing facts retain their original verification dates | Refresh locally and resolve missing runtime/policy, capability or exact identity evidence. Omitted native policy remains unknown until an authoritative selectability contract is available; no diagnostic identity is guessed. |
 | Model onboarding | gemini-3.1-pro-preview | enabled_runtime_metadata_missing; existing facts retain their original verification dates; pricing_alias_missing; benchmark_aliases_missing; structured agent evidence is resolved separately | Refresh locally and resolve missing runtime/policy, capability or exact identity evidence. Omitted native policy remains unknown until an authoritative selectability contract is available; no diagnostic identity is guessed. |
-| Model onboarding | gemini-4-argon | benchmark_aliases_missing; structured agent evidence is resolved separately | Refresh locally and resolve missing runtime/policy, capability or exact identity evidence. Omitted native policy remains unknown until an authoritative selectability contract is available; no diagnostic identity is guessed. |
+| Model onboarding | gemini-3.8-flash | exact_pricing_identity_missing_or_conflicting | Refresh locally and resolve missing runtime/policy, capability or exact identity evidence. Omitted native policy remains unknown until an authoritative selectability contract is available; no diagnostic identity is guessed. |
+| Model onboarding | gemini-4-argon | exact_pricing_identity_missing_or_conflicting; benchmark_aliases_missing; structured agent evidence is resolved separately | Refresh locally and resolve missing runtime/policy, capability or exact identity evidence. Omitted native policy remains unknown until an authoritative selectability contract is available; no diagnostic identity is guessed. |
 | Model onboarding | gpt-5.2 | enabled_runtime_metadata_missing; existing facts retain their original verification dates; pricing_alias_missing; benchmark_aliases_missing; structured agent evidence is resolved separately | Refresh locally and resolve missing runtime/policy, capability or exact identity evidence. Omitted native policy remains unknown until an authoritative selectability contract is available; no diagnostic identity is guessed. |
 | Model onboarding | gpt-5.2-codex | enabled_runtime_metadata_missing; existing facts retain their original verification dates; pricing_alias_missing; benchmark_aliases_missing; structured agent evidence is resolved separately | Refresh locally and resolve missing runtime/policy, capability or exact identity evidence. Omitted native policy remains unknown until an authoritative selectability contract is available; no diagnostic identity is guessed. |
 | Model onboarding | gpt-5.6-luna | enabled_runtime_metadata_missing; existing facts retain their original verification dates | Refresh locally and resolve missing runtime/policy, capability or exact identity evidence. Omitted native policy remains unknown until an authoritative selectability contract is available; no diagnostic identity is guessed. |
@@ -29,6 +30,7 @@ Incomplete assessments are not findings that no better model exists. Explicit ex
 | Model onboarding | gpt-6-sol | enabled_runtime_metadata_missing; existing facts retain their original verification dates | Refresh locally and resolve missing runtime/policy, capability or exact identity evidence. Omitted native policy remains unknown until an authoritative selectability contract is available; no diagnostic identity is guessed. |
 | Model onboarding | gpt-6.2-astra | benchmark_aliases_missing; structured agent evidence is resolved separately | Refresh locally and resolve missing runtime/policy, capability or exact identity evidence. Omitted native policy remains unknown until an authoritative selectability contract is available; no diagnostic identity is guessed. |
 | Model onboarding | grok-4.5 | enabled_runtime_metadata_missing; existing facts retain their original verification dates | Refresh locally and resolve missing runtime/policy, capability or exact identity evidence. Omitted native policy remains unknown until an authoritative selectability contract is available; no diagnostic identity is guessed. |
+| Model onboarding | grok-4.6 | exact_pricing_identity_missing_or_conflicting | Refresh locally and resolve missing runtime/policy, capability or exact identity evidence. Omitted native policy remains unknown until an authoritative selectability contract is available; no diagnostic identity is guessed. |
 | Model onboarding | kimi-k3 | enabled_runtime_metadata_missing; existing facts retain their original verification dates; capabilities_missing; benchmark_aliases_missing; structured agent evidence is resolved separately | Refresh locally and resolve missing runtime/policy, capability or exact identity evidence. Omitted native policy remains unknown until an authoritative selectability contract is available; no diagnostic identity is guessed. |
 | Model onboarding | mai-code-1.1-flash | enabled_runtime_metadata_missing; existing facts retain their original verification dates; benchmark_aliases_missing; structured agent evidence is resolved separately | Refresh locally and resolve missing runtime/policy, capability or exact identity evidence. Omitted native policy remains unknown until an authoritative selectability contract is available; no diagnostic identity is guessed. |
 | Model onboarding | mai-code-2 | benchmark_aliases_missing; structured agent evidence is resolved separately | Refresh locally and resolve missing runtime/policy, capability or exact identity evidence. Omitted native policy remains unknown until an authoritative selectability contract is available; no diagnostic identity is guessed. |
@@ -88,8 +90,8 @@ Verified catalog facts are updated before comparison. Ready for comparison is no
 | gemini-3.5-flash | False | False | not published | n/a | ;  | retired | 2026-10-02 | blocked | officially_retired_on_2026-10-02 |
 | gemini-3.6-flash | False | False | not published | n/a | ;  | retired | 2026-10-02 | blocked | officially_retired_on_2026-10-02 |
 | gemini-3.7-flash | False | False | not published | n/a | ;  | retired | 2026-10-19 | blocked | officially_retired_on_2026-10-19 |
-| gemini-3.8-flash | True | True | enabled | selectable | runtime policy; policy_enabled | not_listed | n/a | ready_for_comparison | n/a |
-| gemini-4-argon | True | True | enabled | selectable | runtime policy; policy_enabled | not_listed | n/a | partial | benchmark_aliases_missing; structured agent evidence is resolved separately |
+| gemini-3.8-flash | True | True | enabled | selectable | runtime policy; policy_enabled | not_listed | n/a | partial | exact_pricing_identity_missing_or_conflicting |
+| gemini-4-argon | True | True | enabled | selectable | runtime policy; policy_enabled | not_listed | n/a | partial | exact_pricing_identity_missing_or_conflicting; benchmark_aliases_missing; structured agent evidence is resolved separately |
 | gemini-4-carbon | True | True | not published | selectable | copilot-sdk session.providers.models.diagnose; diagnostic_available; provider copilot; observed 2026-12-14T12:56:51.093Z; SDK 2.0.12; CLI 1.0.125 | not_listed | n/a | ready_for_comparison | n/a |
 | gemini-4-hydrogen | True | True | not published | selectable | copilot-sdk session.providers.models.diagnose; diagnostic_available; provider copilot; observed 2026-12-14T12:56:51.091Z; SDK 2.0.12; CLI 1.0.125 | not_listed | n/a | ready_for_comparison | n/a |
 | gemini-4-neon | True | True | not published | selectable | copilot-sdk session.providers.models.diagnose; diagnostic_available; provider copilot; observed 2026-12-14T12:56:51.090Z; SDK 2.0.12; CLI 1.0.125 | not_listed | n/a | ready_for_comparison | n/a |
@@ -112,7 +114,7 @@ Verified catalog facts are updated before comparison. Ready for comparison is no
 | gpt-6.2-sol | True | True | not published | selectable | copilot-sdk session.providers.models.diagnose; diagnostic_available; provider copilot; observed 2026-12-14T12:56:51.083Z; SDK 2.0.12; CLI 1.0.125 | not_listed | n/a | ready_for_comparison | n/a |
 | gpt-6.3-astra | True | False | not published | selectable | copilot-sdk session.providers.models.diagnose; diagnostic_available; provider copilot; observed 2026-12-14T12:56:51.097Z; SDK 2.0.12; CLI 1.0.125 | not_listed | n/a | ready_for_comparison | n/a |
 | grok-4.5 | False | False | not published | n/a | ;  | not_listed | n/a | partial | enabled_runtime_metadata_missing; existing facts retain their original verification dates |
-| grok-4.6 | True | True | not published | selectable | copilot-sdk session.providers.models.diagnose; diagnostic_available; provider copilot; observed 2026-12-14T12:56:51.096Z; SDK 2.0.12; CLI 1.0.125 | not_listed | n/a | ready_for_comparison | n/a |
+| grok-4.6 | True | True | not published | selectable | copilot-sdk session.providers.models.diagnose; diagnostic_available; provider copilot; observed 2026-12-14T12:56:51.096Z; SDK 2.0.12; CLI 1.0.125 | not_listed | n/a | partial | exact_pricing_identity_missing_or_conflicting |
 | grok-4.7 | True | True | not published | selectable | copilot-sdk session.providers.models.diagnose; diagnostic_available; provider copilot; observed 2026-12-14T12:56:51.095Z; SDK 2.0.12; CLI 1.0.125 | not_listed | n/a | ready_for_comparison | n/a |
 | kimi-k3 | False | True | not published | n/a | ;  | not_listed | n/a | blocked | enabled_runtime_metadata_missing; existing facts retain their original verification dates; capabilities_missing; benchmark_aliases_missing; structured agent evidence is resolved separately |
 | mai-code-1-flash-picker | False | False | not published | n/a | ;  | retired | 2026-09-10 | blocked | officially_retired_on_2026-09-10; benchmark_aliases_missing; structured agent evidence is resolved separately |
@@ -122,8 +124,9 @@ Verified catalog facts are updated before comparison. Ready for comparison is no
 | Claude Fable 5.2 | False | False | not published | n/a | ;  | n/a | n/a | discovered_only | unmapped_public_pricing_identity; runtime identity required |
 | Claude Sonnet 4 | False | False | not published | n/a | ;  | n/a | n/a | discovered_only | unmapped_public_pricing_identity; runtime identity required |
 | GPT-5.4 nano | False | False | not published | n/a | ;  | n/a | n/a | discovered_only | unmapped_public_pricing_identity; runtime identity required |
+| Kimi K3.1 Pro | False | False | not published | n/a | ;  | n/a | n/a | discovered_only | unmapped_public_pricing_identity; runtime identity required |
 
-Catalog changes: 36. Unmapped benchmark variants: 63; complete discovery details are retained in `data/model-onboarding-snapshot.json`. Such variants may be unrelated to Copilot and are not automatically admitted.
+Catalog changes: 0. Unmapped benchmark variants: 63; complete discovery details are retained in `data/model-onboarding-snapshot.json`. Such variants may be unrelated to Copilot and are not automatically admitted.
 </details>
 
 
@@ -134,7 +137,7 @@ Catalog changes: 36. Unmapped benchmark variants: 63; complete discovery details
 | orchestrator | value_balanced | gpt-6.1-sol / xhigh / default | n/a | gpt-6.1-sol / xhigh / default | retained_no_role_qualified_candidate | none |
 | quick | value_balanced | claude-sonnet-5.5 / max / default | claude-sonnet-5.5 / max / default | claude-sonnet-5.5 / max / default | value_balanced_choice | reduced |
 | default-development | value_balanced | claude-sonnet-5.5 / xhigh / default | n/a | claude-sonnet-5.5 / xhigh / default | retained_no_role_qualified_candidate | none |
-| agentic-implementation | value_balanced | gpt-6.1-sol / max / default | claude-opus-5.5 / max / default | gpt-6.1-sol / max / default | retained_stronger_incumbent_basis | reduced |
+| agentic-implementation | value_balanced | gpt-6.1-sol / max / default | gemini-4-neon / xhigh / default | gpt-6.1-sol / max / default | pending_value_balanced_choice | reduced |
 | deep-reasoning | value_balanced | gpt-6.1-sol / max / long_context | n/a | gpt-6.1-sol / max / long_context | retained_no_role_qualified_candidate | none |
 | review | value_balanced | gpt-6.1-sol / xhigh / default | n/a | gpt-6.1-sol / xhigh / default | retained_no_role_qualified_candidate | none |
 | visual-ui | value_balanced | gpt-6.1-sol / xhigh / default | n/a | gpt-6.1-sol / xhigh / default | retained_no_role_qualified_candidate | none |
@@ -151,7 +154,7 @@ Configuration cells show model / effective effort / context; 'none' means the mo
 ## Pricing refresh
 
 - Status: **partial**. Source: https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing
-- Last successful page fetch: 2026-12-14T14:35:19.2267349Z. Per-model verification ages govern eligibility.
+- Last successful page fetch: 2026-12-16T07:46:17.4861934Z. Per-model verification ages govern eligibility.
 - Freshness limit: 45 days. Missing rows retain their original timestamps. Capabilities are never refreshed by pricing.
 - Reference-cost comparison: Aggregate uncached usage across requests within the selected context tier, not a single 1M-token request or predicted task cost. Cache reads/writes are excluded.
 - Reference tokens: input 1000000, output 100000.
@@ -159,54 +162,44 @@ Configuration cells show model / effective effort / context; 'none' means the mo
 
 | Changed model | Tier | Previous input / output USD per M | Current input / output USD per M | Previous cached input / cache write | Current cached input / cache write |
 |---|---|---|---|---|---|
-| gemini-4-argon | default | 2 / 10 | 4 / 20 | 0.1 / n/a | 0.2 / n/a |
-| gemini-4-carbon | default | n/a / n/a | 4 / 20 | n/a / n/a | 0.2 / n/a |
-| gemini-4-hydrogen | default | n/a / n/a | 1.5 / 7.5 | n/a / n/a | 0.075 / n/a |
-| gemini-4-neon | default | n/a / n/a | 3 / 15 | n/a / n/a | 0.15 / n/a |
-| gpt-6.1-terra | default | n/a / n/a | 1 / 5 | n/a / n/a | 0.05 / 1.25 |
-| gpt-6.1-terra | long_context | n/a / n/a | 2 / 7.5 | n/a / n/a | 0.1 / 2.5 |
-| gpt-6.2-astra | default | n/a / n/a | 8 / 40 | n/a / n/a | 0.4 / 10 |
-| gpt-6.2-astra | long_context | n/a / n/a | 16 / 60 | n/a / n/a | 0.8 / 20 |
-| gpt-6.2-sol | default | n/a / n/a | 2 / 10 | n/a / n/a | 0.1 / 2.5 |
-| gpt-6.2-sol | long_context | n/a / n/a | 4 / 15 | n/a / n/a | 0.2 / 5 |
-| gpt-6.3-astra | default | n/a / n/a | 8 / 40 | n/a / n/a | 0.4 / 10 |
-| gpt-6.3-astra | long_context | n/a / n/a | 16 / 60 | n/a / n/a | 0.8 / 20 |
-| grok-4.7 | default | n/a / n/a | 2 / 6 | n/a / n/a | 0.5 / n/a |
-| grok-4.7 | long_context | n/a / n/a | 4 / 12 | n/a / n/a | 1 / n/a |
 
+- Warning: Missing pricing row: claude-fable-5 (Claude Fable 5); retaining original verification timestamp if available.
 - Warning: Missing pricing row: claude-opus-4.7 (Claude Opus 4.7); retaining original verification timestamp if available.
 - Warning: Missing pricing row: claude-opus-4.8-fast (Claude Opus 4.8 (fast mode) (preview)); retaining original verification timestamp if available.
 - Warning: Missing pricing row: claude-opus-5 (Claude Opus 5); retaining original verification timestamp if available.
 - Warning: Missing pricing row: gemini-3.5-flash (Gemini 3.5 Flash); retaining original verification timestamp if available.
 - Warning: Missing pricing row: gemini-3.6-flash (Gemini 3.6 Flash); retaining original verification timestamp if available.
 - Warning: Missing pricing row: gemini-3.7-flash (Gemini 3.7 Flash); retaining original verification timestamp if available.
+- Warning: Missing pricing row: gemini-3.8-flash (Gemini 3.8 Flash); retaining original verification timestamp if available.
+- Warning: Missing pricing row: gemini-4-argon (Gemini 4 Argon); retaining original verification timestamp if available.
 - Warning: Missing pricing row: gpt-5-mini (GPT-5 mini); retaining original verification timestamp if available.
 - Warning: Missing pricing row: gpt-5.4 (GPT-5.4); retaining original verification timestamp if available.
 - Warning: Missing pricing row: gpt-5.4-mini (GPT-5.4 mini); retaining original verification timestamp if available.
 - Warning: Missing pricing row: gpt-5.5 (GPT-5.5); retaining original verification timestamp if available.
 - Warning: Missing pricing row: gpt-5.6-terra (GPT-5.6 Terra); retaining original verification timestamp if available.
+- Warning: Missing pricing row: grok-4.6 (Grok 4.6); retaining original verification timestamp if available.
 - Warning: Missing pricing row: kimi-k2.7-code (Kimi K2.7 Code); retaining original verification timestamp if available.
 - Warning: Missing pricing row: mai-code-1-flash-picker (MAI-Code-1-Flash); retaining original verification timestamp if available.
 - Warning: Unmapped GitHub pricing model: Claude Fable 5.2
 - Warning: Unmapped GitHub pricing model: Claude Sonnet 4
 - Warning: Unmapped GitHub pricing model: GPT-5.4 nano
+- Warning: Unmapped GitHub pricing model: Kimi K3.1 Pro
 
 ## Benchmark sources
 
 | Source | Status | Results published | Suite label | Artifact updated | Retrieved | Raw observation identity |
 |---|---|---|---|---|---|---|
-| artificialAnalysis | ok | n/a | n/a | n/a | 2026-12-14T14:35:16.1877897Z | b6d7b71617ce9b10ca5ae04d916c2ab8f37edea387f6674b514cc598538e436b&#124; |
-| artificialAnalysisCodingAgents | cached | n/a | n/a | n/a | 2026-11-30T08:39:24.3460944Z | 9c40299b91c7808abe485578a56042708f24ff12f25d623eff95b10edaa28a65 |
-| artificialAnalysisComponents | ok | n/a | n/a | n/a | 2026-12-14T14:35:18.2556680Z | 5a84af6101679a675224614cd4acb775485b848181ce6405442be11c17618bbf |
-| liveBench | ok | n/a | 2026-06-25 | 2026-12-12T01:02:17.0000000Z | 2026-12-14T14:35:18.4245506Z | a8d2183fc195b3177c396c0fbe6ac80040e2a4090717d391c9a2c6ec3243207d |
+| artificialAnalysis | ok | n/a | n/a | n/a | 2026-12-16T07:46:13.4485264Z | 376ac991584a8de456f1584776163aff75e0db53447392a8d54d19de7f003a4b&#124; |
+| artificialAnalysisCodingAgents | ok | n/a | n/a | n/a | 2026-12-16T07:46:15.3960144Z | 04c3924175fb3cc7fc0afe5a3f2dd3d701b88b0d71001d38ef10c94810acf27b |
+| artificialAnalysisComponents | ok | n/a | n/a | n/a | 2026-12-16T07:46:16.7020103Z | 13bf49d8c44723e158414f8d49740488a5c46233961bc6f903fc50021161d99b |
+| liveBench | ok | n/a | 2026-06-25 | 2026-12-14T20:05:00.0000000Z | 2026-12-16T07:46:16.9295912Z | a8d2183fc195b3177c396c0fbe6ac80040e2a4090717d391c9a2c6ec3243207d |
 
 Confirmation uses metric-scoped observations, not the raw page fingerprint. Suite labels, artifact updates, row evaluation ages and retrieval times are distinct: an artifact update does not make every row newly evaluated. Unknown dates or methodology versions are not fabricated. AA public components remain separate from API aggregates; public pricing is never imported. Data attribution: https://artificialanalysis.ai and https://livebench.ai (LiveBench 1.x data; not LiveBench 2.0).
 
-- Source warning: artificialAnalysisCodingAgents: Conflicting agent variant '44059b1749b7773326c3ee04acbfaba2'.
 
 ## Coverage and exclusions
 
-835 distinct exclusions, advisory warnings and evidence gaps. Repeated findings are listed once with every affected profile; full eligibility and scores remain available below.
+837 distinct exclusions, advisory warnings and evidence gaps. Repeated findings are listed once with every affected profile; full eligibility and scores remain available below.
 
 <details>
 <summary>Grouped coverage details</summary>
@@ -231,6 +224,8 @@ Confirmation uses metric-scoped observations, not the raw page fingerprint. Suit
 | advisory warning | claude-sonnet-4.6 / max / long_context | model_retirement_scope_unconfirmed | deep-reasoning |
 | advisory warning | claude-sonnet-4.6 / medium / default | model_retirement_scope_unconfirmed | agentic-implementation, default-development, mechanical, orchestrator, quick, review, triage, visual-ui |
 | advisory warning | claude-sonnet-4.6 / medium / long_context | model_retirement_scope_unconfirmed | deep-reasoning |
+| evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: 00d00ed401f759e666d469a0f7e99133: variant_unavailable_or_unknown | agentic-implementation |
+| evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: 018a76df24f4269c568214cea47695e6: variant_unavailable_or_unknown | agentic-implementation |
 | evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: 028d3cd51f559101d7c9850e48d97c20: model_or_provider_unresolved | agentic-implementation |
 | evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: 09e56f8cd938c59b1a9a600141535ab0: composite_or_ambiguous_model_label 'Claude Fable 5.2 (Low, Default Fallback)' | agentic-implementation |
 | evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: 0f1d2103f6d103bd8a53a5b62d0c7853: model_or_provider_unresolved | agentic-implementation |
@@ -243,8 +238,10 @@ Confirmation uses metric-scoped observations, not the raw page fingerprint. Suit
 | evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: 53505a729c3f149f67bdea5edc344694: model_or_provider_unresolved | agentic-implementation |
 | evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: 537f87161342041f30c641448bc50d80: model_or_provider_unresolved | agentic-implementation |
 | evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: 5dfda0c81da51afcbeb49869c14445b2: model_or_provider_unresolved | agentic-implementation |
+| evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: 67d0d20f297e10e1de111e2291ceebed: model_or_provider_unresolved | agentic-implementation |
 | evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: 6e872dc3aa0bc90635d8ae831e28f074: model_identity_unresolved_or_ambiguous 'Qwen3.8 Max' | agentic-implementation |
 | evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: 78442b1eea1f0b696ab08b6d12ec9354: composite_or_ambiguous_model_label 'Claude Fable 5.2 (Max, Default Fallback)' | agentic-implementation |
+| evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: 79f7a4eb55eacb3274109fe6f099ebcb: model_or_provider_unresolved | agentic-implementation |
 | evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: 8180f45e6f53fc70033de79909aa3b6c: model_identity_unresolved_or_ambiguous 'Muse Spark 1.3 (Max)' | agentic-implementation |
 | evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: 824e2e0e0a0c18bd6dd031ab569a8088: model_or_provider_unresolved | agentic-implementation |
 | evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: 8722627839efa6fb2bcdad00c61243aa: model_or_provider_unresolved | agentic-implementation |
@@ -259,6 +256,8 @@ Confirmation uses metric-scoped observations, not the raw page fingerprint. Suit
 | evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: bee6601c0f98dfc96670b3f571896461: model_or_provider_unresolved | agentic-implementation |
 | evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: c22f4fc2ed19f3839b073eee07189cb1: model_or_provider_unresolved | agentic-implementation |
 | evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: ccbc84fee48d3dad8838002184be5448: model_or_provider_unresolved | agentic-implementation |
+| evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: d04b23380964b9c6f01543ad9c6ae5cf: model_or_provider_unresolved | agentic-implementation |
+| evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: d20d174e8840a19217422250b19d1368: model_or_provider_unresolved | agentic-implementation |
 | evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: da3088d1680debe97b7b536e6908c548: model_or_provider_unresolved | agentic-implementation |
 | evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: e00a520b90336304cd56ead289bb59f2: model_or_provider_unresolved | agentic-implementation |
 | evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: e594775f1aa1026d8fa9385fa35f68b4: composite_or_ambiguous_model_label 'Claude Opus 5.5 (Max, Default Fallback)' | agentic-implementation |
@@ -266,7 +265,8 @@ Confirmation uses metric-scoped observations, not the raw page fingerprint. Suit
 | evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: e95951bb3d47e678e458c095051a40b5: model_or_provider_unresolved | agentic-implementation |
 | evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: f45d850dff25dbb0c4d04ff33c2dd83a: model_or_provider_unresolved | agentic-implementation |
 | evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: f83b8dc1b834e06b1dd1142e29bc77fc: model_identity_unresolved_or_ambiguous 'Muse Wonder (Max)' | agentic-implementation |
-| evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: gpt-6-luna, max: ambiguous_agent_variants (1c8122baf8cdaeecb765871a36701037, 3a3258eaf545a337b6138a06e5e7f743, 3f41f2dc009ca8115d3ac2793a0aa4c5, 44059b1749b7773326c3ee04acbfaba2, 580ca1c6ed3818b292db409a5422192b, 6c628b1c977e8577c72675a117254587, 9a8c4acd21727620f6c6ce0a4d6bb514, 9cb2ff4cbf2f3b86ad32c066a7ef0e86, 9dcfa6581ac43bf4b2143d9fcaed8caa, 9f43d3f7d2b5d32942a5e3409b4e8a64, b2557f69840e380290b64385d1fb71dd, dfd188afcae3249e8cbe71d4aa258568) | agentic-implementation |
+| evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: f9ae65b1cb63ed0a2f249b75a6f9d0fc: model_identity_unresolved_or_ambiguous 'Muse Ember 1.1 (Max)' | agentic-implementation |
+| evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: gpt-6-luna, max: ambiguous_agent_variants (1c8122baf8cdaeecb765871a36701037, 3a3258eaf545a337b6138a06e5e7f743, 3f41f2dc009ca8115d3ac2793a0aa4c5, 44059b1749b7773326c3ee04acbfaba2, 580ca1c6ed3818b292db409a5422192b, 6c628b1c977e8577c72675a117254587, 850219a44de5b013a6c14881408a5e46, 9a8c4acd21727620f6c6ce0a4d6bb514, 9cb2ff4cbf2f3b86ad32c066a7ef0e86, 9dcfa6581ac43bf4b2143d9fcaed8caa, 9f43d3f7d2b5d32942a5e3409b4e8a64, b2557f69840e380290b64385d1fb71dd, dfd188afcae3249e8cbe71d4aa258568) | agentic-implementation |
 | evidence gap | n/a / n/a / n/a | artificialAnalysisComponents: claude-fable-5-2: identity_ambiguous_or_effort_invalid | agentic-implementation, deep-reasoning, default-development, mechanical, orchestrator, quick, review, triage, visual-ui |
 | evidence gap | n/a / n/a / n/a | artificialAnalysisComponents: claude-opus-5-5: identity_ambiguous_or_effort_invalid | agentic-implementation, deep-reasoning, default-development, mechanical, orchestrator, quick, review, triage, visual-ui |
 | evidence gap | n/a / n/a / n/a | artificialAnalysisComponents: claude-sonnet-5-5: identity_ambiguous_or_effort_invalid | agentic-implementation, deep-reasoning, default-development, mechanical, orchestrator, quick, review, triage, visual-ui |
@@ -807,11 +807,6 @@ Confirmation uses metric-scoped observations, not the raw page fingerprint. Suit
 | evidence gap | n/a / n/a / n/a | gpt-6.3-astra: artificialAnalysis effort 'low' alias_not_configured | deep-reasoning, default-development, quick, review, triage, visual-ui |
 | evidence gap | n/a / n/a / n/a | gpt-6.3-astra: artificialAnalysis effort 'medium' alias_not_configured | deep-reasoning, default-development, quick, review, triage, visual-ui |
 | evidence gap | n/a / n/a / n/a | gpt-6.3-astra: artificialAnalysis effort 'xhigh' alias_not_configured | deep-reasoning, default-development, quick, review, triage, visual-ui |
-| evidence gap | n/a / n/a / n/a | gpt-6.3-astra: artificialAnalysisCodingAgents effort 'high' structured_variant_not_matched | agentic-implementation |
-| evidence gap | n/a / n/a / n/a | gpt-6.3-astra: artificialAnalysisCodingAgents effort 'low' structured_variant_not_matched | agentic-implementation |
-| evidence gap | n/a / n/a / n/a | gpt-6.3-astra: artificialAnalysisCodingAgents effort 'max' structured_variant_not_matched | agentic-implementation |
-| evidence gap | n/a / n/a / n/a | gpt-6.3-astra: artificialAnalysisCodingAgents effort 'medium' structured_variant_not_matched | agentic-implementation |
-| evidence gap | n/a / n/a / n/a | gpt-6.3-astra: artificialAnalysisCodingAgents effort 'xhigh' structured_variant_not_matched | agentic-implementation |
 | evidence gap | n/a / n/a / n/a | gpt-6.3-astra: artificialAnalysisComponents effort 'high' alias_not_configured | agentic-implementation, deep-reasoning, default-development, mechanical, orchestrator, quick, review, triage, visual-ui |
 | evidence gap | n/a / n/a / n/a | gpt-6.3-astra: artificialAnalysisComponents effort 'low' alias_not_configured | agentic-implementation, deep-reasoning, default-development, mechanical, orchestrator, quick, review, triage, visual-ui |
 | evidence gap | n/a / n/a / n/a | gpt-6.3-astra: artificialAnalysisComponents effort 'medium' alias_not_configured | agentic-implementation, deep-reasoning, default-development, mechanical, orchestrator, quick, review, triage, visual-ui |
@@ -1188,132 +1183,132 @@ None: the configured role dimensions are binding qualification requirements.
 
 | Configuration (model / effort / context) | Budget/capability eligible | Exclusions | Advisory warnings | Price tier | Input / output USD per M | Price verified | Capability as-of |
 |---|---|---|---|---|---|---|---|
-| claude-haiku-4.5 / none / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-4.8 / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-5.5 / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-4.6 / high / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-4.6 / low / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-4.6 / max / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-4.6 / medium / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5.5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-4.5 / none / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-4.8 / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-5.5 / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-4.6 / high / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-4.6 / low / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-4.6 / max / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-4.6 / medium / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5.5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
 | gemini-3.8-flash / high / default | True | n/a | n/a | default | 0.75 / 3.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-3.8-flash / low / default | True | n/a | n/a | default | 0.75 / 3.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-3.8-flash / medium / default | True | n/a | n/a | default | 0.75 / 3.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-4-argon / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-4-argon / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-4-argon / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-carbon / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-carbon / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-carbon / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / high / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / low / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / medium / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / xhigh / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / high / default | True | n/a | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / low / default | True | n/a | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / medium / default | True | n/a | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / xhigh / default | True | n/a | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / high / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / low / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / medium / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / xhigh / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.6-luna / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / max / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / none / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / xhigh / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / none / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / none / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / none / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6.1-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / high / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / low / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / max / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / medium / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / xhigh / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-carbon / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-carbon / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-carbon / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / high / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / low / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / medium / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / xhigh / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / high / default | True | n/a | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / low / default | True | n/a | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / medium / default | True | n/a | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / xhigh / default | True | n/a | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / high / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / low / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / medium / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / xhigh / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.6-luna / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / max / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / none / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / xhigh / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / none / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / none / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / none / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6.1-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / high / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / low / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / max / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / medium / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / xhigh / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / high / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / low / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / medium / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / xhigh / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / high / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / low / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / medium / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / xhigh / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-1.1-flash / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| mai-code-1.1-flash / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| mai-code-1.1-flash / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| mai-code-2 / high / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / low / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / max / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / medium / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / xhigh / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / high / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / low / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / max / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / medium / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / xhigh / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / high / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / low / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / medium / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / xhigh / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-1.1-flash / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| mai-code-1.1-flash / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| mai-code-1.1-flash / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| mai-code-2 / high / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / low / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / max / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / medium / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / xhigh / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / high / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / low / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / max / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / medium / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / xhigh / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
 
 | Model | Source | Exact alias / source label | Effort | Metric | Score | Publication age unknown | Cached | Harness | Role |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1474,7 +1469,7 @@ AA Intelligence Index: General reasoning proxy; overlaps component benchmarks, n
 | Metric | Configuration (model / effort / context) | Exact alias | Score | Native units | Results published | Retrieved | Cached |
 |---|---|---|---|---|---|---|---|
 | IFBench (AA) | claude-sonnet-5.5 / max / default | n/a | n/a (missing or invalid) | accuracy fraction | n/a | n/a | n/a |
-| LiveBench Instruction Following | claude-sonnet-5.5 / max / default | claude-sonnet-5-5-max-effort | 56.78775 | percentage points | n/a | 2026-12-14T14:35:18.4245506Z | False |
+| LiveBench Instruction Following | claude-sonnet-5.5 / max / default | claude-sonnet-5-5-max-effort | 56.78775 | percentage points | n/a | 2026-12-16T07:46:16.9295912Z | False |
 
 Separate metrics, not a blended ranking or hidden veto. n/a means no usable, exact-configuration evidence; it is not zero and other efforts are not substituted. Cached evidence cannot authorize a switch; unknown publication age remains unknown.
 IFBench (AA): Single-turn instruction following, not multi-turn retention.
@@ -1485,132 +1480,132 @@ LiveBench Instruction Following: Instruction following, not end-to-end workflow 
 
 | Configuration (model / effort / context) | Budget/capability eligible | Exclusions | Advisory warnings | Price tier | Input / output USD per M | Price verified | Capability as-of |
 |---|---|---|---|---|---|---|---|
-| claude-haiku-4.5 / none / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-4.8 / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-5.5 / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-4.6 / high / default | False | capabilities_stale, pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-4.6 / low / default | False | capabilities_stale, pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-4.6 / max / default | False | capabilities_stale, pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-4.6 / medium / default | False | capabilities_stale, pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5.5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-4.5 / none / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-4.8 / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-5.5 / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-4.6 / high / default | False | capabilities_stale, pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-4.6 / low / default | False | capabilities_stale, pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-4.6 / max / default | False | capabilities_stale, pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-4.6 / medium / default | False | capabilities_stale, pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5.5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
 | gemini-3.8-flash / high / default | True | n/a | n/a | default | 0.75 / 3.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-3.8-flash / low / default | True | n/a | n/a | default | 0.75 / 3.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-3.8-flash / medium / default | True | n/a | n/a | default | 0.75 / 3.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-4-argon / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-4-argon / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-4-argon / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-carbon / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-carbon / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-carbon / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / high / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / low / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / medium / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / xhigh / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / high / default | False | pricing_output_exceeds_ceiling | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / low / default | False | pricing_output_exceeds_ceiling | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / medium / default | False | pricing_output_exceeds_ceiling | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / xhigh / default | False | pricing_output_exceeds_ceiling | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.6-luna / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / max / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / none / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / xhigh / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / none / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / none / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / none / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6.1-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / high / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / low / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / max / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / medium / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / xhigh / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-carbon / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-carbon / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-carbon / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / high / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / low / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / medium / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / xhigh / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / high / default | False | pricing_output_exceeds_ceiling | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / low / default | False | pricing_output_exceeds_ceiling | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / medium / default | False | pricing_output_exceeds_ceiling | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / xhigh / default | False | pricing_output_exceeds_ceiling | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.6-luna / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / max / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / none / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / xhigh / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / none / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / none / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / none / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6.1-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / high / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / low / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / max / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / medium / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / xhigh / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / high / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / low / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / medium / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / xhigh / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / high / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / low / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / medium / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / xhigh / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-1.1-flash / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| mai-code-1.1-flash / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| mai-code-1.1-flash / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| mai-code-2 / high / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / low / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / max / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / medium / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / xhigh / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / high / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / low / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / max / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / medium / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / xhigh / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / high / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / low / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / medium / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / xhigh / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-1.1-flash / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| mai-code-1.1-flash / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| mai-code-1.1-flash / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| mai-code-2 / high / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / low / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / max / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / medium / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / xhigh / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / high / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / low / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / max / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / medium / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / xhigh / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
 
 | Model | Source | Exact alias / source label | Effort | Metric | Score | Publication age unknown | Cached | Harness | Role |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1837,132 +1832,132 @@ None: the configured role dimensions are binding qualification requirements.
 
 | Configuration (model / effort / context) | Budget/capability eligible | Exclusions | Advisory warnings | Price tier | Input / output USD per M | Price verified | Capability as-of |
 |---|---|---|---|---|---|---|---|
-| claude-haiku-4.5 / none / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-4.8 / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-5.5 / high / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / low / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / max / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / medium / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / xhigh / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-4.6 / high / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-4.6 / low / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-4.6 / max / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-4.6 / medium / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5.5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-4.5 / none / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-4.8 / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-5.5 / high / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / low / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / max / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / medium / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / xhigh / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-4.6 / high / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-4.6 / low / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-4.6 / max / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-4.6 / medium / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5.5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
 | gemini-3.8-flash / high / default | True | n/a | n/a | default | 0.75 / 3.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-3.8-flash / low / default | True | n/a | n/a | default | 0.75 / 3.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-3.8-flash / medium / default | True | n/a | n/a | default | 0.75 / 3.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-4-argon / high / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-4-argon / low / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-4-argon / medium / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-carbon / high / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-carbon / low / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-carbon / medium / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / high / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / low / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / medium / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / xhigh / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / high / default | True | n/a | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / low / default | True | n/a | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / medium / default | True | n/a | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / xhigh / default | True | n/a | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / high / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / low / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / medium / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / xhigh / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.6-luna / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / max / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / none / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / xhigh / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / high / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / low / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / max / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / medium / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / none / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / xhigh / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / none / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / none / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6.1-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / high / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / low / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / max / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / medium / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / xhigh / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-carbon / high / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-carbon / low / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-carbon / medium / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / high / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / low / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / medium / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / xhigh / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / high / default | True | n/a | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / low / default | True | n/a | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / medium / default | True | n/a | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / xhigh / default | True | n/a | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / high / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / low / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / medium / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / xhigh / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.6-luna / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / max / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / none / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / xhigh / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / high / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / low / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / max / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / medium / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / none / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / xhigh / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / none / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / none / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6.1-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / high / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / low / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / max / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / medium / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / xhigh / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / high / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / low / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / medium / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / xhigh / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / high / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / low / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / medium / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / xhigh / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-1.1-flash / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| mai-code-1.1-flash / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| mai-code-1.1-flash / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| mai-code-2 / high / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / low / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / max / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / medium / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / xhigh / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / high / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / low / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / max / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / medium / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / xhigh / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / high / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / low / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / medium / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / xhigh / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-1.1-flash / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| mai-code-1.1-flash / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| mai-code-1.1-flash / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| mai-code-2 / high / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / low / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / max / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / medium / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / xhigh / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / high / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / low / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / max / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / medium / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / xhigh / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
 
 | Model | Source | Exact alias / source label | Effort | Metric | Score | Publication age unknown | Cached | Harness | Role |
 |---|---|---|---|---|---|---|---|---|---|
@@ -2043,25 +2038,24 @@ Evidence gaps are grouped by affected profile in [Coverage and exclusions](#cove
 
 ### agentic-implementation
 
-Budget: **hard**, input 10 / output 50 USD per million. Deciding source: liveBench.
-Quality leader before hard-budget exclusions: claude-opus-5.5 / max / default. Family fallback (informational, not a winner): gpt-5.3-codex.
+Budget: **hard**, input 10 / output 50 USD per million. Deciding source: artificialAnalysisCodingAgents.
+Quality leader before hard-budget exclusions: gemini-4-neon / xhigh / default. Family fallback (informational, not a winner): gpt-5.3-codex.
 Strategy: **value_balanced**.
-**Cost basis: fixed reference basket (profile fallback).** Measured benchmark-workload usage (`aa-intelligence-index-canonical-v1`) is unavailable or not comparable for at least one qualified configuration (usage_alias_not_configured), so the entire profile is ranked on the fixed basket. Measured and fixed costs are never mixed, and no qualified configuration is dropped to improve coverage.
-Qualified configurations without valid measured usage: claude-opus-5.5 / max / default (usage_alias_not_configured).
+**Cost basis: fixed reference basket (profile fallback).** Measured benchmark-workload usage (`aa-intelligence-index-canonical-v1`) is unavailable or not comparable for at least one qualified configuration (usage_workload_mismatch), so the entire profile is ranked on the fixed basket. Measured and fixed costs are never mixed, and no qualified configuration is dropped to improve coverage.
+Qualified configurations without valid measured usage: gemini-4-neon / xhigh / default (usage_workload_mismatch).
 Authorized deciding routes, strongest first: **AA Coding Agent Index > LiveBench Agentic Coding**. Supporting metrics are informational only.
 Task fit: external-harness proxy, not a measurement of Copilot CLI task success.
-Decision status: **retained_stronger_incumbent_basis**. Deciding metric: liveBench.agenticCoding.
+Decision status: **pending_value_balanced_choice**. Deciding metric: artificialAnalysisCodingAgents.codingAgentIndex.
 Incumbent selection basis (applied/current after run): artificialAnalysisCodingAgents.codingAgentIndex.
 AA Coding Agent Index (fraction): External coding-agent harness, not Copilot CLI.
 LiveBench Agentic Coding (percentage points): External agentic coding evaluation, not the local orchestration workflow.
-**Fallback replacement blocked:** a weaker primary or qualification route cannot displace an established stronger incumbent basis. The candidate is informational only; force cannot bypass this protection.
 Configuration selection: **automatic bounded effort**; authorized efforts: none, minimal, low, medium, high, xhigh, max. Models without effort controls use their native configuration; context remains fixed.
-Reference usage: candidate **600 AIC**; incumbent **300 AIC**.
+Reference usage: candidate **450 AIC**; incumbent **300 AIC**.
 Reference AIC uses a fixed token basket, not measured consumption. Effort-related changes in token usage, task cost and latency are unknown; equal reference AIC does not establish equal task cost.
-Eligible quality reference: claude-opus-5.5 / max / default (71.717). Candidate gap: **0 / 3** absolute agenticCoding score points.
-Lowest reference cost among configurations passing every required band wins; equal-cost model ties prefer the newest verified release. Reference usage: candidate **600 AIC**; incumbent **300 AIC** (1 AIC = USD 0.01).
-Candidate cost change: **100%** (informational, not an incumbent-relative limit). Fixed hard ceilings authorize spending; they never rise automatically. A percentage is n/a when incumbent cost is unknown or a free incumbent would become paid.
-Matched incumbent score in this deciding-source observation: **54.5453333333**.
+Eligible quality reference: gemini-4-neon / xhigh / default (0.586395593027). Candidate gap: **0 / 0.03** absolute codingAgentIndex score points.
+Lowest reference cost among configurations passing every required band wins; equal-cost model ties prefer the newest verified release. Reference usage: candidate **450 AIC**; incumbent **300 AIC** (1 AIC = USD 0.01).
+Candidate cost change: **50%** (informational, not an incumbent-relative limit). Fixed hard ceilings authorize spending; they never rise automatically. A percentage is n/a when incumbent cost is unknown or a free incumbent would become paid.
+Matched incumbent score in this deciding-source observation: **0.521598903009**.
 
 **Role qualification:** qualified (recommendation pool, not automatic certification of the applied/current configuration). Every required dimension must pass independently; then the cheapest qualified configuration wins. At least 2 distinct eligible models are required per comparison, not per surviving intersection.
 **Applied/current configuration qualification:** not_qualified.
@@ -2070,7 +2064,7 @@ References are fixed before intersecting dimensions. Missing evidence is not zer
 
 | Required dimension | Selected metric | Comparison models | Reference configuration | Reference score | Allowed gap | Minimum score | Cached | Results published |
 |---|---|---|---|---|---|---|---|---|
-| primary | liveBench.agenticCoding | 13 | claude-opus-5.5 / max / default | 71.717 | 3 | 68.717 | False | n/a |
+| primary | artificialAnalysisCodingAgents.codingAgentIndex | 12 | gemini-4-neon / xhigh / default | 0.586395593027 | 0.03 | 0.556395593027 | False | n/a |
 
 primary routes: AA Coding Agent Index > LiveBench Agentic Coding.
 AA Coding Agent Index: External coding-agent harness, not Copilot CLI.
@@ -2078,62 +2072,62 @@ LiveBench Agentic Coding: External agentic coding evaluation, not the local orch
 
 | Budget/capability-eligible configuration | Role qualified | Required evidence checks |
 |---|---|---|
-| claude-haiku-5.5 / xhigh / default | False | primary: 51.3636666667 (outside_quality_band) |
+| claude-haiku-5.5 / xhigh / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gpt-6.1-terra / low / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | grok-4.6 / high / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gemini-4-neon / low / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gemini-4-neon / high / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | mai-code-2-flash / max / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| gpt-6.2-sol / high / default | False | primary: n/a (exact_configuration_evidence_missing) |
+| gpt-6.2-sol / high / default | False | primary: 0.474552384056 (outside_quality_band) |
 | gpt-6-sol / medium / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gpt-6.1-terra / medium / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | claude-sonnet-5 / medium / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gpt-6-astra / high / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| gpt-6.2-sol / medium / default | False | primary: n/a (exact_configuration_evidence_missing) |
+| gpt-6.2-sol / medium / default | False | primary: 0.453516511893 (outside_quality_band) |
 | mai-code-2 / low / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| gpt-6.1-terra / max / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| gpt-6.2-sol / max / default | False | primary: n/a (exact_configuration_evidence_missing) |
+| gpt-6.1-terra / max / default | False | primary: 0.486481600956 (outside_quality_band) |
+| gpt-6.2-sol / max / default | False | primary: 0.486171442924 (outside_quality_band) |
 | claude-haiku-5.5 / high / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gemini-3.8-flash / medium / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| claude-opus-5.5 / max / default | True | primary: 71.717 (passed) |
+| claude-opus-5.5 / max / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | mai-code-2-flash / medium / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gpt-5.6-luna / xhigh / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| gpt-6.3-astra / xhigh / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| gpt-6.2-astra / high / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| claude-sonnet-5.5 / xhigh / default | False | primary: 39.3436666667 (outside_quality_band) |
+| gpt-6.3-astra / xhigh / default | False | primary: 0.536161064951 (outside_quality_band) |
+| gpt-6.2-astra / high / default | False | primary: 0.522778597806 (outside_quality_band) |
+| claude-sonnet-5.5 / xhigh / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | mai-code-1.1-flash / low / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | claude-opus-5.5 / medium / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| claude-sonnet-5.5 / max / default | False | primary: 56.3133333333 (outside_quality_band) |
+| claude-sonnet-5.5 / max / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | grok-4.6 / xhigh / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | claude-opus-4.8 / medium / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | mai-code-2 / medium / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | claude-haiku-5.5 / low / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gpt-5.6-luna / high / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| gpt-6.2-sol / xhigh / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| gpt-6.2-astra / medium / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| gpt-6.1-sol / xhigh / default | False | primary: 56.7676666667 (outside_quality_band) |
+| gpt-6.2-sol / xhigh / default | False | primary: 0.497854108287 (outside_quality_band) |
+| gpt-6.2-astra / medium / default | False | primary: 0.490562984686 (outside_quality_band) |
+| gpt-6.1-sol / xhigh / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gpt-5.6-sol / medium / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| claude-haiku-5.5 / max / default | False | primary: 57.1716666667 (outside_quality_band) |
+| claude-haiku-5.5 / max / default | False | primary: 0.295910380689 (outside_quality_band) |
 | gpt-5.6-sol / low / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| gpt-6.3-astra / low / default | False | primary: n/a (exact_configuration_evidence_missing) |
+| gpt-6.3-astra / low / default | False | primary: 0.343639114261 (outside_quality_band) |
 | gemini-4-neon / medium / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gpt-6-sol / none / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gpt-5.6-sol / xhigh / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| claude-opus-4.8 / max / default | False | primary: 50.505 (outside_quality_band) |
+| claude-opus-4.8 / max / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gemini-4-argon / low / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | mai-code-2 / high / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | claude-haiku-4.5 / none / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| gemini-4-hydrogen / xhigh / default | False | primary: n/a (exact_configuration_evidence_missing) |
+| gemini-4-hydrogen / xhigh / default | False | primary: 0.523166593353 (outside_quality_band) |
 | gpt-6-sol / xhigh / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| gpt-6.2-astra / max / default | False | primary: n/a (exact_configuration_evidence_missing) |
+| gpt-6.2-astra / max / default | False | primary: 0.534702278158 (outside_quality_band) |
 | gpt-5.6-luna / none / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | claude-opus-4.8 / high / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gpt-5.3-codex / high / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| gpt-6-sol / max / default | False | primary: 52.8786666667 (outside_quality_band) |
+| gpt-6-sol / max / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gemini-4-carbon / medium / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | mai-code-1.1-flash / high / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gpt-6-luna / low / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| gemini-3.8-flash / high / default | False | primary: 54.2423333333 (outside_quality_band) |
+| gemini-3.8-flash / high / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | grok-4.7 / high / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gpt-6.1-sol / low / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gpt-5.6-luna / low / default | False | primary: n/a (exact_configuration_evidence_missing) |
@@ -2148,28 +2142,28 @@ LiveBench Agentic Coding: External agentic coding evaluation, not the local orch
 | gemini-4-argon / medium / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gpt-6-astra / low / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | grok-4.6 / medium / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| claude-sonnet-5 / xhigh / default | False | primary: 59.394 (outside_quality_band) |
+| claude-sonnet-5 / xhigh / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | claude-sonnet-5 / high / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | claude-opus-5.5 / high / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gpt-5.3-codex / low / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gpt-6.1-sol / medium / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | claude-sonnet-5 / max / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| grok-4.7 / xhigh / default | False | primary: 53.9896666667 (outside_quality_band) |
+| grok-4.7 / xhigh / default | False | primary: 0.416396947974 (outside_quality_band) |
 | mai-code-2-flash / low / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gpt-5.3-codex / xhigh / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | mai-code-1.1-flash / medium / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gpt-6.1-terra / xhigh / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| gpt-6.3-astra / medium / default | False | primary: n/a (exact_configuration_evidence_missing) |
+| gpt-6.3-astra / medium / default | False | primary: 0.499572059303 (outside_quality_band) |
 | gemini-4-hydrogen / low / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| gpt-6.2-astra / low / default | False | primary: n/a (exact_configuration_evidence_missing) |
+| gpt-6.2-astra / low / default | False | primary: 0.355783061801 (outside_quality_band) |
 | claude-haiku-5.5 / medium / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| gpt-5.6-sol / max / default | False | primary: 56.212 (outside_quality_band) |
+| gpt-5.6-sol / max / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gpt-6-luna / xhigh / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| gemini-4-neon / xhigh / default | False | primary: n/a (exact_configuration_evidence_missing) |
+| gemini-4-neon / xhigh / default | True | primary: 0.586395593027 (passed) |
 | mai-code-2-flash / xhigh / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | grok-4.7 / medium / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gpt-5.6-luna / medium / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| gpt-5.6-luna / max / default | False | primary: 48.4343333333 (outside_quality_band) |
+| gpt-5.6-luna / max / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | grok-4.6 / low / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gpt-6.1-sol / high / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | mai-code-2-flash / high / default | False | primary: n/a (exact_configuration_evidence_missing) |
@@ -2177,27 +2171,27 @@ LiveBench Agentic Coding: External agentic coding evaluation, not the local orch
 | gpt-6-sol / high / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | mai-code-2 / xhigh / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gpt-6.1-terra / high / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| gemini-4-carbon / high / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| claude-opus-5.5 / xhigh / default | False | primary: 65.3533333333 (outside_quality_band) |
+| gemini-4-carbon / high / default | False | primary: 0.554659278267 (outside_quality_band) |
+| claude-opus-5.5 / xhigh / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | claude-sonnet-5.5 / high / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| gpt-6-luna / max / default | False | primary: 51.212 (outside_quality_band) |
+| gpt-6-luna / max / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gemini-3.8-flash / low / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| gpt-6.3-astra / max / default | False | primary: n/a (exact_configuration_evidence_missing) |
+| gpt-6.3-astra / max / default | False | primary: 0.552875931357 (outside_quality_band) |
 | grok-4.7 / low / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| gpt-6.2-astra / xhigh / default | False | primary: n/a (exact_configuration_evidence_missing) |
+| gpt-6.2-astra / xhigh / default | False | primary: 0.531212479635 (outside_quality_band) |
 | mai-code-2 / max / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gpt-6-sol / low / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| gpt-6.1-sol / max / default | False | primary: 54.5453333333 (outside_quality_band) |
+| gpt-6.1-sol / max / default | False | primary: 0.521598903009 (outside_quality_band) |
 | gpt-6-luna / high / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gemini-4-hydrogen / high / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | claude-sonnet-5.5 / low / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| gpt-6.3-astra / high / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| gpt-6-astra / max / default | False | primary: 57.323 (outside_quality_band) |
-| gpt-6.2-sol / low / default | False | primary: n/a (exact_configuration_evidence_missing) |
+| gpt-6.3-astra / high / default | False | primary: 0.53578635006 (outside_quality_band) |
+| gpt-6-astra / max / default | False | primary: 0.530999198979 (outside_quality_band) |
+| gpt-6.2-sol / low / default | False | primary: 0.371599956555 (outside_quality_band) |
 | claude-opus-5.5 / low / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gpt-6-astra / medium / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | claude-opus-4.8 / xhigh / default | False | primary: n/a (exact_configuration_evidence_missing) |
-| gemini-4-argon / high / default | False | primary: n/a (exact_configuration_evidence_missing) |
+| gemini-4-argon / high / default | False | primary: 0.454992429673 (outside_quality_band) |
 | gpt-6-luna / none / default | False | primary: n/a (exact_configuration_evidence_missing) |
 | gemini-4-hydrogen / medium / default | False | primary: n/a (exact_configuration_evidence_missing) |
 
@@ -2205,184 +2199,190 @@ LiveBench Agentic Coding: External agentic coding evaluation, not the local orch
 
 | Metric | Configuration (model / effort / context) | Exact alias | Score | Native units | Results published | Retrieved | Cached |
 |---|---|---|---|---|---|---|---|
-| AutomationBench-AA | claude-opus-5.5 / max / default | n/a | n/a (missing or invalid) | guardrail-adjusted objective fraction | n/a | n/a | n/a |
-| EnterpriseOps-Gym-AA | claude-opus-5.5 / max / default | n/a | n/a (missing or invalid) | strict pass@1 fraction | n/a | n/a | n/a |
+| AutomationBench-AA | gemini-4-neon / xhigh / default | gemini-4-neon | 0.793380437491 | guardrail-adjusted objective fraction | n/a | 2026-12-16T07:46:16.7020103Z | False |
+| EnterpriseOps-Gym-AA | gemini-4-neon / xhigh / default | n/a | n/a (missing or invalid) | strict pass@1 fraction | n/a | n/a | n/a |
 
 Separate metrics, not a blended ranking or hidden veto. n/a means no usable, exact-configuration evidence; it is not zero and other efforts are not substituted. Cached evidence cannot authorize a switch; unknown publication age remains unknown.
 AutomationBench-AA: Workflow/tool-use proxy; clarifying questions prohibited. Not interactive orchestration or conversation-memory evidence.
 EnterpriseOps-Gym-AA: AA oracle-tool workflow harness; tools supplied. Not tool-discovery evidence or the original paper's scores.
+Pending distinct decision-evidence observations for gemini-4-neon / xhigh / default (artificialAnalysisCodingAgents): 1 / 2.
 
 <details>
 <summary>Eligibility and exact benchmark evidence</summary>
 
 | Configuration (model / effort / context) | Budget/capability eligible | Exclusions | Advisory warnings | Price tier | Input / output USD per M | Price verified | Capability as-of |
 |---|---|---|---|---|---|---|---|
-| claude-haiku-4.5 / none / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-4.8 / high / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / low / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / max / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / medium / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / xhigh / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-5.5 / high / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / low / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / max / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / medium / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / xhigh / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-4.6 / high / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-4.6 / low / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-4.6 / max / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-4.6 / medium / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5.5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-4.5 / none / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-4.8 / high / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / low / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / max / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / medium / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / xhigh / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-5.5 / high / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / low / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / max / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / medium / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / xhigh / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-4.6 / high / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-4.6 / low / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-4.6 / max / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-4.6 / medium / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5.5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
 | gemini-3.8-flash / high / default | True | n/a | n/a | default | 0.75 / 3.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-3.8-flash / low / default | True | n/a | n/a | default | 0.75 / 3.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-3.8-flash / medium / default | True | n/a | n/a | default | 0.75 / 3.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-4-argon / high / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-4-argon / low / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-4-argon / medium / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-carbon / high / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-carbon / low / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-carbon / medium / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / high / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / low / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / medium / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / xhigh / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / high / default | True | n/a | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / low / default | True | n/a | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / medium / default | True | n/a | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / xhigh / default | True | n/a | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / high / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / low / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / medium / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / xhigh / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.6-luna / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / max / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / none / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / xhigh / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / high / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / low / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / max / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / medium / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / none / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / xhigh / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-astra / high / default | True | n/a | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / low / default | True | n/a | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / max / default | True | n/a | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / medium / default | True | n/a | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / xhigh / default | True | n/a | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / none / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / none / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6.1-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / high / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / low / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / max / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / medium / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / xhigh / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / high / default | True | n/a | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / low / default | True | n/a | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / max / default | True | n/a | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / medium / default | True | n/a | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / xhigh / default | True | n/a | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / high / default | True | n/a | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / low / default | True | n/a | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / max / default | True | n/a | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / medium / default | True | n/a | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / xhigh / default | True | n/a | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-carbon / high / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-carbon / low / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-carbon / medium / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / high / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / low / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / medium / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / xhigh / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / high / default | True | n/a | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / low / default | True | n/a | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / medium / default | True | n/a | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / xhigh / default | True | n/a | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / high / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / low / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / medium / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / xhigh / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.6-luna / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / max / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / none / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / xhigh / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / high / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / low / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / max / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / medium / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / none / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / xhigh / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-astra / high / default | True | n/a | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / low / default | True | n/a | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / max / default | True | n/a | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / medium / default | True | n/a | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / xhigh / default | True | n/a | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / none / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / none / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6.1-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / high / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / low / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / max / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / medium / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / xhigh / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / high / default | True | n/a | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / low / default | True | n/a | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / max / default | True | n/a | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / medium / default | True | n/a | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / xhigh / default | True | n/a | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / high / default | True | n/a | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / low / default | True | n/a | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / max / default | True | n/a | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / medium / default | True | n/a | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / xhigh / default | True | n/a | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / high / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / low / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / medium / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / xhigh / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / high / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / low / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / medium / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / xhigh / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-1.1-flash / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| mai-code-1.1-flash / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| mai-code-1.1-flash / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| mai-code-2 / high / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / low / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / max / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / medium / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / xhigh / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / high / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / low / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / max / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / medium / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / xhigh / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / high / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / low / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / medium / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / xhigh / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-1.1-flash / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| mai-code-1.1-flash / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| mai-code-1.1-flash / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| mai-code-2 / high / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / low / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / max / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / medium / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / xhigh / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / high / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / low / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / max / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / medium / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / xhigh / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
 
 | Model | Source | Exact alias / source label | Effort | Metric | Score | Publication age unknown | Cached | Harness | Role |
 |---|---|---|---|---|---|---|---|---|---|
-| claude-haiku-5.5 | artificialAnalysisCodingAgents | Claude Code - Claude Haiku 5.5 (Max) | max | codingAgentIndex | 0.295910380689 | True | True | Claude Code; variant 2b8b120200b4dc63bb579d5a53b52b70; external agent harness, not Copilot CLI | authorized fallback |
-| gemini-4-argon | artificialAnalysisCodingAgents | Antigravity CLI - Gemini 4 Argon (High) | high | codingAgentIndex | 0.454992429673 | True | True | Antigravity CLI; variant bdeb89e3a86551106e671c63fa1415bc; external agent harness, not Copilot CLI | authorized fallback |
-| gemini-4-carbon | artificialAnalysisCodingAgents | Antigravity CLI - Gemini 4 Carbon (High) | high | codingAgentIndex | 0.554659278267 | True | True | Antigravity CLI; variant 7814cb87040ea234c69eca79cd85486d; external agent harness, not Copilot CLI | authorized fallback |
-| gemini-4-hydrogen | artificialAnalysisCodingAgents | Antigravity CLI - Gemini 4 Hydrogen (Xhigh) | xhigh | codingAgentIndex | 0.523166593353 | True | True | Antigravity CLI; variant 8e5d9d2dc96b716e4d0b96706efc4548; external agent harness, not Copilot CLI | authorized fallback |
-| gemini-4-neon | artificialAnalysisCodingAgents | Antigravity CLI - Gemini 4 Neon (Xhigh) | xhigh | codingAgentIndex | 0.586395593027 | True | True | Antigravity CLI; variant f547ba043e9627fd184c2e7e5fb35998; external agent harness, not Copilot CLI | authorized fallback |
-| gpt-6-astra | artificialAnalysisCodingAgents | Codex - GPT-6 Astra (Max) | max | codingAgentIndex | 0.530999198979 | True | True | Codex; variant 97f24b3f300fe06034101d053f3a894b; external agent harness, not Copilot CLI | authorized fallback |
-| gpt-6.1-sol | artificialAnalysisCodingAgents | Codex - GPT-6.1 Sol (Max) | max | codingAgentIndex | 0.521598903009 | True | True | Codex; variant 5146f276cbceb4e9fdeb5834609f805b; external agent harness, not Copilot CLI | authorized fallback |
-| gpt-6.1-terra | artificialAnalysisCodingAgents | Codex - GPT-6.1 Terra (Max) | max | codingAgentIndex | 0.486481600956 | True | True | Codex; variant 1fece3eef716cd9668b972cced54606c; external agent harness, not Copilot CLI | authorized fallback |
-| gpt-6.2-astra | artificialAnalysisCodingAgents | Codex - GPT-6.2 Astra (High) | high | codingAgentIndex | 0.522778597806 | True | True | Codex; variant f60010d6306ed860deef16152e949af3; external agent harness, not Copilot CLI | authorized fallback |
-| gpt-6.2-astra | artificialAnalysisCodingAgents | Codex - GPT-6.2 Astra (Low) | low | codingAgentIndex | 0.355783061801 | True | True | Codex; variant e7d93c34f5c806bec7608750fc56e91a; external agent harness, not Copilot CLI | authorized fallback |
-| gpt-6.2-astra | artificialAnalysisCodingAgents | Codex - GPT-6.2 Astra (Max) | max | codingAgentIndex | 0.534702278158 | True | True | Codex; variant 7853ef55ffc046be0c351cb5ba7d0290; external agent harness, not Copilot CLI | authorized fallback |
-| gpt-6.2-astra | artificialAnalysisCodingAgents | Codex - GPT-6.2 Astra (Medium) | medium | codingAgentIndex | 0.490562984686 | True | True | Codex; variant eae5a29e0ed56a9c2aa5b6e82dd082e2; external agent harness, not Copilot CLI | authorized fallback |
-| gpt-6.2-astra | artificialAnalysisCodingAgents | Codex - GPT-6.2 Astra (Xhigh) | xhigh | codingAgentIndex | 0.531212479635 | True | True | Codex; variant d2d75a8abf0ca8d8888f99cff7bee543; external agent harness, not Copilot CLI | authorized fallback |
-| gpt-6.2-sol | artificialAnalysisCodingAgents | Codex - GPT-6.2 Sol (High) | high | codingAgentIndex | 0.474552384056 | True | True | Codex; variant c4f606fc3bab9772d3e2ab6c95ebed5a; external agent harness, not Copilot CLI | authorized fallback |
-| gpt-6.2-sol | artificialAnalysisCodingAgents | Codex - GPT-6.2 Sol (Low) | low | codingAgentIndex | 0.371599956555 | True | True | Codex; variant 8178a0ab530e25e65f53d836ef248eae; external agent harness, not Copilot CLI | authorized fallback |
-| gpt-6.2-sol | artificialAnalysisCodingAgents | Codex - GPT-6.2 Sol (Max) | max | codingAgentIndex | 0.486171442924 | True | True | Codex; variant eb55a750b7784b3f03c16efc3c39e1ff; external agent harness, not Copilot CLI | authorized fallback |
-| gpt-6.2-sol | artificialAnalysisCodingAgents | Codex - GPT-6.2 Sol (Medium) | medium | codingAgentIndex | 0.453516511893 | True | True | Codex; variant 2827f8a25558cdb94dfada79c70b0d8c; external agent harness, not Copilot CLI | authorized fallback |
-| gpt-6.2-sol | artificialAnalysisCodingAgents | Codex - GPT-6.2 Sol (Xhigh) | xhigh | codingAgentIndex | 0.497854108287 | True | True | Codex; variant 2b66aa9f8afa482977259846d9b207ba; external agent harness, not Copilot CLI | authorized fallback |
-| grok-4.7 | artificialAnalysisCodingAgents | Grok Build - Grok 4.7 (Xhigh) | xhigh | codingAgentIndex | 0.416396947974 | True | True | Grok Build; variant 7989f86ae8d744efb7608655672ab296; external agent harness, not Copilot CLI | authorized fallback |
-| claude-haiku-5.5 | liveBench | claude-haiku-5-5-max-effort | max | agenticCoding | 57.1716666667 | True | False | source benchmark harness, not Copilot CLI | deciding |
-| claude-haiku-5.5 | liveBench | claude-haiku-5-5-xhigh-effort | xhigh | agenticCoding | 51.3636666667 | True | False | source benchmark harness, not Copilot CLI | deciding |
-| claude-opus-4.8 | liveBench | claude-opus-4-8-max-effort | max | agenticCoding | 50.505 | True | False | source benchmark harness, not Copilot CLI | deciding |
-| claude-opus-5.5 | liveBench | claude-opus-5-5-max-effort | max | agenticCoding | 71.717 | True | False | source benchmark harness, not Copilot CLI | deciding |
-| claude-opus-5.5 | liveBench | claude-opus-5-5-xhigh-effort | xhigh | agenticCoding | 65.3533333333 | True | False | source benchmark harness, not Copilot CLI | deciding |
-| claude-sonnet-4.6 | liveBench | claude-sonnet-4-6-thinking-auto-medium-effort | medium | agenticCoding | 42.626 | True | False | source benchmark harness, not Copilot CLI | deciding |
-| claude-sonnet-5 | liveBench | claude-sonnet-5-xhigh-effort | xhigh | agenticCoding | 59.394 | True | False | source benchmark harness, not Copilot CLI | deciding |
-| claude-sonnet-5.5 | liveBench | claude-sonnet-5-5-max-effort | max | agenticCoding | 56.3133333333 | True | False | source benchmark harness, not Copilot CLI | deciding |
-| claude-sonnet-5.5 | liveBench | claude-sonnet-5-5-xhigh-effort | xhigh | agenticCoding | 39.3436666667 | True | False | source benchmark harness, not Copilot CLI | deciding |
-| gemini-3.8-flash | liveBench | gemini-3.8-flash-high | high | agenticCoding | 54.2423333333 | True | False | source benchmark harness, not Copilot CLI | deciding |
-| gpt-5.6-luna | liveBench | gpt-5.6-luna-max | max | agenticCoding | 48.4343333333 | True | False | source benchmark harness, not Copilot CLI | deciding |
-| gpt-5.6-sol | liveBench | gpt-5.6-sol-max | max | agenticCoding | 56.212 | True | False | source benchmark harness, not Copilot CLI | deciding |
-| gpt-6-astra | liveBench | gpt-6-astra-max | max | agenticCoding | 57.323 | True | False | source benchmark harness, not Copilot CLI | deciding |
-| gpt-6-luna | liveBench | gpt-6-luna-max | max | agenticCoding | 51.212 | True | False | source benchmark harness, not Copilot CLI | deciding |
-| gpt-6-sol | liveBench | gpt-6-sol-max | max | agenticCoding | 52.8786666667 | True | False | source benchmark harness, not Copilot CLI | deciding |
-| gpt-6.1-sol | liveBench | gpt-6.1-sol-max | max | agenticCoding | 54.5453333333 | True | False | source benchmark harness, not Copilot CLI | deciding |
-| gpt-6.1-sol | liveBench | gpt-6.1-sol-xhigh | xhigh | agenticCoding | 56.7676666667 | True | False | source benchmark harness, not Copilot CLI | deciding |
-| grok-4.7 | liveBench | grok-4.7-xhigh | xhigh | agenticCoding | 53.9896666667 | True | False | source benchmark harness, not Copilot CLI | deciding |
+| claude-haiku-5.5 | artificialAnalysisCodingAgents | Claude Code - Claude Haiku 5.5 (Max) | max | codingAgentIndex | 0.295910380689 | True | False | Claude Code; variant 2b8b120200b4dc63bb579d5a53b52b70; external agent harness, not Copilot CLI | deciding |
+| gemini-4-argon | artificialAnalysisCodingAgents | Antigravity CLI - Gemini 4 Argon (High) | high | codingAgentIndex | 0.454992429673 | True | False | Antigravity CLI; variant bdeb89e3a86551106e671c63fa1415bc; external agent harness, not Copilot CLI | deciding |
+| gemini-4-carbon | artificialAnalysisCodingAgents | Antigravity CLI - Gemini 4 Carbon (High) | high | codingAgentIndex | 0.554659278267 | True | False | Antigravity CLI; variant 7814cb87040ea234c69eca79cd85486d; external agent harness, not Copilot CLI | deciding |
+| gemini-4-hydrogen | artificialAnalysisCodingAgents | Antigravity CLI - Gemini 4 Hydrogen (Xhigh) | xhigh | codingAgentIndex | 0.523166593353 | True | False | Antigravity CLI; variant 8e5d9d2dc96b716e4d0b96706efc4548; external agent harness, not Copilot CLI | deciding |
+| gemini-4-neon | artificialAnalysisCodingAgents | Antigravity CLI - Gemini 4 Neon (Xhigh) | xhigh | codingAgentIndex | 0.586395593027 | True | False | Antigravity CLI; variant f547ba043e9627fd184c2e7e5fb35998; external agent harness, not Copilot CLI | deciding |
+| gpt-6-astra | artificialAnalysisCodingAgents | Codex - GPT-6 Astra (Max) | max | codingAgentIndex | 0.530999198979 | True | False | Codex; variant 97f24b3f300fe06034101d053f3a894b; external agent harness, not Copilot CLI | deciding |
+| gpt-6.1-sol | artificialAnalysisCodingAgents | Codex - GPT-6.1 Sol (Max) | max | codingAgentIndex | 0.521598903009 | True | False | Codex; variant 5146f276cbceb4e9fdeb5834609f805b; external agent harness, not Copilot CLI | deciding |
+| gpt-6.1-terra | artificialAnalysisCodingAgents | Codex - GPT-6.1 Terra (Max) | max | codingAgentIndex | 0.486481600956 | True | False | Codex; variant 1fece3eef716cd9668b972cced54606c; external agent harness, not Copilot CLI | deciding |
+| gpt-6.2-astra | artificialAnalysisCodingAgents | Codex - GPT-6.2 Astra (High) | high | codingAgentIndex | 0.522778597806 | True | False | Codex; variant f60010d6306ed860deef16152e949af3; external agent harness, not Copilot CLI | deciding |
+| gpt-6.2-astra | artificialAnalysisCodingAgents | Codex - GPT-6.2 Astra (Low) | low | codingAgentIndex | 0.355783061801 | True | False | Codex; variant e7d93c34f5c806bec7608750fc56e91a; external agent harness, not Copilot CLI | deciding |
+| gpt-6.2-astra | artificialAnalysisCodingAgents | Codex - GPT-6.2 Astra (Max) | max | codingAgentIndex | 0.534702278158 | True | False | Codex; variant 7853ef55ffc046be0c351cb5ba7d0290; external agent harness, not Copilot CLI | deciding |
+| gpt-6.2-astra | artificialAnalysisCodingAgents | Codex - GPT-6.2 Astra (Medium) | medium | codingAgentIndex | 0.490562984686 | True | False | Codex; variant eae5a29e0ed56a9c2aa5b6e82dd082e2; external agent harness, not Copilot CLI | deciding |
+| gpt-6.2-astra | artificialAnalysisCodingAgents | Codex - GPT-6.2 Astra (Xhigh) | xhigh | codingAgentIndex | 0.531212479635 | True | False | Codex; variant d2d75a8abf0ca8d8888f99cff7bee543; external agent harness, not Copilot CLI | deciding |
+| gpt-6.2-sol | artificialAnalysisCodingAgents | Codex - GPT-6.2 Sol (High) | high | codingAgentIndex | 0.474552384056 | True | False | Codex; variant c4f606fc3bab9772d3e2ab6c95ebed5a; external agent harness, not Copilot CLI | deciding |
+| gpt-6.2-sol | artificialAnalysisCodingAgents | Codex - GPT-6.2 Sol (Low) | low | codingAgentIndex | 0.371599956555 | True | False | Codex; variant 8178a0ab530e25e65f53d836ef248eae; external agent harness, not Copilot CLI | deciding |
+| gpt-6.2-sol | artificialAnalysisCodingAgents | Codex - GPT-6.2 Sol (Max) | max | codingAgentIndex | 0.486171442924 | True | False | Codex; variant eb55a750b7784b3f03c16efc3c39e1ff; external agent harness, not Copilot CLI | deciding |
+| gpt-6.2-sol | artificialAnalysisCodingAgents | Codex - GPT-6.2 Sol (Medium) | medium | codingAgentIndex | 0.453516511893 | True | False | Codex; variant 2827f8a25558cdb94dfada79c70b0d8c; external agent harness, not Copilot CLI | deciding |
+| gpt-6.2-sol | artificialAnalysisCodingAgents | Codex - GPT-6.2 Sol (Xhigh) | xhigh | codingAgentIndex | 0.497854108287 | True | False | Codex; variant 2b66aa9f8afa482977259846d9b207ba; external agent harness, not Copilot CLI | deciding |
+| gpt-6.3-astra | artificialAnalysisCodingAgents | Codex - GPT-6.3 Astra (High) | high | codingAgentIndex | 0.53578635006 | True | False | Codex; variant 0e83808f70b1124acfd892d02c7ac3f2; external agent harness, not Copilot CLI | deciding |
+| gpt-6.3-astra | artificialAnalysisCodingAgents | Codex - GPT-6.3 Astra (Low) | low | codingAgentIndex | 0.343639114261 | True | False | Codex; variant bfc98a2316b83cc166359582d5a49452; external agent harness, not Copilot CLI | deciding |
+| gpt-6.3-astra | artificialAnalysisCodingAgents | Codex - GPT-6.3 Astra (Max) | max | codingAgentIndex | 0.552875931357 | True | False | Codex; variant 5ed77e67e5fff5913148e72e3ae8da3f; external agent harness, not Copilot CLI | deciding |
+| gpt-6.3-astra | artificialAnalysisCodingAgents | Codex - GPT-6.3 Astra (Medium) | medium | codingAgentIndex | 0.499572059303 | True | False | Codex; variant 8c895278ebc286c44186261ca2b8ec96; external agent harness, not Copilot CLI | deciding |
+| gpt-6.3-astra | artificialAnalysisCodingAgents | Codex - GPT-6.3 Astra (Xhigh) | xhigh | codingAgentIndex | 0.536161064951 | True | False | Codex; variant daf1acd838198b2c92621a77d40774ba; external agent harness, not Copilot CLI | deciding |
+| grok-4.7 | artificialAnalysisCodingAgents | Grok Build - Grok 4.7 (Xhigh) | xhigh | codingAgentIndex | 0.416396947974 | True | False | Grok Build; variant 7989f86ae8d744efb7608655672ab296; external agent harness, not Copilot CLI | deciding |
+| claude-haiku-5.5 | liveBench | claude-haiku-5-5-max-effort | max | agenticCoding | 57.1716666667 | True | False | source benchmark harness, not Copilot CLI | authorized fallback |
+| claude-haiku-5.5 | liveBench | claude-haiku-5-5-xhigh-effort | xhigh | agenticCoding | 51.3636666667 | True | False | source benchmark harness, not Copilot CLI | authorized fallback |
+| claude-opus-4.8 | liveBench | claude-opus-4-8-max-effort | max | agenticCoding | 50.505 | True | False | source benchmark harness, not Copilot CLI | authorized fallback |
+| claude-opus-5.5 | liveBench | claude-opus-5-5-max-effort | max | agenticCoding | 71.717 | True | False | source benchmark harness, not Copilot CLI | authorized fallback |
+| claude-opus-5.5 | liveBench | claude-opus-5-5-xhigh-effort | xhigh | agenticCoding | 65.3533333333 | True | False | source benchmark harness, not Copilot CLI | authorized fallback |
+| claude-sonnet-4.6 | liveBench | claude-sonnet-4-6-thinking-auto-medium-effort | medium | agenticCoding | 42.626 | True | False | source benchmark harness, not Copilot CLI | authorized fallback |
+| claude-sonnet-5 | liveBench | claude-sonnet-5-xhigh-effort | xhigh | agenticCoding | 59.394 | True | False | source benchmark harness, not Copilot CLI | authorized fallback |
+| claude-sonnet-5.5 | liveBench | claude-sonnet-5-5-max-effort | max | agenticCoding | 56.3133333333 | True | False | source benchmark harness, not Copilot CLI | authorized fallback |
+| claude-sonnet-5.5 | liveBench | claude-sonnet-5-5-xhigh-effort | xhigh | agenticCoding | 39.3436666667 | True | False | source benchmark harness, not Copilot CLI | authorized fallback |
+| gemini-3.8-flash | liveBench | gemini-3.8-flash-high | high | agenticCoding | 54.2423333333 | True | False | source benchmark harness, not Copilot CLI | authorized fallback |
+| gpt-5.6-luna | liveBench | gpt-5.6-luna-max | max | agenticCoding | 48.4343333333 | True | False | source benchmark harness, not Copilot CLI | authorized fallback |
+| gpt-5.6-sol | liveBench | gpt-5.6-sol-max | max | agenticCoding | 56.212 | True | False | source benchmark harness, not Copilot CLI | authorized fallback |
+| gpt-6-astra | liveBench | gpt-6-astra-max | max | agenticCoding | 57.323 | True | False | source benchmark harness, not Copilot CLI | authorized fallback |
+| gpt-6-luna | liveBench | gpt-6-luna-max | max | agenticCoding | 51.212 | True | False | source benchmark harness, not Copilot CLI | authorized fallback |
+| gpt-6-sol | liveBench | gpt-6-sol-max | max | agenticCoding | 52.8786666667 | True | False | source benchmark harness, not Copilot CLI | authorized fallback |
+| gpt-6.1-sol | liveBench | gpt-6.1-sol-max | max | agenticCoding | 54.5453333333 | True | False | source benchmark harness, not Copilot CLI | authorized fallback |
+| gpt-6.1-sol | liveBench | gpt-6.1-sol-xhigh | xhigh | agenticCoding | 56.7676666667 | True | False | source benchmark harness, not Copilot CLI | authorized fallback |
+| grok-4.7 | liveBench | grok-4.7-xhigh | xhigh | agenticCoding | 53.9896666667 | True | False | source benchmark harness, not Copilot CLI | authorized fallback |
 | claude-haiku-5.5 | artificialAnalysisComponents | claude-haiku-5-5 | max | automationBench | 0.354110151328 | True | False | source benchmark harness, not Copilot CLI | supporting only |
 | gemini-4-carbon | artificialAnalysisComponents | gemini-4-carbon | high | automationBench | 0.778166057262 | True | False | source benchmark harness, not Copilot CLI | supporting only |
 | gemini-4-hydrogen | artificialAnalysisComponents | gemini-4-hydrogen | xhigh | automationBench | 0.761441685292 | True | False | source benchmark harness, not Copilot CLI | supporting only |
@@ -2543,132 +2543,132 @@ None: the configured role dimensions are binding qualification requirements.
 
 | Configuration (model / effort / context) | Budget/capability eligible | Exclusions | Advisory warnings | Price tier | Input / output USD per M | Price verified | Capability as-of |
 |---|---|---|---|---|---|---|---|
-| claude-haiku-4.5 / none / long_context | False | context_unsupported | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / high / long_context | True | n/a | n/a | long_context | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / low / long_context | True | n/a | n/a | long_context | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / max / long_context | True | n/a | n/a | long_context | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / medium / long_context | True | n/a | n/a | long_context | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / xhigh / long_context | True | n/a | n/a | long_context | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-4.8 / high / long_context | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / low / long_context | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / max / long_context | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / medium / long_context | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / xhigh / long_context | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-5.5 / high / long_context | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / low / long_context | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / max / long_context | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / medium / long_context | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / xhigh / long_context | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-4.6 / high / long_context | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-4.6 / low / long_context | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-4.6 / max / long_context | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-4.6 / medium / long_context | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-5 / high / long_context | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / low / long_context | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / max / long_context | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / medium / long_context | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / xhigh / long_context | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5.5 / high / long_context | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / low / long_context | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / max / long_context | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / medium / long_context | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / xhigh / long_context | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-4.5 / none / long_context | False | context_unsupported | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / high / long_context | True | n/a | n/a | long_context | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / low / long_context | True | n/a | n/a | long_context | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / max / long_context | True | n/a | n/a | long_context | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / medium / long_context | True | n/a | n/a | long_context | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / xhigh / long_context | True | n/a | n/a | long_context | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-4.8 / high / long_context | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / low / long_context | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / max / long_context | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / medium / long_context | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / xhigh / long_context | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-5.5 / high / long_context | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / low / long_context | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / max / long_context | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / medium / long_context | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / xhigh / long_context | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-4.6 / high / long_context | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-4.6 / low / long_context | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-4.6 / max / long_context | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-4.6 / medium / long_context | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-5 / high / long_context | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / low / long_context | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / max / long_context | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / medium / long_context | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / xhigh / long_context | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5.5 / high / long_context | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / low / long_context | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / max / long_context | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / medium / long_context | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / xhigh / long_context | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
 | gemini-3.8-flash / high / long_context | True | n/a | n/a | default | 0.75 / 3.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-3.8-flash / low / long_context | True | n/a | n/a | default | 0.75 / 3.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-3.8-flash / medium / long_context | True | n/a | n/a | default | 0.75 / 3.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-4-argon / high / long_context | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-4-argon / low / long_context | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-4-argon / medium / long_context | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-carbon / high / long_context | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-carbon / low / long_context | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-carbon / medium / long_context | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / high / long_context | False | context_unsupported | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / low / long_context | False | context_unsupported | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / medium / long_context | False | context_unsupported | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / xhigh / long_context | False | context_unsupported | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / high / long_context | True | n/a | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / low / long_context | True | n/a | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / medium / long_context | True | n/a | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / xhigh / long_context | True | n/a | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / high / long_context | False | context_unsupported | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / low / long_context | False | context_unsupported | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / medium / long_context | False | context_unsupported | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / xhigh / long_context | False | context_unsupported | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.6-luna / high / long_context | True | n/a | n/a | long_context | 0.4 / 1.8 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / low / long_context | True | n/a | n/a | long_context | 0.4 / 1.8 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / max / long_context | True | n/a | n/a | long_context | 0.4 / 1.8 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / medium / long_context | True | n/a | n/a | long_context | 0.4 / 1.8 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / none / long_context | True | n/a | n/a | long_context | 0.4 / 1.8 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / xhigh / long_context | True | n/a | n/a | long_context | 0.4 / 1.8 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / high / long_context | True | n/a | n/a | long_context | 8 / 30 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / low / long_context | True | n/a | n/a | long_context | 8 / 30 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / max / long_context | True | n/a | n/a | long_context | 8 / 30 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / medium / long_context | True | n/a | n/a | long_context | 8 / 30 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / none / long_context | True | n/a | n/a | long_context | 8 / 30 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / xhigh / long_context | True | n/a | n/a | long_context | 8 / 30 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-astra / high / long_context | True | n/a | n/a | long_context | 20 / 75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / low / long_context | True | n/a | n/a | long_context | 20 / 75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / max / long_context | True | n/a | n/a | long_context | 20 / 75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / medium / long_context | True | n/a | n/a | long_context | 20 / 75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / xhigh / long_context | True | n/a | n/a | long_context | 20 / 75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / high / long_context | True | n/a | n/a | long_context | 0.2 / 0.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / low / long_context | True | n/a | n/a | long_context | 0.2 / 0.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / max / long_context | True | n/a | n/a | long_context | 0.2 / 0.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / medium / long_context | True | n/a | n/a | long_context | 0.2 / 0.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / none / long_context | True | n/a | n/a | long_context | 0.2 / 0.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / xhigh / long_context | True | n/a | n/a | long_context | 0.2 / 0.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-sol / high / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / low / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / max / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / medium / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / none / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / xhigh / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6.1-sol / high / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / low / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / max / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / medium / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / xhigh / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / high / long_context | True | n/a | n/a | long_context | 2 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / low / long_context | True | n/a | n/a | long_context | 2 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / max / long_context | True | n/a | n/a | long_context | 2 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / medium / long_context | True | n/a | n/a | long_context | 2 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / xhigh / long_context | True | n/a | n/a | long_context | 2 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / high / long_context | True | n/a | n/a | long_context | 16 / 60 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / low / long_context | True | n/a | n/a | long_context | 16 / 60 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / max / long_context | True | n/a | n/a | long_context | 16 / 60 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / medium / long_context | True | n/a | n/a | long_context | 16 / 60 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / xhigh / long_context | True | n/a | n/a | long_context | 16 / 60 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / high / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / low / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / max / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / medium / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / xhigh / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / high / long_context | True | n/a | n/a | long_context | 16 / 60 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / low / long_context | True | n/a | n/a | long_context | 16 / 60 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / max / long_context | True | n/a | n/a | long_context | 16 / 60 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / medium / long_context | True | n/a | n/a | long_context | 16 / 60 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / xhigh / long_context | True | n/a | n/a | long_context | 16 / 60 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-carbon / high / long_context | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-carbon / low / long_context | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-carbon / medium / long_context | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / high / long_context | False | context_unsupported | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / low / long_context | False | context_unsupported | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / medium / long_context | False | context_unsupported | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / xhigh / long_context | False | context_unsupported | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / high / long_context | True | n/a | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / low / long_context | True | n/a | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / medium / long_context | True | n/a | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / xhigh / long_context | True | n/a | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / high / long_context | False | context_unsupported | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / low / long_context | False | context_unsupported | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / medium / long_context | False | context_unsupported | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / xhigh / long_context | False | context_unsupported | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.6-luna / high / long_context | True | n/a | n/a | long_context | 0.4 / 1.8 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / low / long_context | True | n/a | n/a | long_context | 0.4 / 1.8 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / max / long_context | True | n/a | n/a | long_context | 0.4 / 1.8 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / medium / long_context | True | n/a | n/a | long_context | 0.4 / 1.8 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / none / long_context | True | n/a | n/a | long_context | 0.4 / 1.8 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / xhigh / long_context | True | n/a | n/a | long_context | 0.4 / 1.8 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / high / long_context | True | n/a | n/a | long_context | 8 / 30 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / low / long_context | True | n/a | n/a | long_context | 8 / 30 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / max / long_context | True | n/a | n/a | long_context | 8 / 30 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / medium / long_context | True | n/a | n/a | long_context | 8 / 30 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / none / long_context | True | n/a | n/a | long_context | 8 / 30 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / xhigh / long_context | True | n/a | n/a | long_context | 8 / 30 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-astra / high / long_context | True | n/a | n/a | long_context | 20 / 75 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / low / long_context | True | n/a | n/a | long_context | 20 / 75 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / max / long_context | True | n/a | n/a | long_context | 20 / 75 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / medium / long_context | True | n/a | n/a | long_context | 20 / 75 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / xhigh / long_context | True | n/a | n/a | long_context | 20 / 75 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / high / long_context | True | n/a | n/a | long_context | 0.2 / 0.75 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / low / long_context | True | n/a | n/a | long_context | 0.2 / 0.75 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / max / long_context | True | n/a | n/a | long_context | 0.2 / 0.75 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / medium / long_context | True | n/a | n/a | long_context | 0.2 / 0.75 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / none / long_context | True | n/a | n/a | long_context | 0.2 / 0.75 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / xhigh / long_context | True | n/a | n/a | long_context | 0.2 / 0.75 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-sol / high / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / low / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / max / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / medium / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / none / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / xhigh / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6.1-sol / high / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / low / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / max / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / medium / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / xhigh / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / high / long_context | True | n/a | n/a | long_context | 2 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / low / long_context | True | n/a | n/a | long_context | 2 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / max / long_context | True | n/a | n/a | long_context | 2 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / medium / long_context | True | n/a | n/a | long_context | 2 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / xhigh / long_context | True | n/a | n/a | long_context | 2 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / high / long_context | True | n/a | n/a | long_context | 16 / 60 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / low / long_context | True | n/a | n/a | long_context | 16 / 60 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / max / long_context | True | n/a | n/a | long_context | 16 / 60 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / medium / long_context | True | n/a | n/a | long_context | 16 / 60 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / xhigh / long_context | True | n/a | n/a | long_context | 16 / 60 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / high / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / low / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / max / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / medium / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / xhigh / long_context | True | n/a | n/a | long_context | 4 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / high / long_context | True | n/a | n/a | long_context | 16 / 60 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / low / long_context | True | n/a | n/a | long_context | 16 / 60 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / max / long_context | True | n/a | n/a | long_context | 16 / 60 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / medium / long_context | True | n/a | n/a | long_context | 16 / 60 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / xhigh / long_context | True | n/a | n/a | long_context | 16 / 60 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / high / long_context | True | n/a | n/a | long_context | 4 / 12 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / low / long_context | True | n/a | n/a | long_context | 4 / 12 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / medium / long_context | True | n/a | n/a | long_context | 4 / 12 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / xhigh / long_context | True | n/a | n/a | long_context | 4 / 12 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / high / long_context | True | n/a | n/a | long_context | 4 / 12 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / low / long_context | True | n/a | n/a | long_context | 4 / 12 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / medium / long_context | True | n/a | n/a | long_context | 4 / 12 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / xhigh / long_context | True | n/a | n/a | long_context | 4 / 12 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-1.1-flash / high / long_context | False | context_unsupported | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| mai-code-1.1-flash / low / long_context | False | context_unsupported | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| mai-code-1.1-flash / medium / long_context | False | context_unsupported | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| mai-code-2 / high / long_context | False | context_unsupported | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / low / long_context | False | context_unsupported | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / max / long_context | False | context_unsupported | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / medium / long_context | False | context_unsupported | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / xhigh / long_context | False | context_unsupported | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / high / long_context | False | context_unsupported | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / low / long_context | False | context_unsupported | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / max / long_context | False | context_unsupported | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / medium / long_context | False | context_unsupported | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / xhigh / long_context | False | context_unsupported | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / high / long_context | True | n/a | n/a | long_context | 4 / 12 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / low / long_context | True | n/a | n/a | long_context | 4 / 12 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / medium / long_context | True | n/a | n/a | long_context | 4 / 12 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / xhigh / long_context | True | n/a | n/a | long_context | 4 / 12 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-1.1-flash / high / long_context | False | context_unsupported | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| mai-code-1.1-flash / low / long_context | False | context_unsupported | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| mai-code-1.1-flash / medium / long_context | False | context_unsupported | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| mai-code-2 / high / long_context | False | context_unsupported | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / low / long_context | False | context_unsupported | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / max / long_context | False | context_unsupported | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / medium / long_context | False | context_unsupported | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / xhigh / long_context | False | context_unsupported | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / high / long_context | False | context_unsupported | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / low / long_context | False | context_unsupported | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / max / long_context | False | context_unsupported | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / medium / long_context | False | context_unsupported | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / xhigh / long_context | False | context_unsupported | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
 
 | Model | Source | Exact alias / source label | Effort | Metric | Score | Publication age unknown | Cached | Harness | Role |
 |---|---|---|---|---|---|---|---|---|---|
@@ -2889,132 +2889,132 @@ None: the configured role dimensions are binding qualification requirements.
 
 | Configuration (model / effort / context) | Budget/capability eligible | Exclusions | Advisory warnings | Price tier | Input / output USD per M | Price verified | Capability as-of |
 |---|---|---|---|---|---|---|---|
-| claude-haiku-4.5 / none / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-4.8 / high / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / low / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / max / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / medium / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / xhigh / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-5.5 / high / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / low / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / max / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / medium / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / xhigh / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-4.6 / high / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-4.6 / low / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-4.6 / max / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-4.6 / medium / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5.5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-4.5 / none / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-4.8 / high / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / low / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / max / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / medium / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / xhigh / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-5.5 / high / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / low / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / max / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / medium / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / xhigh / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-4.6 / high / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-4.6 / low / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-4.6 / max / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-4.6 / medium / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5.5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
 | gemini-3.8-flash / high / default | True | n/a | n/a | default | 0.75 / 3.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-3.8-flash / low / default | True | n/a | n/a | default | 0.75 / 3.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-3.8-flash / medium / default | True | n/a | n/a | default | 0.75 / 3.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-4-argon / high / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-4-argon / low / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-4-argon / medium / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-carbon / high / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-carbon / low / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-carbon / medium / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / high / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / low / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / medium / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / xhigh / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / high / default | True | n/a | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / low / default | True | n/a | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / medium / default | True | n/a | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / xhigh / default | True | n/a | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / high / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / low / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / medium / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / xhigh / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.6-luna / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / max / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / none / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / xhigh / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / high / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / low / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / max / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / medium / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / none / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / xhigh / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / none / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / none / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6.1-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / high / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / low / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / max / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / medium / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / xhigh / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-carbon / high / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-carbon / low / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-carbon / medium / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / high / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / low / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / medium / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / xhigh / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / high / default | True | n/a | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / low / default | True | n/a | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / medium / default | True | n/a | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / xhigh / default | True | n/a | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / high / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / low / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / medium / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / xhigh / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.6-luna / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / max / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / none / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / xhigh / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / high / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / low / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / max / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / medium / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / none / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / xhigh / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / none / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / none / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6.1-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / high / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / low / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / max / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / medium / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / xhigh / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / high / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / low / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / medium / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / xhigh / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / high / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / low / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / medium / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / xhigh / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-1.1-flash / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| mai-code-1.1-flash / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| mai-code-1.1-flash / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| mai-code-2 / high / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / low / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / max / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / medium / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / xhigh / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / high / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / low / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / max / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / medium / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / xhigh / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / high / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / low / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / medium / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / xhigh / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-1.1-flash / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| mai-code-1.1-flash / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| mai-code-1.1-flash / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| mai-code-2 / high / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / low / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / max / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / medium / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / xhigh / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / high / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / low / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / max / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / medium / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / xhigh / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
 
 | Model | Source | Exact alias / source label | Effort | Metric | Score | Publication age unknown | Cached | Harness | Role |
 |---|---|---|---|---|---|---|---|---|---|
@@ -3249,132 +3249,132 @@ None: the configured role dimensions are binding qualification requirements.
 
 | Configuration (model / effort / context) | Budget/capability eligible | Exclusions | Advisory warnings | Price tier | Input / output USD per M | Price verified | Capability as-of |
 |---|---|---|---|---|---|---|---|
-| claude-haiku-4.5 / none / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-4.8 / high / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / low / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / max / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / medium / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / xhigh / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-5.5 / high / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / low / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / max / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / medium / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / xhigh / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-4.6 / high / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-4.6 / low / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-4.6 / max / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-4.6 / medium / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5.5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-4.5 / none / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-4.8 / high / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / low / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / max / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / medium / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / xhigh / default | True | n/a | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-5.5 / high / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / low / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / max / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / medium / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / xhigh / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-4.6 / high / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-4.6 / low / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-4.6 / max / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-4.6 / medium / default | False | capabilities_stale | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5.5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
 | gemini-3.8-flash / high / default | True | n/a | n/a | default | 0.75 / 3.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-3.8-flash / low / default | True | n/a | n/a | default | 0.75 / 3.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-3.8-flash / medium / default | True | n/a | n/a | default | 0.75 / 3.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-4-argon / high / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-4-argon / low / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-4-argon / medium / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-carbon / high / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-carbon / low / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-carbon / medium / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / high / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / low / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / medium / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / xhigh / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / high / default | True | n/a | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / low / default | True | n/a | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / medium / default | True | n/a | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / xhigh / default | True | n/a | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / high / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / low / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / medium / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / xhigh / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.6-luna / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / max / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / none / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / xhigh / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / high / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / low / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / max / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / medium / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / none / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / xhigh / default | True | n/a | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / none / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / none / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6.1-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / high / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / low / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / max / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / medium / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / xhigh / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-carbon / high / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-carbon / low / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-carbon / medium / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / high / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / low / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / medium / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / xhigh / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / high / default | True | n/a | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / low / default | True | n/a | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / medium / default | True | n/a | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / xhigh / default | True | n/a | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / high / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / low / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / medium / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / xhigh / default | True | n/a | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.6-luna / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / max / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / none / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / xhigh / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / high / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / low / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / max / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / medium / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / none / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / xhigh / default | True | n/a | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / none / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / none / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6.1-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / high / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / low / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / max / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / medium / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / xhigh / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / high / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / low / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / medium / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / xhigh / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / high / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / low / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / medium / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / xhigh / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-1.1-flash / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| mai-code-1.1-flash / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| mai-code-1.1-flash / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| mai-code-2 / high / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / low / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / max / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / medium / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / xhigh / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / high / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / low / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / max / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / medium / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / xhigh / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / high / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / low / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / medium / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / xhigh / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-1.1-flash / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| mai-code-1.1-flash / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| mai-code-1.1-flash / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| mai-code-2 / high / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / low / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / max / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / medium / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / xhigh / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / high / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / low / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / max / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / medium / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / xhigh / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
 
 | Model | Source | Exact alias / source label | Effort | Metric | Score | Publication age unknown | Cached | Harness | Role |
 |---|---|---|---|---|---|---|---|---|---|
@@ -3561,132 +3561,132 @@ None: the configured role dimensions are binding qualification requirements.
 
 | Configuration (model / effort / context) | Budget/capability eligible | Exclusions | Advisory warnings | Price tier | Input / output USD per M | Price verified | Capability as-of |
 |---|---|---|---|---|---|---|---|
-| claude-haiku-4.5 / none / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-4.8 / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-5.5 / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-4.6 / high / default | False | capabilities_stale, pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-4.6 / low / default | False | capabilities_stale, pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-4.6 / max / default | False | capabilities_stale, pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-4.6 / medium / default | False | capabilities_stale, pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5.5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-4.5 / none / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-4.8 / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-5.5 / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-4.6 / high / default | False | capabilities_stale, pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-4.6 / low / default | False | capabilities_stale, pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-4.6 / max / default | False | capabilities_stale, pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-4.6 / medium / default | False | capabilities_stale, pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5.5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
 | gemini-3.8-flash / high / default | True | n/a | n/a | default | 0.75 / 3.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-3.8-flash / low / default | True | n/a | n/a | default | 0.75 / 3.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-3.8-flash / medium / default | True | n/a | n/a | default | 0.75 / 3.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-4-argon / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-4-argon / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-4-argon / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-carbon / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-carbon / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-carbon / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / high / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / low / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / medium / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / xhigh / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / high / default | False | pricing_output_exceeds_ceiling | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / low / default | False | pricing_output_exceeds_ceiling | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / medium / default | False | pricing_output_exceeds_ceiling | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / xhigh / default | False | pricing_output_exceeds_ceiling | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.6-luna / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / max / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / none / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / xhigh / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / none / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / none / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / none / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6.1-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / high / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / low / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / max / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / medium / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / xhigh / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-carbon / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-carbon / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-carbon / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / high / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / low / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / medium / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / xhigh / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / high / default | False | pricing_output_exceeds_ceiling | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / low / default | False | pricing_output_exceeds_ceiling | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / medium / default | False | pricing_output_exceeds_ceiling | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / xhigh / default | False | pricing_output_exceeds_ceiling | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.6-luna / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / max / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / none / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / xhigh / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / none / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / none / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / none / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6.1-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / high / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / low / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / max / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / medium / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / xhigh / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / high / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / low / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / medium / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / xhigh / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / high / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / low / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / medium / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / xhigh / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-1.1-flash / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| mai-code-1.1-flash / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| mai-code-1.1-flash / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| mai-code-2 / high / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / low / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / max / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / medium / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / xhigh / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / high / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / low / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / max / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / medium / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / xhigh / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / high / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / low / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / medium / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / xhigh / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-1.1-flash / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| mai-code-1.1-flash / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| mai-code-1.1-flash / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| mai-code-2 / high / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / low / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / max / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / medium / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / xhigh / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / high / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / low / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / max / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / medium / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / xhigh / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
 
 | Model | Source | Exact alias / source label | Effort | Metric | Score | Publication age unknown | Cached | Harness | Role |
 |---|---|---|---|---|---|---|---|---|---|
@@ -3847,132 +3847,132 @@ None: the configured role dimensions are binding qualification requirements.
 
 | Configuration (model / effort / context) | Budget/capability eligible | Exclusions | Advisory warnings | Price tier | Input / output USD per M | Price verified | Capability as-of |
 |---|---|---|---|---|---|---|---|
-| claude-haiku-4.5 / none / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-haiku-5.5 / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-4.8 / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-4.8 / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-14T14:35:19.2267349Z | 2026-11-12T08:21:43.184Z |
-| claude-opus-5.5 / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-opus-5.5 / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-4.6 / high / default | False | capabilities_stale, pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-4.6 / low / default | False | capabilities_stale, pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-4.6 / max / default | False | capabilities_stale, pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-4.6 / medium / default | False | capabilities_stale, pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-07-30 |
-| claude-sonnet-5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| claude-sonnet-5.5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| claude-sonnet-5.5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-4.5 / none / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-haiku-5.5 / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-4.8 / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-4.8 / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 5 / 25 | 2026-12-16T07:46:17.4861934Z | 2026-11-12T08:21:43.184Z |
+| claude-opus-5.5 / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-opus-5.5 / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-4.6 / high / default | False | capabilities_stale, pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-4.6 / low / default | False | capabilities_stale, pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-4.6 / max / default | False | capabilities_stale, pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-4.6 / medium / default | False | capabilities_stale, pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | model_retirement_scope_unconfirmed | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-07-30 |
+| claude-sonnet-5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| claude-sonnet-5.5 / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| claude-sonnet-5.5 / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
 | gemini-3.8-flash / high / default | True | n/a | n/a | default | 0.75 / 3.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-3.8-flash / low / default | True | n/a | n/a | default | 0.75 / 3.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-3.8-flash / medium / default | True | n/a | n/a | default | 0.75 / 3.75 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-4-argon / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-4-argon / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | gemini-4-argon / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-carbon / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-carbon / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-carbon / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / high / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / low / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / medium / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-hydrogen / xhigh / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gemini-4-neon / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 3 / 15 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / high / default | False | pricing_output_exceeds_ceiling | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / low / default | False | pricing_output_exceeds_ceiling | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / medium / default | False | pricing_output_exceeds_ceiling | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.3-codex / xhigh / default | False | pricing_output_exceeds_ceiling | n/a | default | 1.75 / 14 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-5.6-luna / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / max / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / none / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-luna / xhigh / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / none / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-5.6-sol / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / none / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-luna / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / none / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| gpt-6.1-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / high / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / low / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / max / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / medium / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.1-terra / xhigh / default | True | n/a | n/a | default | 1 / 5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.2-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| gpt-6.3-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-carbon / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-carbon / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-carbon / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / high / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / low / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / medium / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-hydrogen / xhigh / default | True | n/a | n/a | default | 1.5 / 7.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gemini-4-neon / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 3 / 15 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / high / default | False | pricing_output_exceeds_ceiling | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / low / default | False | pricing_output_exceeds_ceiling | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / medium / default | False | pricing_output_exceeds_ceiling | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.3-codex / xhigh / default | False | pricing_output_exceeds_ceiling | n/a | default | 1.75 / 14 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-5.6-luna / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / max / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / none / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-luna / xhigh / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / none / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-5.6-sol / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 4 / 20 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 10 / 50 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / high / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / low / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / max / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / medium / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / none / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-luna / xhigh / default | True | n/a | n/a | default | 0.1 / 0.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / none / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| gpt-6.1-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / high / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / low / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / max / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / medium / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.1-terra / xhigh / default | True | n/a | n/a | default | 1 / 5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / high / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / low / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / max / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / medium / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.2-sol / xhigh / default | True | n/a | n/a | default | 2 / 10 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / high / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / low / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / max / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / medium / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| gpt-6.3-astra / xhigh / default | False | pricing_input_exceeds_ceiling, pricing_output_exceeds_ceiling | n/a | default | 8 / 40 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / high / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / low / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / medium / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
 | grok-4.6 / xhigh / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / high / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / low / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / medium / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| grok-4.7 / xhigh / default | True | n/a | n/a | default | 2 / 6 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-1.1-flash / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| mai-code-1.1-flash / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| mai-code-1.1-flash / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-14T14:35:19.2267349Z | 2026-11-30T08:31:23.679Z |
-| mai-code-2 / high / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / low / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / max / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / medium / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2 / xhigh / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / high / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / low / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / max / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / medium / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
-| mai-code-2-flash / xhigh / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-14T14:35:19.2267349Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / high / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / low / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / medium / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| grok-4.7 / xhigh / default | True | n/a | n/a | default | 2 / 6 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-1.1-flash / high / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| mai-code-1.1-flash / low / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| mai-code-1.1-flash / medium / default | True | n/a | n/a | default | 0.2 / 1.2 | 2026-12-16T07:46:17.4861934Z | 2026-11-30T08:31:23.679Z |
+| mai-code-2 / high / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / low / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / max / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / medium / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2 / xhigh / default | True | n/a | n/a | default | 0.5 / 2.5 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / high / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / low / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / max / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / medium / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
+| mai-code-2-flash / xhigh / default | True | n/a | n/a | default | 0.05 / 0.25 | 2026-12-16T07:46:17.4861934Z | 2026-12-14T12:56:51.216Z |
 
 | Model | Source | Exact alias / source label | Effort | Metric | Score | Publication age unknown | Cached | Harness | Role |
 |---|---|---|---|---|---|---|---|---|---|
