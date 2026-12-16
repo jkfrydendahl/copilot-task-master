@@ -143,6 +143,43 @@ Run-Test "Agent parser includes non-highlighted variants, deduplicates rows and 
         Assert-True ($changed.sourceVersion -ne $original) "Identity or score change ignored"
     }
 }
+Run-Test "Repeated agent variants ignore presentation-only fields without changing evidence" {
+    $one=New-AgentFixtureRow one "GPT-one (high)" 0.6
+    $one.model=@{name="GPT-one (high)";effort=@{slug="high"}}
+    $baseline=Get-ArtificialAnalysisCodingAgentIndexData -FetchText {
+        param($u) @{status="ok";content=(ConvertTo-AgentFixtureHtml @($one))}
+    }
+    $decorated=ConvertTo-CanonicalModelData $one
+    $decorated["model"]=@{name="GPT-one (high)";effort='$91:props:comparisons:0:rows:0:model:effort'}
+    $decorated["harnessSlug"]="fixture-harness"
+    $decorated["hasReasoningNote"]=$false
+    $decorated["toolCalls"]=@{calls=87.8}
+    [array]::Reverse($decorated.evals)
+    foreach ($pair in @(@($one,$decorated),@($decorated,$one))) {
+        $result=Get-ArtificialAnalysisCodingAgentIndexData -FetchText {
+            param($u) @{status="ok";content=(ConvertTo-AgentFixtureHtml @($pair[0]) @($pair[1]))}
+        }
+        Assert-True ($result.status -eq "ok" -and $result.models.Count -eq 1 -and
+            $result.sourceVersion -eq $baseline.sourceVersion) "Presentation-only differences rejected the variant or changed benchmark evidence"
+    }
+}
+Run-Test "Repeated agent variants still reject conflicting identity, availability and benchmark facts" {
+    $one=New-AgentFixtureRow one "GPT-one (high)" 0.6
+    foreach ($change in @(
+        {param($r) $r.agentName="Other harness"},
+        {param($r) $r.versions.agent="2.0"},
+        {param($r) $r.isUnavailable=$true},
+        {param($r) $r.evals[0].mean.reward=0.7}
+    )) {
+        $other=New-AgentFixtureRow one "GPT-one (high)" 0.6
+        & $change $other
+        foreach ($pair in @(@($one,$other),@($other,$one))) {
+            $result=Parse-ArtificialAnalysisCodingAgentIndexFromHtml (ConvertTo-AgentFixtureHtml @($pair[0]) @($pair[1]))
+            Assert-True ($result.status -eq "unavailable" -and $result.models.Count -eq 0 -and
+                $result.message -match "Conflicting agent variant") "A conflicting duplicate revived or supplied benchmark evidence"
+        }
+    }
+}
 Run-Test "Agent parser rejects incomplete, ambiguous and legacy evidence without inventing scores" {
     $valid=New-AgentFixtureRow one "GPT-one (high)" 0.6
     foreach ($change in @(
