@@ -4,6 +4,14 @@ on:
   schedule:
     - cron: "0 7 1 * *"
   workflow_dispatch:
+    inputs:
+      force_benchmark_consensus:
+        description: "Skip the second-observation wait for otherwise eligible profile updates"
+        type: boolean
+        default: false
+
+concurrency:
+  group: monthly-task-profile-review
 
 permissions:
   contents: write
@@ -34,8 +42,10 @@ jobs:
 
       - name: Review using committed local model metadata
         shell: pwsh
-        run: .\scripts\review-task-profiles.ps1 -RequireFreshDiscovery
+        run: |
+          .\scripts\review-task-profiles.ps1 -RequireFreshDiscovery -UpdateProfiles -ForceProfileUpdate:($env:FORCE_BENCHMARK_CONSENSUS -eq 'true')
         env:
+          FORCE_BENCHMARK_CONSENSUS: ${{ github.event_name == 'workflow_dispatch' && inputs.force_benchmark_consensus }}
           GH_TOKEN: ${{ github.token }}
           ARTIFICIAL_ANALYSIS_API_KEY: ${{ secrets.ARTIFICIAL_ANALYSIS_API_KEY }}
 
@@ -48,8 +58,9 @@ jobs:
         with:
           branch: chore/monthly-task-profile-review
           title: "chore: monthly task profile review"
-          commit-message: "chore: update monthly task profile review report"
+          commit-message: "chore: update monthly task profile review"
           add-paths: |
+            task-profiles.json
             reports/task-profile-review.md
             data/model-ranking-snapshot.json
             data/model-pricing-snapshot.json
@@ -65,10 +76,11 @@ jobs:
             metadata fails the Action before results are written or a PR is updated.
 
             Includes:
-            - current profile matrix
+            - current profile matrix and any confirmed or manually forced model/effort changes
+            - pending observations, which count toward confirmation only after merging this PR
             - advisory model/effort/context recommendations, AA task costs and evidence confidence
             - live GitHub pricing updates, hard-budget exclusions, and unresolved model metadata
-            - manual replacement warnings for unavailable or retired defaults; no launch profile changes
+            - warnings for unavailable or retired defaults; retired defaults still require manual replacement
             - newly available model candidates
             - locally verified runtime capabilities, exact source mappings and unresolved onboarding blockers
             - required manual check against:

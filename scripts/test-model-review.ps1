@@ -35,6 +35,9 @@ try {
     Copy-Item (Join-Path $repo "task-profiles.json") $profilesPath
     Copy-Item (Join-Path $repo "config\model-policy.json") (Join-Path $root "config")
     $before = Get-FileHash $profilesPath
+    $beforeProfiles = @(Get-Content -LiteralPath $profilesPath -Raw | ConvertFrom-Json)
+    $beforeOrch = $beforeProfiles | Where-Object key -eq "orchestrator"
+    $beforeDeep = $beforeProfiles | Where-Object key -eq "deep-reasoning"
     $models = @("alpha","beta","gamma","denied")
     $caps = @{}; $aliases = @{}; $prices = @{}; $proofs = @{}
     foreach ($model in $models) {
@@ -95,7 +98,7 @@ try {
         $deep.qualityLeaders[0].evidence.metricKey -eq "liveBench.reasoning" -and
         $deep.qualityLeaders[0].defaultContextTaskCost -eq 3.16d -and
         $null -eq $deep.qualityLeaders[0].alternative.taskCost) "Default chart cost leaked into a long-context recommendation or was hidden"
-    Assert-True (-not (Test-ObjectMember $run.snapshot "consensus") -and (Get-FileHash $profilesPath).Hash -eq $before.Hash) "Advisory review wrote launch or confirmation state"
+    Assert-True (-not (Test-ObjectMember $run.snapshot "pendingProfileUpdates") -and (Get-FileHash $profilesPath).Hash -eq $before.Hash) "Advisory review wrote launch or confirmation state"
     Assert-True (Test-Path (Join-Path $root "data\model-pricing-snapshot.json")) "Pricing evidence was not persisted"
     $report = Get-Content (Join-Path $root "reports\task-profile-review.md") -Raw
     foreach ($phrase in @("Advisory only","beta / max / default","1.014","When paying more is worth it","Quality alternative:",
@@ -103,6 +106,70 @@ try {
         "No value winner","AA USD per task (default context)")) {
         Assert-True ($report.Contains($phrase)) "Advisory report lacks $phrase"
     }
+
+    $updateParams = $params.Clone()
+    $first = Invoke-TaskProfileReview @updateParams -Sources $sources -UpdateProfiles
+    $firstOrch = $first.results | Where-Object key -eq "orchestrator"
+    Assert-True ($firstOrch.profileUpdate.status -eq "pending" -and (Get-FileHash $profilesPath).Hash -eq $before.Hash) `
+        "The first observation did not record pending confirmation without changing the profile"
+    $updateParams.NowUtc = $now.AddHours(1)
+    $sources.artificialAnalysisComponents.fetchedAtUtc = $updateParams.NowUtc.ToString("o")
+    $sources.artificialAnalysisComponents.models.alpha.automationBench = 0.791
+    $again = Invoke-TaskProfileReview @updateParams -Sources $sources -UpdateProfiles
+    Assert-True (($again.results | Where-Object key -eq "orchestrator").profileUpdate.status -eq "pending" -and
+        (Get-FileHash $profilesPath).Hash -eq $before.Hash) "Changing retrieval time and another model's score counted as a second observation"
+
+    foreach ($source in @("artificialAnalysisComponents", "artificialAnalysisTaskCosts")) {
+        $outage = $sources.Clone()
+        $outage[$source] = @{status="error";message="fixture outage"}
+        $cachedForce = Invoke-TaskProfileReview @updateParams -Sources $outage -UpdateProfiles -ForceProfileUpdate
+        $cachedDecision = ($cachedForce.results | Where-Object key -eq "orchestrator").profileUpdate
+        Assert-True ($cachedDecision.status -eq "report-only" -and $cachedDecision.pending.observation -eq
+            $first.snapshot.pendingProfileUpdates.orchestrator.observation -and
+            (Get-Content $profilesPath -Raw | ConvertFrom-Json | Where-Object key -eq "orchestrator").model -eq $beforeOrch.model) `
+            "Force used cached $source evidence or cleared a valid pending observation"
+        Copy-Item -LiteralPath (Join-Path $repo "task-profiles.json") -Destination $profilesPath
+    }
+    $sources.artificialAnalysisComponents.models.beta.automationBench = 0.715
+    $updateParams.NowUtc = $now.AddHours(2)
+    $sources.artificialAnalysisComponents.fetchedAtUtc = $updateParams.NowUtc.ToString("o")
+    $confirmed = Invoke-TaskProfileReview @updateParams -Sources $sources -UpdateProfiles
+    $confirmedOrch = $confirmed.results | Where-Object key -eq "orchestrator"
+    $updatedProfiles = @(Get-Content -LiteralPath $profilesPath -Raw | ConvertFrom-Json)
+    $updatedOrch = $updatedProfiles | Where-Object key -eq "orchestrator"
+    $unchangedDeep = $updatedProfiles | Where-Object key -eq "deep-reasoning"
+    Assert-True ($confirmedOrch.profileUpdate.status -eq "confirmed" -and $updatedOrch.model -eq "beta" -and
+        $updatedOrch.effort -eq "max" -and $updatedOrch.context -eq "default" -and
+        $unchangedDeep.model -eq $beforeDeep.model -and $unchangedDeep.effort -eq $beforeDeep.effort -and
+        $unchangedDeep.context -eq $beforeDeep.context) `
+        "A second distinct observation did not update exactly the supported configuration"
+
+    Copy-Item -LiteralPath (Join-Path $repo "task-profiles.json") -Destination $profilesPath
+    $sources.artificialAnalysisComponents.models.alpha.automationBench = 0.793
+    $sources.artificialAnalysisComponents.models.beta.automationBench = 0.713
+    $forced = Invoke-TaskProfileReview @updateParams -Sources $sources -UpdateProfiles -ForceProfileUpdate
+    $forcedOrch = $forced.results | Where-Object key -eq "orchestrator"
+    $forcedQuick = $forced.results | Where-Object key -eq "quick"
+    $forcedProfiles = @(Get-Content -LiteralPath $profilesPath -Raw | ConvertFrom-Json)
+    Assert-True ($forcedOrch.recommendation.status -eq "Close call" -and $forcedOrch.profileUpdate.status -eq "report-only" -and
+        ($forcedProfiles | Where-Object key -eq "orchestrator").model -eq $beforeOrch.model -and
+        $forcedQuick.profileUpdate.status -eq "forced" -and ($forcedProfiles | Where-Object key -eq "quick").model -eq "beta") `
+        "Force did not bypass only the confirmation wait"
+    Assert-True ((Get-Content -LiteralPath (Join-Path $root "reports\task-profile-review.md") -Raw) -match "Forced update proposed") `
+        "Report did not disclose that force was used"
+
+    $effortProfiles = @(Get-Content -LiteralPath $profilesPath -Raw | ConvertFrom-Json)
+    ($effortProfiles | Where-Object key -eq "orchestrator").model = "beta"
+    ($effortProfiles | Where-Object key -eq "orchestrator").effort = "high"
+    Write-ModelJsonAtomic $profilesPath $effortProfiles
+    $sources.artificialAnalysisComponents.models.alpha.automationBench = 0.79
+    $effortUpdate = (Invoke-TaskProfileReview @updateParams -Sources $sources -UpdateProfiles -ForceProfileUpdate).results |
+        Where-Object key -eq "orchestrator"
+    $effortProfile = Get-Content $profilesPath -Raw | ConvertFrom-Json | Where-Object key -eq "orchestrator"
+    Assert-True ($effortUpdate.profileUpdate.status -eq "forced" -and $effortProfile.model -eq "beta" -and
+        $effortProfile.effort -eq "max" -and $effortProfile.context -eq "default") "An effort-only change was not written"
+    Copy-Item -LiteralPath (Join-Path $repo "task-profiles.json") -Destination $profilesPath
+    $sources.artificialAnalysisComponents.fetchedAtUtc = $date
 
     $sources.artificialAnalysisComponents.models.alpha.automationBench = 0.793
     $closeRun = Invoke-TaskProfileReview @params -Sources $sources
@@ -308,10 +375,14 @@ try {
 }
 
 $monthly = Get-Content (Join-Path $repo ".github\workflows\monthly-task-profile-review.yml") -Raw
-Assert-True ($monthly -notmatch '(?im)force_benchmark_consensus|^\s+task-profiles\.json\s*$|COPILOT_GITHUB_TOKEN|run:.*refresh-model-catalog' -and
-    $monthly -match 'run:\s*\.\\scripts\\review-task-profiles\.ps1 -RequireFreshDiscovery' -and
-    $monthly.Contains("data/model-onboarding-snapshot.json") -and $monthly.Contains("data/model-pricing-snapshot.json")) "Workflow bypassed discovery or publishes launch settings"
-$generation = $monthly.IndexOf('run: .\scripts\review-task-profiles.ps1')
+Assert-True ($monthly -notmatch '(?im)COPILOT_GITHUB_TOKEN|run:.*refresh-model-catalog' -and
+    $monthly -match '(?m)^\s+force_benchmark_consensus:\s*$' -and
+    $monthly -match '(?m)^\s+task-profiles\.json\s*$' -and
+    $monthly -match '\.\\scripts\\review-task-profiles\.ps1 -RequireFreshDiscovery -UpdateProfiles -ForceProfileUpdate:' -and
+    $monthly.Contains("github.event_name == 'workflow_dispatch' && inputs.force_benchmark_consensus") -and
+    $monthly.Contains("data/model-onboarding-snapshot.json") -and $monthly.Contains("data/model-pricing-snapshot.json")) `
+    "Workflow must publish profile proposals with verified discovery and expose the confirmation override"
+$generation = $monthly.IndexOf('.\scripts\review-task-profiles.ps1')
 $publication = $monthly.IndexOf('- name: Create/update PR')
 Assert-True ($generation -ge 0 -and $publication -gt $generation -and
     $monthly.Substring($generation, $publication-$generation) -match 'run:\s*\.\\scripts\\test-all\.ps1') "Workflow does not validate generated evidence before publishing"
@@ -320,4 +391,4 @@ Assert-True ($pr -match '(?m)^  pull_request:' -and $pr -match '(?m)^permissions
     $pr -match 'persist-credentials:\s*false' -and $pr -match 'run:\s*npm ci --ignore-scripts --no-audit --no-fund' -and
     $pr -match 'run:\s*\.\\scripts\\test-all\.ps1' -and
     $pr -notmatch 'pull_request_target|paths-ignore:|secrets\.|refresh-model-catalog|review-task-profiles|create-pull-request') "PR checks are no longer offline/read-only"
-Write-Host "PASS: advisory review, AA task costs and workflow"
+Write-Host "PASS: review recommendations, profile updates, AA task costs and workflow"

@@ -1,4 +1,4 @@
-param([switch]$RequireFreshDiscovery)
+param([switch]$RequireFreshDiscovery, [switch]$UpdateProfiles, [switch]$ForceProfileUpdate)
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
@@ -16,6 +16,50 @@ $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "model-onboarding.ps1")
 . (Join-Path $PSScriptRoot "model-discovery-snapshot.ps1")
 
+function Get-ProfileUpdateDecision {
+    param($Profile, $CurrentVerdict, $Recommendation, $CostSource, $Aliases, $Previous, [string]$PolicyId,
+        [int]$MaxAgeDays, [datetime]$NowUtc, [switch]$Force)
+
+    $candidate = $Recommendation.candidate
+    if ($Recommendation.status -ne "Provisional" -or $null -eq $candidate.taskCost) {
+        return @{status="report-only";reason="No value recommendation with comparable task cost."}
+    }
+    $configuration = $candidate.configuration
+    if ($configuration.model -eq $Profile.model -and $configuration.effort -eq $CurrentVerdict.effort) {
+        return @{status="unchanged";reason="The recommendation matches the current configuration."}
+    }
+    if ($CurrentVerdict.reasonCodes -contains "model_retired") {
+        return @{status="report-only";reason="A retired default requires manual replacement."}
+    }
+
+    $evidence = $candidate.evidence
+    $costAlias = $Aliases[$configuration.model].artificialAnalysis[$configuration.effort]
+    $basis = Get-ModelDataFingerprint @{
+        policy=$PolicyId; current=@{model=$Profile.model;effort=$Profile.effort;context=$Profile.context}
+        candidate=$configuration.configurationId; metric=$evidence.metricKey; alias=$evidence.alias
+        costAlias=$costAlias; costRelease=$CostSource.models[$costAlias].releaseId
+    }
+    $matchingPrevious = (Get-ObjectMemberValue $Previous "basis") -eq $basis -and
+        (Test-ModelDataFresh (Get-ObjectMemberValue $Previous "observedAtUtc") $MaxAgeDays $NowUtc)
+    if ($evidence.cached -or (Get-ObjectMemberValue $CostSource "status") -ne "ok") {
+        return @{status="report-only";reason="Fresh deciding benchmark evidence and AA task cost are required.";
+            pending=$(if ($matchingPrevious) { $Previous })}
+    }
+
+    # Use the exact candidate's normalized observation, not fetch time or other models' rows.
+    $observation = Get-ModelDataFingerprint @{metricIdentity=$evidence.metricIdentity;score=$evidence.score}
+    if ($matchingPrevious -and $Previous.observation -ne $observation -and [datetime]$Previous.observedAtUtc -lt $NowUtc) {
+        return @{status="confirmed";reason="Two distinct fresh benchmark observations support this change."}
+    }
+    if ($Force) {
+        return @{status="forced";reason="Manual force skipped only the second-observation requirement."}
+    }
+    $pending = if ($matchingPrevious) { $Previous } else {
+        @{basis=$basis;observation=$observation;observedAtUtc=$NowUtc.ToUniversalTime().ToString("o")}
+    }
+    return @{status="pending";reason="Waiting for a second distinct fresh benchmark observation.";pending=$pending}
+}
+
 function Invoke-TaskProfileReview {
     param(
         [string]$RepoRoot = (Split-Path $PSScriptRoot -Parent),
@@ -24,8 +68,12 @@ function Invoke-TaskProfileReview {
         [hashtable]$Sources = $null,
         [scriptblock]$FetchPricing = { param($url) Invoke-TextFetch -Url $url },
         [switch]$RequireFreshDiscovery,
+        [switch]$UpdateProfiles,
+        [switch]$ForceProfileUpdate,
         [datetime]$NowUtc = [datetime]::UtcNow
     )
+    if ($ForceProfileUpdate -and -not $UpdateProfiles) { throw "-ForceProfileUpdate requires -UpdateProfiles." }
+    if ($UpdateProfiles -and $null -eq $Availability) { $RequireFreshDiscovery = $true }
     $policy = Get-ModelPolicyConfig (Join-Path $RepoRoot "config\model-policy.json")
     if ($RequireFreshDiscovery) {
         $discovery=Read-ModelDiscoverySnapshot -Path (Join-Path $RepoRoot "data\model-discovery-snapshot.json") `
@@ -146,6 +194,10 @@ function Invoke-TaskProfileReview {
         generatedAtUtc = $NowUtc.ToUniversalTime().ToString("o")
         sources = $resolvedSources
     }
+    $previousPending = Get-ObjectMemberValue $previous "pendingProfileUpdates"
+    $pending = @{}
+    $profileChanges = @{}
+    $policyId = if ($UpdateProfiles) { Get-ModelDataFingerprint $policy }
     $results = [System.Collections.Generic.List[object]]::new()
     foreach ($profile in $profiles) {
         $requirement = $policy.profileRequirements[$profile.key]
@@ -190,12 +242,24 @@ function Invoke-TaskProfileReview {
         $recommendation = Get-ProfileRecommendation -Profile $profile -Evidence $evidence.records -Verdicts $recommendationVerdicts `
             -Policy $policy -Aliases $aliases -Sources $resolvedSources -NowUtc $NowUtc `
             -OnboardingProofs (Get-ObjectMemberValue $onboarding.aliases "onboardingProofs")
+        $profileUpdate = if ($UpdateProfiles) {
+            Get-ProfileUpdateDecision -Profile $profile -CurrentVerdict $currentVerdict -Recommendation $recommendation `
+                -CostSource $resolvedSources.artificialAnalysisTaskCosts -Aliases $aliases `
+                -Previous (Get-ObjectMemberValue $previousPending $profile.key) `
+                -PolicyId $policyId -MaxAgeDays $policy.consensusPolicy.staleAfterDays -NowUtc $NowUtc -Force:$ForceProfileUpdate
+        }
+        if ($UpdateProfiles -and $profileUpdate.status -in @("confirmed", "forced")) {
+            $profileChanges[$profile.key] = $recommendation.candidate.configuration
+        }
+        $pendingUpdate = Get-ObjectMemberValue $profileUpdate "pending"
+        if ($null -ne $pendingUpdate) { $pending[$profile.key] = $pendingUpdate }
         $evidence.diagnostics = @($candidates.diagnostics) + @($evidence.diagnostics) + @($recommendation.diagnostics)
         $results.Add([pscustomobject]@{
             key = $profile.key
             currentConfiguration = $currentConfiguration
             currentVerdict = $currentVerdict
             recommendation = $recommendation
+            profileUpdate = $profileUpdate
             evidence = $evidence
             verdicts = $verdicts
             requirement = $requirement
@@ -224,9 +288,9 @@ function Invoke-TaskProfileReview {
                 [pscustomobject]@{stage="Model admissibility";subject=$result.key;reason=($incompleteAdmissibility -join "; ");
                     nextAction="Refresh authenticated runtime capabilities and current pricing. Explicit denials, unsupported configurations and hard budget exclusions remain excluded."}
             }
-            if (-not $result.currentVerdict.admissible) {
+            if (-not $result.currentVerdict.admissible -and -not $profileChanges.ContainsKey($result.key)) {
                 [pscustomobject]@{stage="Current default";subject=$result.key;reason=($result.currentVerdict.reasonCodes -join "; ");
-                    nextAction="Review the recommendation and explicitly replace the default if it is no longer usable. This report never changes launch settings."}
+                    nextAction="Review the recommendation and explicitly replace the default if it is no longer usable."}
             }
         }
     )
@@ -239,6 +303,7 @@ function Invoke-TaskProfileReview {
         NowUtc = $NowUtc
         Onboarding = $onboarding.audit
         NeedsAttention = $needsAttention
+        UpdateProfiles = $UpdateProfiles
     }
     $lines = Get-AdvisoryTaskProfileReport @reportOptions
     foreach ($catalog in @(
@@ -250,12 +315,23 @@ function Invoke-TaskProfileReview {
             Write-ModelJsonAtomic -SnapshotPath (Join-Path $RepoRoot $catalog.path) -SnapshotObject $catalog.after
         }
     }
+    if (-not $UpdateProfiles) { $pending = $previousPending }
+    if ($null -ne $pending -and $pending.Count) { $snapshot.pendingProfileUpdates = $pending }
     Write-ModelJsonAtomic -SnapshotPath (Join-Path $RepoRoot "data\model-onboarding-snapshot.json") -SnapshotObject $onboarding.audit
     Write-ModelJsonAtomic -SnapshotPath $snapshotPath -SnapshotObject $snapshot
     $reportPath = Join-Path $RepoRoot "reports\task-profile-review.md"
     $reportDirectory = Split-Path $reportPath -Parent
     if (-not (Test-Path $reportDirectory)) { New-Item -ItemType Directory $reportDirectory -Force | Out-Null }
     Set-Content -LiteralPath $reportPath -Value ($lines -join "`n") -Encoding utf8
+    if ($profileChanges.Count) {
+        foreach ($profile in $profiles) {
+            if (-not $profileChanges.ContainsKey($profile.key)) { continue }
+            $profile.model = $profileChanges[$profile.key].model
+            $profile.effort = $profileChanges[$profile.key].effort
+        }
+        Write-ModelJsonAtomic -SnapshotPath $profilesPath -SnapshotObject $profiles
+        Write-Host "Updated $($profileChanges.Count) launch configurations in $profilesPath"
+    }
     if($needsAttention.Count){Write-Warning "Needs attention: $($needsAttention.Count) model/profile observations. See $reportPath for reasons and next actions."}
     Write-Host "Updated pricing, ranking snapshot and $reportPath"
     return [pscustomobject]@{
@@ -267,4 +343,7 @@ function Invoke-TaskProfileReview {
     }
 }
 
-if ($MyInvocation.InvocationName -ne '.') { Invoke-TaskProfileReview -RequireFreshDiscovery:$RequireFreshDiscovery | Out-Null }
+if ($MyInvocation.InvocationName -ne '.') {
+    Invoke-TaskProfileReview -RequireFreshDiscovery:$RequireFreshDiscovery -UpdateProfiles:$UpdateProfiles `
+        -ForceProfileUpdate:$ForceProfileUpdate | Out-Null
+}
