@@ -352,17 +352,22 @@ These are fixed standing authorization limits, not spending targets. They do not
 ### Recommendation policy
 
 Start with the cheapest eligible model, effort and context with credible evidence
-for the job. Use one available role signal, in the order defined in
-`scripts/model-recommendation.ps1`; the shortlist allows a 15% relative gap on
-that same metric as a heuristic, not a task-success threshold. Do not intersect
+for the job. Use one available deciding signal, in the order defined in
+`scripts/model-recommendation.ps1`. The shortlist allows a 10% relative gap on
+that same metric, except that general reasoning for Deep Reasoning and Review
+allows a two-point gap on the 0-100 score scale. These are heuristics, not
+task-success thresholds. Do not intersect
 benchmark requirements, demand a minimum cohort, or favor the incumbent, a
 family or the newest model. A secondary signal, sparse coverage, cached evidence
 or a missing task cost lowers confidence. With no role evidence, name a trial
 candidate, not a winner. The report explains what benefit would justify paying
 more for each of the nine roles.
 
-Deep Reasoning starts with long-document reasoning; Default Development starts
-with instruction following. Separately, the report shows the eligible leader
+Deep Reasoning and Review start with general reasoning. Deep Reasoning's
+long-document scores and Quick's instruction-following scores are supporting
+evidence only. Default Development starts with instruction following. The report
+shows measured weaknesses on secondary signals without using them as vetoes.
+Separately, it shows the eligible leader
 on the first observed role benchmark the value pick does not already lead.
 A missing matched score or task cost is disclosed, not assumed or compared
 across benchmarks. The quality alternative cannot override the value pick or
@@ -386,9 +391,11 @@ rule to token rates or compare scores across benchmarks.
 **Worked example — Orchestrator.** In the December 16 evidence, GPT-6.2 Sol
 `max` scored 0.713 on AutomationBench at $1.01 per AA task. Gemini 4 Hydrogen
 `xhigh` scored 0.761 at $3.16 per AA task despite lower GitHub token rates.
-Both are within the heuristic band in this pairwise comparison. Sol is the
-provisional value pick between the two; Hydrogen's advantage is worth paying
-for if it reliably avoids enough routing errors or rework in actual use.
+Both are within the heuristic band in this pairwise comparison, but a third
+eligible model, Gemini 4 Neon, scored 0.793. Against that leader, Sol narrowly
+misses the 10% shortlist and Hydrogen is the provisional value pick among
+the models with comparable costs and workflow scores. The premium is worth
+paying if it reliably avoids enough routing errors or rework in actual use.
 Neither the score nor the cost proxy proves that benefit in Copilot.
 
 <details>

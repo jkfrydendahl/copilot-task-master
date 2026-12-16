@@ -363,7 +363,7 @@ function Get-AdvisoryTaskProfileReport {
     $lines.Add("Advisory only; launch defaults are never changed. Availability: **$($Availability.verified)** ($(Format-ModelReportValue $Availability.source)); not live-verified.")
     $lines.Add("")
     $lines.Add("AA task cost is weighted cost per Intelligence Index task at publisher prices, not Copilot spend. Unknown task costs are not compared against known task costs; where no costs exist, token rates only order suggestions.")
-    $lines.Add("The first observed role signal is used. Scores within 15% of the observed leader on that same metric are a shortlist heuristic, not a task-success threshold. A missing signal lowers confidence; no role evidence yields a trial only. The incumbent has no special protection.")
+    $lines.Add("The first observed deciding signal is used. The shortlist allows a 10% relative gap from the observed leader, or 2 score points on the general-reasoning measures for Deep Reasoning and Review. These are heuristics, not task-success thresholds. Missing evidence lowers confidence; no deciding evidence yields a trial only. The incumbent has no special protection.")
     $lines.Add("A higher score on the same benchmark breaks an equal-price tie. Up to 10% more AA task cost is accepted for at least 10% higher on that same benchmark; the premium rule does not use token rates.")
     $lines.Add("The quality alternative shows the eligible leader on the first role benchmark the value pick does not already lead. It is not an overall ranking and does not override the value advice.")
     $lines.Add("")
@@ -397,6 +397,10 @@ function Get-AdvisoryTaskProfileReport {
         }
         if ($recommendation.gaps.Count) {
             $lines.Add("Confidence limits: $(Format-ModelReportValue ($recommendation.gaps -join '; ')).")
+        }
+        foreach ($gap in $recommendation.secondaryGaps) {
+            $cached = if ($gap.cached) { " (cached)" } else { "" }
+            $lines.Add("Other measured weakness: $(Format-ModelReportValue $gap.metricKey)$cached, $(Format-ModelReportNumber $gap.score) vs. eligible leader $(Format-ModelReportNumber $gap.leader). Advisory only.")
         }
         if ($null -ne $recommendation.unpricedAlternative) {
             $alternative = $recommendation.unpricedAlternative

@@ -178,7 +178,7 @@ function Invoke-TaskProfileReview {
             else { $verdicts | Where-Object { $_ -ne $currentVerdict } }
         )
         $evidence = Get-ProfileBenchmarkEvidence -Profile $profile -Configurations $candidates.configurations -Sources $resolvedSources `
-            -Aliases $aliases -Capabilities $capabilities -Policy $policy -Metrics $script:RecommendationRoles[$profile.key].signals -NowUtc $NowUtc
+            -Aliases $aliases -Capabilities $capabilities -Policy $policy -Metrics (Get-ProfileAdvisoryMetrics $profile.key) -NowUtc $NowUtc
         $evidence.diagnostics = @($candidates.diagnostics) + @($evidence.diagnostics)
         $recommendation = Get-ProfileRecommendation -Profile $profile -Evidence $evidence.records -Verdicts $recommendationVerdicts `
             -Policy $policy -Aliases $aliases -Sources $resolvedSources -NowUtc $NowUtc

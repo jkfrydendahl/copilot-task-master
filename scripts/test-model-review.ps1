@@ -83,12 +83,16 @@ try {
     $dev = ($run.results | Where-Object key -eq "default-development").recommendation
     Assert-True ($dev.candidate.configuration.model -eq "alpha" -and $dev.candidate.evidence.metricKey -eq "liveBench.instructionFollowing") `
         "Higher coding score hid a measured instruction-following weakness"
+    $quick = ($run.results | Where-Object key -eq "quick").recommendation
+    Assert-True ($quick.candidate.configuration.model -eq "beta" -and
+        $quick.secondaryGaps.metricKey -eq "liveBench.instructionFollowing") "Measured supporting weakness vetoed the pick or was not reported"
     $deep = ($run.results | Where-Object key -eq "deep-reasoning").recommendation
     Assert-True ($deep.status -eq "Provisional" -and $null -eq $deep.candidate.taskCost -and $deep.confidence -eq "Low") "Default chart cost leaked into a long-context recommendation"
     Assert-True (-not (Test-ObjectMember $run.snapshot "consensus") -and (Get-FileHash $profilesPath).Hash -eq $before.Hash) "Advisory review wrote launch or confirmation state"
     Assert-True (Test-Path (Join-Path $root "data\model-pricing-snapshot.json")) "Pricing evidence was not persisted"
     $report = Get-Content (Join-Path $root "reports\task-profile-review.md") -Raw
-    foreach ($phrase in @("Advisory only","beta / max / default","1.014","When paying more is worth it","Quality alternative:","No relative task saving claimed")) {
+    foreach ($phrase in @("Advisory only","beta / max / default","1.014","When paying more is worth it","Quality alternative:",
+        "Other measured weakness: liveBench.instructionFollowing","No relative task saving claimed")) {
         Assert-True ($report.Contains($phrase)) "Advisory report lacks $phrase"
     }
 
@@ -118,6 +122,11 @@ try {
     $tradeoffArgs.Evidence[1].metricKey = "liveBench.reasoning"
     Assert-True ((Get-ProfileRecommendation @tradeoffArgs).candidate.configuration.model -eq "alpha") `
         "The premium rule compared scores from different benchmarks"
+    $tradeoffSource.models.beta.usdPerTask = 1.20
+    $tradeoffArgs.Evidence[1].metricKey = "artificialAnalysis.intelligenceIndex"
+    $tradeoffArgs.Evidence[1].score = 57
+    Assert-True ((Get-ProfileRecommendation @tradeoffArgs).candidate.configuration.model -eq "beta") `
+        "The lower price rescued a score more than 10% behind the leader"
 
     $tradeoffArgs.Profile = @{key="deep-reasoning";context="long_context"}
     for ($i = 0; $i -lt $tradeoffArgs.Verdicts.Count; $i++) {
@@ -125,7 +134,7 @@ try {
         $row = $tradeoffArgs.Evidence[$i]
         $row.configurationId = (New-ModelConfiguration $row.model "max" "long_context").configurationId
         $row.metricKey = "liveBench.reasoning"
-        $row.score = 80 + 8 * $i
+        $row.score = 86 + 2 * $i
     }
     $tie = Get-ProfileRecommendation @tradeoffArgs
     Assert-True ($tie.candidate.configuration.model -eq "beta" -and $tie.equalPriceAlternative.configuration.model -eq "alpha" -and
@@ -137,13 +146,16 @@ try {
         model="alpha";metricKey="artificialAnalysisComponents.lcr";cached=$false;score=0.9
         configurationId=$tradeoffArgs.Evidence[0].configurationId
     }
+    $tradeoffArgs.Evidence[0].score = 80
     $quality = Get-ProfileRecommendation @tradeoffArgs
-    Assert-True ($quality.candidate.configuration.model -eq "alpha" -and
-        $quality.candidate.evidence.metricKey -eq "artificialAnalysisComponents.lcr" -and
-        $quality.qualityComparison.alternative.configuration.model -eq "beta" -and
-        $quality.qualityComparison.evidence.metricKey -eq "liveBench.reasoning" -and
-        $quality.qualityComparison.valueEvidence.score -eq 80 -and $null -eq $quality.qualityComparison.alternative.taskCost) `
-        "Leading long-document evidence or missing task cost hid the separate reasoning trade-off"
+    Assert-True ($quality.candidate.configuration.model -eq "beta" -and
+        $quality.candidate.evidence.metricKey -eq "liveBench.reasoning" -and $null -eq $quality.candidate.taskCost) `
+        "The lower-rate model escaped the reasoning band through its long-document score"
+    $tradeoffArgs.Evidence[0].metricKey = "artificialAnalysis.intelligenceIndex"
+    $fallbackReasoning = Get-ProfileRecommendation @tradeoffArgs
+    Assert-True ($fallbackReasoning.candidate.configuration.model -eq "alpha" -and
+        $fallbackReasoning.candidate.evidence.metricKey -eq "artificialAnalysis.intelligenceIndex" -and
+        $fallbackReasoning.gaps -contains "secondary role proxy") "Missing LiveBench evidence vetoed a general-reasoning fallback"
 
     $sources.artificialAnalysisTaskCosts = @{status="error";message="fixture outage"}
     $cached = Invoke-TaskProfileReview @params -Sources $sources

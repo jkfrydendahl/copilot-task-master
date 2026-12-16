@@ -8,6 +8,7 @@ $script:RecommendationRoles = @{
     }
     quick = @{
         signals=@("liveBench.coding","artificialAnalysis.intelligenceIndex")
+        supportingSignals=@("liveBench.instructionFollowing")
         premium="Better first-pass correctness on small tasks, enough to avoid rework."
     }
     "default-development" = @{
@@ -19,7 +20,8 @@ $script:RecommendationRoles = @{
         premium="More complete multi-file work or better recovery from failed checks."
     }
     "deep-reasoning" = @{
-        signals=@("artificialAnalysisComponents.lcr","liveBench.reasoning","artificialAnalysis.intelligenceIndex")
+        signals=@("liveBench.reasoning","artificialAnalysis.intelligenceIndex")
+        supportingSignals=@("artificialAnalysisComponents.lcr")
         premium="Better decisions under ambiguity or on genuinely long inputs, enough to avoid costly mistakes."
     }
     review = @{
@@ -40,6 +42,14 @@ $script:RecommendationRoles = @{
     }
 }
 
+function Get-ProfileAdvisoryMetrics {
+    param([string]$ProfileKey)
+    $role = $script:RecommendationRoles[$ProfileKey]
+    if ($null -eq $role) { throw "Missing advisory role: $ProfileKey" }
+    $role.signals
+    if ($role.ContainsKey("supportingSignals")) { $role.supportingSignals }
+}
+
 function Get-ProfileRecommendation {
     param($Profile, [object[]]$Verdicts, [object[]]$Evidence, [hashtable]$Policy,
         [hashtable]$Aliases, $Sources, [datetime]$NowUtc)
@@ -54,7 +64,8 @@ function Get-ProfileRecommendation {
         $eligible[$configuration.configurationId] = @{configuration=$configuration;verdict=$verdict}
     }
     $evidenceBySignal = @{}
-    foreach ($signal in $role.signals) {
+    $metrics = @(Get-ProfileAdvisoryMetrics $Profile.key)
+    foreach ($signal in $metrics) {
         $rows = @($Evidence | Where-Object { $_.metricKey -eq $signal -and $eligible.ContainsKey($_.configurationId) })
         if (-not $rows.Count) { continue }
         $byConfiguration = @{}
@@ -62,9 +73,12 @@ function Get-ProfileRecommendation {
             if ($group.Count -eq 1) { $byConfiguration[$group.Name] = $group.Group[0] }
         }
         if (-not $byConfiguration.Count) { continue }
+        $leader = ($byConfiguration.Values | Measure-Object -Property score -Maximum).Maximum
+        $minimum = if ($Profile.key -in @("deep-reasoning","review") -and $signal -in @(
+            "liveBench.reasoning","artificialAnalysis.intelligenceIndex")) { $leader - 2 } else { 0.90 * $leader }
         $evidenceBySignal[$signal] = @{
             rows=$byConfiguration
-            leader=($byConfiguration.Values | Measure-Object -Property score -Maximum).Maximum
+            leader=$leader; minimum=$minimum
             modelCount=@($byConfiguration.Values | ForEach-Object model | Sort-Object -Unique).Count
         }
     }
@@ -81,9 +95,8 @@ function Get-ProfileRecommendation {
                 break
             }
         }
-        # One same-metric 15% tolerance is a shortlist heuristic, not a claim about task success.
         $fit = if ($null -eq $record) { "unknown" }
-            elseif ($record.score -gt 0 -and $record.score -ge 0.85 * $comparison.leader) { "credible" }
+            elseif ($record.score -gt 0 -and $record.score -ge $comparison.minimum) { "credible" }
             else { "weaker" }
         [pscustomobject]@{
             configuration=$configuration; pricing=$verdict.pricing; evidence=$record; fit=$fit
@@ -133,6 +146,16 @@ function Get-ProfileRecommendation {
             }
         }
     }
+    $secondaryGaps = @(if ($null -ne $pick -and -not $trial) {
+        foreach ($signal in $metrics) {
+            if ($signal -eq $pick.evidence.metricKey -or -not $evidenceBySignal.ContainsKey($signal)) { continue }
+            $comparison = $evidenceBySignal[$signal]
+            $record = $comparison.rows[$pick.configuration.configurationId]
+            if ($null -ne $record -and $record.score -lt $comparison.minimum) {
+                [pscustomobject]@{ metricKey=$signal; score=$record.score; leader=$comparison.leader; cached=$record.cached }
+            }
+        }
+    })
     $gaps = @(if ($null -ne $pick) {
         if ($trial) { "no exact role evidence" }
         elseif ($pick.evidence.metricKey -ne $role.signals[0]) { "secondary role proxy" }
@@ -145,6 +168,7 @@ function Get-ProfileRecommendation {
         if ((Get-ObjectMemberValue $costSource "status") -eq "cached" -and $null -ne $pick.taskCost) { "cached AA cost" }
         if ($null -ne $pick.evidence -and $pick.evidence.cached) { "cached role evidence" }
         if (Get-ObjectMemberValue $pick.evidence "publicationAgeUnknown") { "role benchmark publication age unknown" }
+        if ($secondaryGaps.Count) { "measured weakness on other role metrics" }
         if ($Profile.context -ne "default") { "benchmark does not measure this context tier" }
     })
     $qualityComparison = $null
@@ -168,7 +192,7 @@ function Get-ProfileRecommendation {
         }
     }
     return [pscustomobject]@{
-        candidate=$pick; qualityComparison=$qualityComparison; premium=$role.premium; gaps=$gaps
+        candidate=$pick; qualityComparison=$qualityComparison; premium=$role.premium; gaps=$gaps; secondaryGaps=$secondaryGaps
         equalPriceAlternative=$equalPriceAlternative; premiumBaseline=$premiumBaseline
         unpricedAlternative=$(if ($known.Count -and $unpriced.Count) { $unpriced[0] })
         status=$(if ($null -eq $pick) { "No recommendation" } elseif ($trial) { "Trial only" } else { "Provisional" })
