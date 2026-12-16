@@ -98,7 +98,7 @@ Model choice is decided **at launch** by default — not by asking the running m
 
 Edit `task-profiles.json` to tune which model/effort/context each task class uses. The launcher discovers the **current valid model list from the CLI itself** (`copilot help config`) and warns if a profile references an unknown model, so the config can't silently go stale. To change models for a single session instead, use the in-session `/model` command.
 
-`task-profiles.json` can be updated by the monthly workflow (see below), using quality evidence for each candidate's actual configuration. All nine profiles automatically select the cheapest qualified model-effort pair within fixed hard price ceilings and preauthorized effort ranges. Context remains fixed. Family preferences are informational fallbacks, not restrictions on benchmark winners.
+The monthly workflow compares exact model and effort combinations for each profile's fixed context, within its hard price ceilings and allowed efforts. It reports advisory recommendations and never edits `task-profiles.json`.
 
 When tuning profiles, consult the [model comparison page](https://docs.github.com/en/copilot/reference/ai-models/model-comparison) rather than guessing.
 
@@ -414,10 +414,11 @@ use. Neither the score nor the cost proxy proves that benefit in Copilot.
 `scripts/export-public-evidence-pack.ps1` exports a candidate pack without
 running selection or updating launch defaults. Pass `-BaselinePath`,
 `-SourcePacketPath`, a new `-OutputPath`, and the pinned `-AsOfUtc` time. Use
-`-InputRoot` for the checkout or directory containing the eight baseline inputs
-if they differ from the current checkout. The exporter verifies their hashes
-and the source capture hashes, preserves original
-retrieval dates, and distinguishes legacy-route coverage from inactive metrics.
+`-InputRoot` for the checkout or directory containing the eight baseline inputs,
+including the historical schema-4 model policy. The live schema-5 policy is not a
+substitute. The exporter verifies input and source capture hashes, preserves
+original retrieval dates, and reports historical route coverage separately
+from inactive metrics.
 Optional `-SupplementalPacketPath` retains hash-verified Banking submissions;
 `-BankingUnitProofPath` additionally admits the compatible standard Banking
 cohort as numeric evidence. Neither adds a live recommendation route.
@@ -471,7 +472,7 @@ For isolated agent-ownership coverage on Windows PowerShell 5.1 (without the Pow
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\test-workbench-helpers.ps1 -AgentOwnershipOnly
 ```
 
-The live review needs `ARTIFICIAL_ANALYSIS_API_KEY` (configured as an action secret) for AA's API; without it the failure is reported and independently usable sources remain available. The local review writes snapshots/report and can update profiles after confirmation; it performs no Git operations. LiveBench uses `GH_TOKEN` for authenticated GitHub API release discovery; the Action already supplies its built-in token, so no additional secret is needed. Local runs without `GH_TOKEN` use public unauthenticated access with GitHub's lower rate limit. Authentication is restricted to `https://api.github.com` and redirects are rejected; other source fetches never receive this token. Fetch failures remain explicit and any reused benchmark data retains its original retrieval timestamp. The published table's HTTP `Last-Modified` is artifact-update metadata only, not the publication date of its individual scores; absent or invalid metadata is not replaced with the retrieval time.
+The live review needs `ARTIFICIAL_ANALYSIS_API_KEY` (configured as an action secret) for AA's API; without it the failure is reported and independently usable sources remain available. The local review writes snapshots and its advisory report, but does not change launch defaults or perform Git operations. LiveBench uses `GH_TOKEN` for authenticated GitHub API release discovery; the Action already supplies its built-in token, so no additional secret is needed. Local runs without `GH_TOKEN` use public unauthenticated access with GitHub's lower rate limit. Authentication is restricted to `https://api.github.com` and redirects are rejected; other source fetches never receive this token. Fetch failures remain explicit and any reused benchmark data retains its original retrieval timestamp. The published table's HTTP `Last-Modified` is artifact-update metadata only, not the publication date of its individual scores; absent or invalid metadata is not replaced with the retrieval time.
 
 ## Notes / limitations
 

@@ -3,7 +3,6 @@ $ErrorActionPreference="Stop"
 . (Join-Path $PSScriptRoot "model-policy-config.ps1")
 . (Join-Path $PSScriptRoot "model-availability.ps1")
 . (Join-Path $PSScriptRoot "model-admissibility.ps1")
-. (Join-Path $PSScriptRoot "model-aa-component-data.ps1")
 $repo=Split-Path $PSScriptRoot -Parent
 $script:Failed=0
 function Assert-True($Condition,$Message) { if (-not $Condition) { throw $Message } }
@@ -34,24 +33,6 @@ Run-Test "All profiles enforce the approved fixed hard budgets" {
             }
         }
     }
-    Assert-True ($p.selectionPolicy.profiles["agentic-implementation"].evidenceRoutes[0] -eq "artificialAnalysisCodingAgents.codingAgentIndex") "Specialized Agentic primary"
-}
-Run-Test "All profiles use explicit source-specific value bands without incumbent-relative limits" {
-    $p = Get-ModelPolicyConfig (Join-Path $repo "config\model-policy.json")
-    foreach ($key in $p.profileRequirements.Keys) {
-        $strategy = $p.selectionPolicy.profiles[$key]
-        Assert-True ($strategy.strategy -eq "value_balanced") "Missing value strategy for $key"
-        Assert-True (-not $strategy.Contains("maxAutomaticCostIncreasePercent")) "Obsolete incumbent-relative limit for $key"
-        foreach ($metric in $strategy.evidenceRoutes) {
-            $band = if ($metric -like "artificialAnalysisComponents.*") {
-                if ($key -eq "orchestrator") { 0.03 } else { 0.01 }
-            } elseif ($metric -eq "liveBench.coding" -and $key -in @("review","visual-ui")) {
-                12
-            } elseif ($metric -like "artificialAnalysisCodingAgents.*") { 0.03 } else { 3 }
-            Assert-True ($strategy.qualityBands[$metric] -eq $band) "Wrong native metric band: $key $metric"
-        }
-    }
-    Assert-True ($p.selectionPolicy.profiles["agentic-implementation"].qualityBands["artificialAnalysisCodingAgents.codingAgentIndex"] -eq 0.03) "Agent index band used the wrong scale"
 }
 Run-Test "Deep admits premium long-context pricing without relaxing Orchestrator's budget" {
     $p=Get-ModelPolicyConfig (Join-Path $repo "config\model-policy.json")
@@ -72,105 +53,6 @@ Run-Test "Deep admits premium long-context pricing without relaxing Orchestrator
     Assert-True (-not $orchestrator.admissible -and
         $orchestrator.reasonCodes -contains "pricing_input_exceeds_ceiling" -and
         $orchestrator.reasonCodes -contains "pricing_output_exceeds_ceiling") "Deep's premium allowance leaked into Orchestrator"
-}
-Run-Test "Approved qualification tolerances remain profile- and metric-specific" {
-    $p = Get-ModelPolicyConfig (Join-Path $repo "config\model-policy.json")
-    $longDocumentProfiles = @()
-    foreach ($key in $p.selectionPolicy.profiles.Keys) {
-        foreach ($dimension in $p.selectionPolicy.profiles[$key].qualification.dimensions) {
-            foreach ($metric in $dimension.evidenceRoutes) {
-                $expected = if ($metric -eq "artificialAnalysisComponents.lcr") {
-                    $longDocumentProfiles += $key
-                    0.05
-                } elseif ($key -eq "default-development" -and $metric -eq "liveBench.instructionFollowing") {
-                    4
-                } elseif ($p.evidenceMetrics[$metric].max -eq 1) { 0.03 } else { 3 }
-                Assert-True ($dimension.qualityBands[$metric] -eq $expected) "Wrong qualification tolerance: $key $metric"
-            }
-        }
-    }
-    Assert-True (($longDocumentProfiles | Sort-Object) -join "," -eq "deep-reasoning,orchestrator,review") "Long-document calibration affected the wrong profiles"
-}
-Run-Test "Invalid strategies and incomplete or nonnumeric bands fail validation" {
-    $path = Join-Path ([IO.Path]::GetTempPath()) "$([guid]::NewGuid().ToString('N')).json"
-    try {
-        foreach ($mutate in @(
-            { param($p) $p.selectionPolicy.Remove("profiles") },
-            { param($p) $p.consensusPolicy.Remove("discoveryFreshnessDays") },
-            { param($p) $p.consensusPolicy.discoveryFreshnessDays=0 },
-            { param($p) $p.consensusPolicy.discoveryFreshnessDays="7" },
-            { param($p) $p.consensusPolicy.discoveryFreshnessDays=0.5 },
-            { param($p) $p.selectionPolicy.Remove("costTieBreak") },
-            { param($p) $p.selectionPolicy.costTieBreak="newest_model_name" },
-            { param($p) $p.selectionPolicy.profiles.Remove("review") },
-            { param($p) $p.selectionPolicy.profiles.orchestrator.strategy = "cheapest" },
-            { param($p) $p.selectionPolicy.profiles.orchestrator.maxAutomaticCostIncreasePercent = 0 },
-            { param($p) $p.profileRequirements.review.costSensitive = $false },
-            { param($p) $p.selectionPolicy.profiles.review.Remove("configurationSelection") },
-            { param($p) $p.selectionPolicy.profiles["agentic-implementation"].qualityBands.Remove("artificialAnalysisCodingAgents.codingAgentIndex") },
-            { param($p) $p.selectionPolicy.profiles["agentic-implementation"].evidenceRoutes=@("unknown.coding") },
-            { param($p) $p.selectionPolicy.profiles.review.evidenceRoutes=@() },
-            { param($p) $p.selectionPolicy.profiles["agentic-implementation"].Remove("evidenceRoutes") },
-            { param($p) $p.selectionPolicy.profiles["agentic-implementation"].qualityBands["artificialAnalysis.codingIndex"]=3 },
-            { param($p) $p.selectionPolicy.profiles.review.supportingMetrics=@("unknown.metric") },
-            { param($p) $p.selectionPolicy.profiles.orchestrator.qualityBands.Remove("artificialAnalysisComponents.enterpriseOpsGym") },
-            { param($p) $p.selectionPolicy.profiles.orchestrator.qualityBands["artificialAnalysisComponents.automationBench"] = -1 },
-            { param($p) $p.selectionPolicy.profiles.orchestrator.qualityBands["artificialAnalysisComponents.automationBench"] = "0" },
-            { param($p) $p.selectionPolicy.profiles.orchestrator.qualityBands["artificialAnalysisComponents.automationBench"] = 2 },
-            { param($p) $p.selectionPolicy.profiles.review.evidenceRoutes=@("liveBench.coding","liveBench.coding") },
-            { param($p) $p.evidenceMetrics["liveBench.coding"].max=0 },
-            { param($p) $p.selectionPolicy.profiles.orchestrator.qualityBands["liveBench.typo"] = 3 },
-            { param($p) $p.selectionPolicy.profiles.review.Remove("qualification") },
-            { param($p) $p.selectionPolicy.profiles.review.qualification.minimumModels = 1 },
-            { param($p) $p.selectionPolicy.profiles.review.qualification.minimumModels = "2" },
-            { param($p) $p.selectionPolicy.profiles.review.qualification.dimensions = $null },
-            { param($p) $p.selectionPolicy.profiles.review.qualification.dimensions[0].key = "primary" },
-            { param($p) $p.selectionPolicy.profiles.review.qualification.dimensions[1].key = "reasoning" },
-            { param($p) $p.selectionPolicy.profiles.review.qualification.dimensions[0].evidenceRoutes = @("unknown.metric") },
-            { param($p) $p.selectionPolicy.profiles.review.qualification.dimensions[0].evidenceRoutes = @("liveBench.coding") },
-            { param($p) $p.selectionPolicy.profiles.review.qualification.dimensions[0].qualityBands.Remove("liveBench.reasoning") },
-            { param($p) $p.selectionPolicy.profiles.review.qualification.dimensions[1].qualityBands["artificialAnalysisComponents.lcr"] = 3 },
-            { param($p) $p.selectionPolicy.profiles.review.qualification.dimensions[1].qualityBands["artificialAnalysisComponents.lcr"] = -1 },
-            { param($p) $p.selectionPolicy.profiles.review.qualification.dimensions[1].qualityBands["unknown.metric"] = 0 },
-            { param($p) $p.selectionPolicy.profiles.review.supportingMetrics = @("artificialAnalysisComponents.lcr") },
-            { param($p) $p.selectionPolicy.profiles["typo"] = @{strategy="quality_first"} },
-            { param($p) $p.selectionPolicy.measuredCost = "enabled" },
-            { param($p) $p.selectionPolicy.measuredCost.Remove("enabled") },
-            { param($p) $p.selectionPolicy.measuredCost.enabled = "true" },
-            { param($p) $p.selectionPolicy.measuredCost.workload = " " },
-            { param($p) $p.selectionPolicy.measuredCost.workload = 1 },
-            { param($p) $p.selectionPolicy.measuredCost.Remove("workload") },
-            { param($p) $p.selectionPolicy.measuredCost.missingUsagePolicy = "drop_candidate" },
-            { param($p) $p.selectionPolicy.measuredCost.Remove("missingUsagePolicy") },
-            { param($p) $p.selectionPolicy.measuredCost.description = " " },
-            { param($p) $p.selectionPolicy.measuredCost.Remove("description") }
-        )) {
-            $p = Get-ModelPolicyConfig (Join-Path $repo "config\model-policy.json")
-            & $mutate $p
-            $p | ConvertTo-Json -Depth 15 | Set-Content -LiteralPath $path
-            $threw = $false
-            try { Get-ModelPolicyConfig $path | Out-Null } catch { $threw = $true }
-            Assert-True $threw "Invalid selection policy accepted"
-        }
-    } finally {
-        if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path }
-    }
-}
-Run-Test "Measured cost ranking is approved, profile-wide fallback, pinned to the parser workload and optional" {
-    $path = Join-Path ([IO.Path]::GetTempPath()) "$([guid]::NewGuid().ToString('N')).json"
-    try {
-        $p = Get-ModelPolicyConfig (Join-Path $repo "config\model-policy.json")
-        $measured = $p.selectionPolicy.measuredCost
-        Assert-True ($measured.enabled -eq $true -and $measured.missingUsagePolicy -eq "profile_fallback") "Approved missing-usage policy changed"
-        Assert-True ($measured.workload -eq $script:AAUsageWorkload.id) "Policy workload id diverged from the parser's pinned workload"
-        Assert-True ($measured.description -match "not predicted Copilot task spend" -and $measured.description -match "entire profile") "Proxy and fallback caveats missing from the policy"
-        Assert-True ($p.selectionPolicy.referenceInputTokens -eq 1000000 -and $p.selectionPolicy.referenceOutputTokens -eq 100000) "Fixed fallback basket changed"
-        $p.selectionPolicy.Remove("measuredCost")
-        $p | ConvertTo-Json -Depth 15 | Set-Content -LiteralPath $path
-        Assert-True ($null -eq (Get-ModelPolicyConfig $path).selectionPolicy["measuredCost"]) "A policy without measuredCost must remain valid (fixed basket only)"
-    } finally {
-        if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path }
-    }
 }
 Run-Test "Legacy schema and malformed current capabilities fail loudly" {
     $path = Join-Path ([IO.Path]::GetTempPath()) "$([guid]::NewGuid().ToString('N')).json"
@@ -200,26 +82,34 @@ Run-Test "Capabilities contain no prices and preserve launcher effort semantics"
         Assert-True (-not $r.ContainsKey("pricing")) "Prices still embedded"
         if ($r.vision) {Assert-True ([bool]$r.visionSource) "Vision guessed"}
     }
-    Run-Test "Policy schema v4 validates values beyond the version field" {
-        $path=Join-Path ([System.IO.Path]::GetTempPath()) "$([guid]::NewGuid().ToString('N')).json"
-        try {
-            foreach ($mutate in @(
-                {param($p) $p.profileRequirements.quick.inputCeilingPerMillion=-1},
-                {param($p) $p.profileRequirements.Remove("review")},
-                {param($p) $p.Remove("profileRequirements")},
-                {param($p) $p.consensusPolicy.pricingFreshnessDays=0},
-                {param($p) $p.evidenceMetrics["liveBench.coding"].source="unknown"},
-                {param($p) $p.profileRequirements.review.costSensitive="false"}
-            )) {
-                $p=Get-ModelPolicyConfig (Join-Path $repo "config\model-policy.json")
-                &$mutate $p
-                $p | ConvertTo-Json -Depth 15 | Set-Content -LiteralPath $path
-                $threw=$false
-                try { Get-ModelPolicyConfig $path | Out-Null } catch { $threw=$true; Assert-True ($_ -notmatch "schemaVersion") "Only schema was tested" }
-                Assert-True $threw "Accepted invalid v4 policy"
-            }
-        } finally { if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path } }
-    }
+}
+Run-Test "Live policy rejects invalid freshness, budgets, evidence ranges and effort bounds" {
+    $path=Join-Path ([System.IO.Path]::GetTempPath()) "$([guid]::NewGuid().ToString('N')).json"
+    try {
+        foreach ($mutate in @(
+            {param($p) $p.consensusPolicy.Remove("discoveryFreshnessDays")},
+            {param($p) $p.consensusPolicy.discoveryFreshnessDays=0.5},
+            {param($p) $p.profileRequirements.quick.inputCeilingPerMillion=-1},
+            {param($p) $p.profileRequirements.Remove("review")},
+            {param($p) $p.Remove("profileRequirements")},
+            {param($p) $p.consensusPolicy.pricingFreshnessDays=0},
+            {param($p) $p.evidenceMetrics["liveBench.coding"].source="unknown"},
+            {param($p) $p.evidenceMetrics["liveBench.coding"].max=0},
+            {param($p) $p.profileRequirements.review.costSensitive=$false},
+            {param($p) $p.profileRequirements.review.Remove("allowedEfforts")},
+            {param($p) $p.profileRequirements.review.allowedEfforts=@()},
+            {param($p) $p.profileRequirements.review.allowedEfforts="high"},
+            {param($p) $p.profileRequirements.review.allowedEfforts=@("high","high")},
+            {param($p) $p.profileRequirements.review.allowedEfforts=@("high","typo")}
+        )) {
+            $p=Get-ModelPolicyConfig (Join-Path $repo "config\model-policy.json")
+            &$mutate $p
+            $p | ConvertTo-Json -Depth 15 | Set-Content -LiteralPath $path
+            $threw=$false
+            try { Get-ModelPolicyConfig $path | Out-Null } catch { $threw=$true; Assert-True ($_ -notmatch "schemaVersion") "Only schema was tested" }
+            Assert-True $threw "Accepted invalid live policy"
+        }
+    } finally { if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path } }
 }
 Run-Test "Verified CLI discovery and unverified fallback remain distinct" {
     $v=Get-ModelAvailability -CliProbe {@("gpt-6-astra","grok-4.6")} -GhProbe {@()} -Denylist @("grok-4.6")
@@ -280,72 +170,6 @@ Run-Test "Published and runtime-verified vision admit the configured Visual/UI v
         Assert-True ($verdict.admissible -and $verdict.warningCodes.Count -eq 0) "Verified vision or approved Visual/UI budget rejected Sol: $($observation.source)"
     }
 }
-Run-Test "Every profile permits evidence-backed selection across all native efforts" {
-    $p=Get-ModelPolicyConfig (Join-Path $repo "config\model-policy.json")
-    Assert-True ($p.selectionPolicy.version -eq 21 -and $p.schemaVersion -eq 4) "Selection policy not versioned"
-    Assert-True ($p.consensusPolicy.discoveryFreshnessDays -eq 7) "Local discovery validity changed"
-    Assert-True ($p.selectionPolicy.costTieBreak -eq "newest_verified_release") "Recency tie policy missing"
-    foreach ($key in @("orchestrator","default-development")) {
-        $dimension=@($p.selectionPolicy.profiles[$key].qualification.dimensions | Where-Object key -eq "instruction-following")[0]
-        Assert-True ($dimension.evidenceRoutes[0] -eq "liveBench.instructionFollowing") "Coverage correction missing: $key"
-    }
-    foreach ($metric in $p.selectionPolicy.profiles.orchestrator.qualityBands.Keys) {
-        Assert-True ($p.selectionPolicy.profiles.orchestrator.qualityBands[$metric] -eq 0.03) "Orchestrator workflow band"
-        Assert-True ($p.selectionPolicy.profiles.mechanical.qualityBands[$metric] -eq 0.01) "Mechanical workflow band"
-    }
-    Run-Test "All nine deciding routes match the approved role contracts" {
-        $p=Get-ModelPolicyConfig (Join-Path $repo "config\model-policy.json")
-        $routes=@{
-            quick="liveBench.coding,artificialAnalysis.intelligenceIndex"
-            "default-development"="liveBench.coding,artificialAnalysis.intelligenceIndex"
-            "agentic-implementation"="artificialAnalysisCodingAgents.codingAgentIndex,liveBench.agenticCoding"
-            "deep-reasoning"="artificialAnalysis.intelligenceIndex,liveBench.reasoning"
-            review="liveBench.coding,artificialAnalysis.intelligenceIndex"
-            "visual-ui"="liveBench.coding,artificialAnalysis.intelligenceIndex"
-            mechanical="artificialAnalysisComponents.automationBench,artificialAnalysisComponents.enterpriseOpsGym"
-            orchestrator="artificialAnalysisComponents.automationBench,artificialAnalysisComponents.enterpriseOpsGym"
-            triage="artificialAnalysis.intelligenceIndex,liveBench.reasoning"
-        }
-        foreach($key in $routes.Keys) {
-            $contract=$p.selectionPolicy.profiles[$key]
-            Assert-True (($contract.evidenceRoutes -join ",") -eq $routes[$key]) "Wrong deciding route: $key"
-            Assert-True ($contract.supportingMetrics -is [array] -and $contract.qualification.minimumModels -eq 2) "Missing role contract: $key"
-        }
-    }
-    foreach ($key in $p.selectionPolicy.profiles.Keys) {
-        $selection=$p.selectionPolicy.profiles[$key].configurationSelection
-        Assert-True ($selection.mode -eq "bounded_effort" -and $selection.effortChangePolicy -eq "automatic") "Missing automatic authorization: $key"
-        Assert-True (($selection.allowedEfforts -join ",") -eq "none,minimal,low,medium,high,xhigh,max") "Profile-specific effort restriction remains: $key"
-    }
-    $orchestrator = Get-Content (Join-Path $repo "task-profiles.json") -Raw | ConvertFrom-Json | Where-Object key -eq "orchestrator"
-    Assert-True ($orchestrator.effort -in $p.selectionPolicy.profiles.orchestrator.configurationSelection.allowedEfforts) "Launcher default is outside the authorized Orchestrator range"
-    Assert-True (($p.selectionPolicy.profiles.orchestrator.evidenceRoutes -join ",") -eq
-        "artificialAnalysisComponents.automationBench,artificialAnalysisComponents.enterpriseOpsGym") "Orchestrator workflow routes"
-}
-Run-Test "Invalid or obsolete effort policies fail rather than silently changing authorization" {
-    $path=Join-Path ([IO.Path]::GetTempPath()) "$([guid]::NewGuid().ToString('N')).json"
-    try {
-        foreach ($mutate in @(
-            {param($s) $s.mode="maximum"},
-            {param($s) $s.effortChangePolicy="manual"},
-            {param($s) $s.Remove("effortChangePolicy")},
-            {param($s) $s.allowedEfforts=@()},
-            {param($s) $s.allowedEfforts="high"},
-            {param($s) $s.allowedEfforts=@("high","high")},
-            {param($s) $s.allowedEfforts=@("high","typo")},
-            {param($s) $s.allowedEfforts=@("")}
-        )) {
-            $p=Get-ModelPolicyConfig (Join-Path $repo "config\model-policy.json")
-            $s=@{mode="bounded_effort";effortChangePolicy="automatic";allowedEfforts=@("high","xhigh","max")}
-            & $mutate $s
-            $p.selectionPolicy.profiles["agentic-implementation"].configurationSelection=$s
-            $p | ConvertTo-Json -Depth 15 | Set-Content -LiteralPath $path
-            $threw=$false
-            try { Get-ModelPolicyConfig $path | Out-Null } catch { $threw=$true }
-            Assert-True $threw "Invalid effort policy accepted"
-        }
-    } finally { if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path } }
-}
 Run-Test "Configuration candidates use supported efforts without role-specific restrictions" {
     . (Join-Path $PSScriptRoot "model-configuration.ps1")
     $p=Get-ModelPolicyConfig (Join-Path $repo "config\model-policy.json")
@@ -365,16 +189,16 @@ Run-Test "Configuration candidates use supported efforts without role-specific r
     $review=Get-ProfileModelConfigurations -Profile $profile -Models @("one","two","native") -Capabilities $caps -Policy $p
     Assert-True ($review.configurations.Count -eq 7 -and @($review.configurations | Where-Object effort -eq "max").Count -eq 1) "Review still restricts supported efforts"
     $caps.all=@{effortMode="supported";supportedEfforts=@("none","minimal","low","medium","high","xhigh","max")}
-    foreach ($key in $p.selectionPolicy.profiles.Keys) {
+    foreach ($key in $p.profileRequirements.Keys) {
         $profile.key=$key
-        $range=$p.selectionPolicy.profiles[$key].configurationSelection.allowedEfforts
+        $range=$p.profileRequirements[$key].allowedEfforts
         $expanded=Get-ProfileModelConfigurations -Profile $profile -Models @("all","native") -Capabilities $caps -Policy $p
         Assert-True ($expanded.configurations.Count -eq $range.Count+1) "Incorrect candidate count: $key"
         Assert-True (@($expanded.configurations | Where-Object {$_.effort -ne "none" -and $_.effort -notin $range}).Count -eq 0) "Unauthorized effort: $key"
         $controlledNone=@($expanded.configurations | Where-Object { $_.model -eq "all" -and $_.effort -eq "none" })
         Assert-True ($controlledNone.Count -eq 1) "Explicit supported none setting omitted: $key"
     }
-    $p.selectionPolicy.profiles.review.configurationSelection.allowedEfforts=@("high")
+    $p.profileRequirements.review.allowedEfforts=@("high")
     $profile.key="review"
     $bounded=Get-ProfileModelConfigurations -Profile $profile -Models @("one","two","native") -Capabilities $caps -Policy $p
     Assert-True ($bounded.configurations.Count -eq 3 -and @($bounded.configurations | Where-Object effort -notin @("high","none")).Count -eq 0) "Explicit bounded policy compatibility lost"

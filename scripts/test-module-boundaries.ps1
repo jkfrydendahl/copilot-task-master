@@ -23,7 +23,7 @@ Run-Test "Policy and shared data load without benchmark provider dependencies" {
     . (Join-Path $PSScriptRoot "model-configuration.ps1")
 
     $policy = Get-ModelPolicyConfig (Join-Path $PSScriptRoot "..\config\model-policy.json")
-    Assert-True ($policy.schemaVersion -eq 4) "Policy failed to load"
+    Assert-True ($policy.schemaVersion -eq 5) "Policy failed to load"
     Assert-True ([bool](Get-Command Get-ProfileModelConfigurations)) "Configuration helper did not load"
     Assert-True (-not (Get-Command Get-LiveBenchData -ErrorAction SilentlyContinue)) "Policy imported LiveBench"
     Assert-True (-not (Get-Command Get-ArtificialAnalysisIntelligenceIndexData -ErrorAction SilentlyContinue)) "Policy imported AA"
@@ -68,12 +68,4 @@ Run-Test "Component normalization and offline coverage load without acquisition 
     Assert-True ([bool](Get-Command Get-ModelReleaseEvidence)) "Pure release metadata helper missing"
 }
 
-Run-Test "Consumption matching loads as a pure helper without acquisition or review" {
-    . (Join-Path $PSScriptRoot "model-usage-evidence.ps1")
-    Assert-True ([bool](Get-Command Get-ProfileUsageEvidence) -and [bool](Get-Command Get-MeasuredCostPolicy)) "Usage evidence helpers missing"
-    foreach ($name in @("Get-AAComponentData","ConvertFrom-AAComponentPage","Get-ProfileBenchmarkEvidence",
-        "Get-ProfileRecommendation","Invoke-TaskProfileReview")) {
-        Assert-True (-not (Get-Command $name -ErrorAction SilentlyContinue)) "Usage evidence imported $name"
-    }
-}
 if ($script:Failed) { exit 1 }

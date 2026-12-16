@@ -32,7 +32,7 @@ function Assert-ActionFailure([scriptblock]$Action, [string]$Message) {
 
 try {
     $row=@{slug="gpt-6-1-sol-high";name="GPT-6.1 Sol (high)";effort="high";release=@{slug="gpt-6-1-sol"};
-        lcr=0.8;automationBenchPartialScore=0.6;intelligenceIndexEvaluations=@(@{slug="frontiercode-2-0";score=0.5})}
+        lcr=0.8;ifbench=0.7;automationBenchPartialScore=0.6;intelligenceIndexEvaluations=@(@{slug="frontiercode-2-0";score=0.5})}
     $json="x:" + (@{models=@($row)} | ConvertTo-Json -Depth 20 -Compress)
     $html='<script>self.__next_f.push([1,' + (ConvertTo-Json -InputObject $json -Compress) + '])</script>'
     $capturePath=Join-Path $root "aa.txt"
@@ -57,8 +57,24 @@ try {
     $frozenProfiles = Join-Path $inputRoot "task-profiles.json"
     $frozenPolicy = Join-Path $inputRoot "config\model-policy.json"
     $capabilities=ConvertFrom-JsonAsHashtableCompat (Get-Content -LiteralPath (Join-Path $inputRoot "config\model-capabilities.json") -Raw)
-    $policy=ConvertFrom-JsonAsHashtableCompat (Get-Content -LiteralPath $frozenPolicy -Raw)
-    $policy.selectionPolicy.version++
+    $livePolicy=ConvertFrom-JsonAsHashtableCompat (Get-Content -LiteralPath $frozenPolicy -Raw)
+    $policy=@{schemaVersion=4;consensusPolicy=$livePolicy.consensusPolicy;evidenceMetrics=$livePolicy.evidenceMetrics;
+        selectionPolicy=@{version=21;profiles=@{}}}
+    $policy.evidenceMetrics["artificialAnalysisComponents.ifbench"]=@{
+        source="artificialAnalysisComponents";metric="ifbench";min=0;max=1;label="IFBench"
+        scale="accuracy fraction";lineage=@("ifbench-aa");limitation="Single-turn instruction following."
+    }
+    foreach ($key in $livePolicy.profileRequirements.Keys) {
+        $policy.selectionPolicy.profiles[$key]=@{
+            evidenceRoutes=@("artificialAnalysisComponents.lcr")
+            qualification=@{dimensions=@()}
+            supportingMetrics=@()
+        }
+    }
+    $policy.selectionPolicy.profiles.orchestrator.qualification.dimensions=@(
+        @{key="workflow";evidenceRoutes=@("artificialAnalysisComponents.automationBench")}
+    )
+    $policy.selectionPolicy.profiles.orchestrator.supportingMetrics=@("artificialAnalysisComponents.ifbench")
     Write-ModelJsonAtomic $frozenPolicy $policy
     $taskProfiles=ConvertFrom-JsonAsHashtableCompat (Get-Content -LiteralPath $frozenProfiles -Raw)
     $baseline=@{
@@ -69,8 +85,12 @@ try {
         profiles=@(foreach($profile in $taskProfiles) {
             $configuration=New-ModelConfiguration -Model $profile.model -Effort $profile.effort -Context $profile.context `
                 -CapabilityRecord $capabilities.models[$profile.model]
+            $eligible = @($configuration)
+            if ($profile.key -eq "orchestrator") {
+                $eligible += New-ModelConfiguration -Model "gpt-6.1-sol" -Effort high -Context default
+            }
             @{profile=$profile.key;context=$profile.context;incumbent=$configuration;
-                eligibleConfigurations=@($configuration)}
+                eligibleConfigurations=$eligible}
         })
     }
     Write-ModelJsonAtomic $baselinePath $baseline
@@ -82,6 +102,13 @@ try {
     $pack=ConvertFrom-JsonAsHashtableCompat (Get-Content -LiteralPath $outputPath -Raw)
     Assert-True ($pack.profiles.Count -eq 9 -and $pack.status -eq "candidate_not_accepted") "Incorrect pack shape or claimed acceptance"
     Assert-True ($pack.selectionPolicyVersion -eq $policy.selectionPolicy.version) "Exporter used the live policy instead of the frozen policy"
+    $orchestrator=@($pack.profiles | Where-Object profile -eq "orchestrator")[0]
+    Assert-True (($orchestrator.existingRouteCoverage.dimension -join ",") -eq "primary,workflow" -and
+        $orchestrator.existingRouteCoverage[0].diagnostics -match "artificialAnalysisComponents.lcr: insufficient_comparison_models" -and
+        ($orchestrator.records | Where-Object metric -eq automationBench).evidenceRole -eq "qualification") `
+        "Historical policy routes or dimensions were not used"
+    Assert-True (($orchestrator.records | Where-Object metric -eq ifbench).evidenceRole -eq "supporting") `
+        "Historical-only metric was not loaded from the pinned policy"
     Assert-True (-not $pack.acceptance.targetsMet -and $pack.acceptance.additionalIndependentLineages -eq 0) "AA components claimed independent evidence"
     Assert-True ($pack.sources.artificialAnalysisComponents.fetchedAtUtc -eq $capturedAt -and
         $null -eq $pack.sources.artificialAnalysisComponents.sourceDate) "Offline parsing invented fresh retrieval/publication"

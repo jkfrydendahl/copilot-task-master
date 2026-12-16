@@ -29,28 +29,6 @@ function Invoke-TextFetch {
     }
 }
 
-function Invoke-JsonFetch {
-    param(
-        [Parameter(Mandatory = $true)][string]$Url,
-        [int]$TimeoutSec = 30
-    )
-
-    try {
-        $response = Invoke-RestMethod -Uri $Url -TimeoutSec $TimeoutSec -Headers @{ "User-Agent" = "copilot-task-master-model-ranking" }
-        return [pscustomobject]@{
-            status = "ok"
-            value = $response
-            error = $null
-        }
-    } catch {
-        return [pscustomobject]@{
-            status = "error"
-            value = $null
-            error = $_.Exception.Message
-        }
-    }
-}
-
 function ConvertTo-HashtableDeep {
     param($Value)
     if ($null -eq $Value) { return $null }
