@@ -75,12 +75,17 @@ function Format-ModelReportNumber {
 
 function Get-AdvisoryTaskProfileReport {
     param($Results, $Pricing, $Sources, $SourceDiagnostics, $Availability, [datetime]$NowUtc,
-        $Onboarding, [object[]]$NeedsAttention)
+        $Onboarding, [object[]]$NeedsAttention, [switch]$UpdateProfiles)
 
     $lines = [System.Collections.Generic.List[string]]::new()
     $lines.Add("# Monthly task profile review ($($NowUtc.ToString('yyyy-MM-dd')))")
     $lines.Add("")
-    $lines.Add("Advisory only; launch defaults are never changed. Availability: **$($Availability.verified)** ($(Format-ModelReportValue $Availability.source)); not live-verified.")
+    if ($UpdateProfiles) {
+        $lines.Add("Eligible confirmed or forced model/effort changes are written to ``task-profiles.json`` for review. Context tiers stay fixed. Merge a pending observation into the workflow base branch before running again to confirm it.")
+    } else {
+        $lines.Add("Advisory only; this run does not change launch defaults.")
+    }
+    $lines.Add("Availability: **$($Availability.verified)** ($(Format-ModelReportValue $Availability.source)); not live-verified.")
     $lines.Add("")
     $lines.Add("AA task cost is weighted cost per Intelligence Index task at publisher prices, not Copilot spend. When no shortlisted configuration has a comparable task cost, the report shows benchmark leaders instead of picking a value winner by token rate.")
     $lines.Add("The first observed deciding signal is used. The shortlist allows a 10% relative gap from the observed leader, or 2 score points on the general-reasoning measures for Deep Reasoning and Review. These are heuristics, not task-success thresholds. Missing evidence lowers confidence; no deciding evidence yields a trial only. The incumbent has no special protection.")
@@ -104,6 +109,17 @@ function Get-AdvisoryTaskProfileReport {
         $record = Get-ObjectMemberValue $recommendation.candidate "evidence"
         $lines.Add("")
         $lines.Add("### $($result.key)")
+        if ($UpdateProfiles) {
+            $update = $result.profileUpdate
+            $label = switch ($update.status) {
+                "confirmed" { "Confirmed update proposed" }
+                "forced" { "Forced update proposed" }
+                "pending" { "Confirmation pending" }
+                "unchanged" { "Unchanged" }
+                "report-only" { "Report only" }
+            }
+            $lines.Add("**${label}:** $($update.reason)")
+        }
         if ($null -ne $record) {
             $lines.Add("Evidence: **$(Format-ModelReportValue $record.metricKey) $(Format-ModelReportNumber $record.score)** ($($recommendation.candidate.comparisonModels) comparable models). $(Format-ModelReportValue $record.limitation)")
         }

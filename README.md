@@ -98,7 +98,7 @@ Model choice is decided **at launch** by default — not by asking the running m
 
 Edit `task-profiles.json` to tune which model/effort/context each task class uses. The launcher discovers the **current valid model list from the CLI itself** (`copilot help config`) and warns if a profile references an unknown model, so the config can't silently go stale. To change models for a single session instead, use the in-session `/model` command.
 
-The monthly workflow compares exact model and effort combinations for each profile's fixed context, within its hard price ceilings and allowed efforts. It reports advisory recommendations and never edits `task-profiles.json`.
+The monthly workflow compares exact model and effort combinations for each profile's fixed context, within its hard price ceilings and allowed efforts. It reports recommendations and proposes qualified changes to `task-profiles.json` in its review PR.
 
 When tuning profiles, consult the [model comparison page](https://docs.github.com/en/copilot/reference/ai-models/model-comparison) rather than guessing.
 
@@ -304,12 +304,15 @@ An effectively retired current model is flagged for **urgent manual replacement*
 The [workflow](.github/workflows/monthly-task-profile-review.yml) runs the tests, consumes the committed local snapshot, refreshes GitHub prices, and evaluates configuration-matched benchmarks. It then reruns the complete offline suite against the generated catalogs and reports **before** publishing a PR. It never runs account discovery, refreshes the input snapshot, or runs the live orchestration evaluation. It opens/updates the review PR with:
 
 - `reports/task-profile-review.md`: current and recommended configurations, task costs, confidence, exclusions and reasons to pay more.
-- `data/model-ranking-snapshot.json`: independent source observations, including published AA task costs.
+- `data/model-ranking-snapshot.json`: independent source observations, including published AA task costs, and pending profile confirmations.
+- `task-profiles.json`: model and effort changes for confirmed or manually forced recommendations, when any qualify. Context tiers do not change.
 - `data/model-pricing-snapshot.json`: independently verified rates and timestamps.
 - `data/model-onboarding-snapshot.json`: runtime metadata, discovered candidates, catalog changes and unresolved identities.
 - The capability, benchmark-alias and pricing-alias catalogs: verified onboarding additions and capability refreshes.
 
-The review is advisory. It does not include `task-profiles.json`, write launch defaults, or use confirmation state or a force option. Change the launch configuration separately and explicitly.
+The monthly review proposes launch-default changes in its PR; it does not push them directly to `main` or merge the PR. A change normally needs two distinct, fresh benchmark observations recommending the same exact configuration against the same current default and policy. The first is recorded in the review snapshot; merge that PR before a later run can use it. Re-fetching the same deciding score and benchmark revision, or reusing cached benchmark evidence or task costs, does not confirm a change. Pending observations expire after `consensusPolicy.staleAfterDays`.
+
+On a manual run, enable **`force_benchmark_consensus`** to skip only the second observation. The recommendation still needs fresh deciding evidence, comparable AA task cost, and all existing discovery and eligibility checks. Trials, close calls, quality-only results, and replacements for retired defaults remain report-only.
 
 ### Automatic model onboarding
 
@@ -472,7 +475,7 @@ For isolated agent-ownership coverage on Windows PowerShell 5.1 (without the Pow
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\test-workbench-helpers.ps1 -AgentOwnershipOnly
 ```
 
-The live review needs `ARTIFICIAL_ANALYSIS_API_KEY` (configured as an action secret) for AA's API; without it the failure is reported and independently usable sources remain available. The local review writes snapshots and its advisory report, but does not change launch defaults or perform Git operations. LiveBench uses `GH_TOKEN` for authenticated GitHub API release discovery; the Action already supplies its built-in token, so no additional secret is needed. Local runs without `GH_TOKEN` use public unauthenticated access with GitHub's lower rate limit. Authentication is restricted to `https://api.github.com` and redirects are rejected; other source fetches never receive this token. Fetch failures remain explicit and any reused benchmark data retains its original retrieval timestamp. The published table's HTTP `Last-Modified` is artifact-update metadata only, not the publication date of its individual scores; absent or invalid metadata is not replaced with the retrieval time.
+The live review needs `ARTIFICIAL_ANALYSIS_API_KEY` (configured as an action secret) for AA's API; without it the failure is reported and independently usable sources remain available. The local review writes snapshots and its advisory report by default. To also write eligible profile updates locally, pass `-UpdateProfiles` (requires fresh local discovery); add `-ForceProfileUpdate` to skip the second observation. The script performs no Git operations. LiveBench uses `GH_TOKEN` for authenticated GitHub API release discovery; the Action already supplies its built-in token, so no additional secret is needed. Local runs without `GH_TOKEN` use public unauthenticated access with GitHub's lower rate limit. Authentication is restricted to `https://api.github.com` and redirects are rejected; other source fetches never receive this token. Fetch failures remain explicit and any reused benchmark data retains its original retrieval timestamp. The published table's HTTP `Last-Modified` is artifact-update metadata only, not the publication date of its individual scores; absent or invalid metadata is not replaced with the retrieval time.
 
 ## Notes / limitations
 

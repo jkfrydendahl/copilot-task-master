@@ -180,7 +180,7 @@ function Write-ModelJsonAtomic {
         New-Item -ItemType Directory -Path $directory -Force | Out-Null
     }
     $tempPath = Join-Path $directory ("{0}.tmp" -f [Guid]::NewGuid().ToString("N"))
-    $json = $SnapshotObject | ConvertTo-Json -Depth 20
+    $json = ConvertTo-Json -InputObject $SnapshotObject -Depth 20
     try {
         Set-Content -LiteralPath $tempPath -Value $json -Encoding UTF8 -ErrorAction Stop
         if ($NoClobber) {
