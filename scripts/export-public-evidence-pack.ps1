@@ -4,22 +4,36 @@ param(
     [Parameter(Mandatory)][string]$OutputPath,
     [datetime]$AsOfUtc = [datetime]::UtcNow,
     [string]$SupplementalPacketPath,
-    [string]$BankingUnitProofPath
+    [string]$BankingUnitProofPath,
+    [string]$InputRoot = (Split-Path $PSScriptRoot -Parent)
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "model-policy-config.ps1")
 . (Join-Path $PSScriptRoot "model-benchmark-evidence.ps1")
+. (Join-Path $PSScriptRoot "model-role-evidence.ps1")
 . (Join-Path $PSScriptRoot "model-aa-components.ps1")
 . (Join-Path $PSScriptRoot "model-tau-banking-data.ps1")
 
-$repoRoot = Split-Path $PSScriptRoot -Parent
 $baseline = Read-ModelConfig $BaselinePath 1
 $packet = Read-ModelConfig $SourcePacketPath 1
-$policy = Get-ModelPolicyConfig (Join-Path $repoRoot "config\model-policy.json")
-$aliases = Read-ModelConfig (Join-Path $repoRoot "config\model-ranking-aliases.json") 2
-$capabilities = Read-ModelConfig (Join-Path $repoRoot "config\model-capabilities.json") 2
+$inputPaths = @(
+    "task-profiles.json", "config\model-policy.json", "config\model-capabilities.json",
+    "config\model-ranking-aliases.json", "config\model-pricing-aliases.json",
+    "data\model-discovery-snapshot.json", "data\model-pricing-snapshot.json", "data\model-ranking-snapshot.json"
+)
+if ($baseline.inputs.Count -ne $inputPaths.Count) { throw "Baseline requires eight input fingerprints." }
+foreach ($relativePath in $inputPaths) {
+    $expected = @($baseline.inputs | Where-Object path -CEQ $relativePath)
+    $hash = (Get-FileHash -LiteralPath (Join-Path $InputRoot $relativePath) -Algorithm SHA256).Hash
+    if ($expected.Count -ne 1 -or $hash -ine $expected[0].sha256) {
+        throw "Baseline input differs: $relativePath"
+    }
+}
+$policy = Get-ModelPolicyConfig (Join-Path $InputRoot "config\model-policy.json")
+$aliases = Read-ModelConfig (Join-Path $InputRoot "config\model-ranking-aliases.json") 2
+$capabilities = Read-ModelConfig (Join-Path $InputRoot "config\model-capabilities.json") 2
 $sources = Get-ObjectMemberValue $packet "resolvedSources"
 if ($sources -isnot [System.Collections.IDictionary]) { throw "Source packet requires resolvedSources." }
 if ($baseline.policyVersion -ne $policy.selectionPolicy.version -or
@@ -31,19 +45,6 @@ if ($baseline.policyVersion -ne $policy.selectionPolicy.version -or
 if ((Get-ObjectMemberValue $baseline "discoveryStatus") -ne "valid" -or
     -not (Test-ModelDataFresh $baseline.discoveryObservedAtUtc $policy.consensusPolicy.discoveryFreshnessDays $AsOfUtc)) {
     throw "Baseline discovery is stale or invalid; frozen eligibility cannot be presented as current."
-}
-$inputPaths = @(
-    "task-profiles.json", "config\model-policy.json", "config\model-capabilities.json",
-    "config\model-ranking-aliases.json", "config\model-pricing-aliases.json",
-    "data\model-discovery-snapshot.json", "data\model-pricing-snapshot.json", "data\model-ranking-snapshot.json"
-)
-if ($baseline.inputs.Count -ne $inputPaths.Count) { throw "Baseline requires eight input fingerprints." }
-foreach ($relativePath in $inputPaths) {
-    $expected = @($baseline.inputs | Where-Object path -CEQ $relativePath)
-    $hash = (Get-FileHash -LiteralPath (Join-Path $repoRoot $relativePath) -Algorithm SHA256).Hash
-    if ($expected.Count -ne 1 -or $hash -ine $expected[0].sha256) {
-        throw "Baseline input differs: $relativePath"
-    }
 }
 if (Test-Path -LiteralPath $OutputPath) { throw "Refusing to overwrite an existing evidence pack: $OutputPath" }
 
@@ -239,7 +240,7 @@ $additionalIndependent = @($additionalCohorts | Where-Object {
 }).Count
 foreach ($relativePath in $inputPaths) {
     $expected = @($baseline.inputs | Where-Object path -CEQ $relativePath)[0]
-    if ((Get-FileHash -LiteralPath (Join-Path $repoRoot $relativePath) -Algorithm SHA256).Hash -ine $expected.sha256) {
+    if ((Get-FileHash -LiteralPath (Join-Path $InputRoot $relativePath) -Algorithm SHA256).Hash -ine $expected.sha256) {
         throw "Input changed during export: $relativePath"
     }
 }

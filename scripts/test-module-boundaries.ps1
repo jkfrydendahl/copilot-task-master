@@ -55,24 +55,24 @@ Run-Test "Agent identity resolution is isolated from fetching and selection" {
     . (Join-Path $PSScriptRoot "model-agent-identity.ps1")
     Assert-True ([bool](Get-Command Resolve-AgentModelIdentities)) "Identity module missing"
     Assert-True (-not (Get-Command Get-ArtificialAnalysisCodingAgentIndexData -ErrorAction SilentlyContinue)) "Identity module imports provider fetching"
-    Assert-True (-not (Get-Command Get-ProfileSelection -ErrorAction SilentlyContinue)) "Identity module imports selection"
+    Assert-True (-not (Get-Command Get-ProfileRecommendation -ErrorAction SilentlyContinue)) "Identity module imports recommendations"
 }
 
-Run-Test "Component normalization and role qualification load without acquisition or state writers" {
+Run-Test "Component normalization and offline coverage load without acquisition or review" {
     . (Join-Path $PSScriptRoot "model-aa-component-data.ps1")
     . (Join-Path $PSScriptRoot "model-role-evidence.ps1")
     . (Join-Path $PSScriptRoot "model-release-data.ps1")
-    Assert-True ([bool](Get-Command ConvertFrom-AAComponentPage) -and [bool](Get-Command Get-RoleEvidencePool)) "Pure modules missing"
+    Assert-True ([bool](Get-Command ConvertFrom-AAComponentPage) -and [bool](Get-Command Get-MetricEvidencePool)) "Pure modules missing"
     Assert-True (-not (Get-Command Get-AAComponentData -ErrorAction SilentlyContinue)) "Pure module imported component fetching"
-    Assert-True (-not (Get-Command Resolve-ProfileSelectionState -ErrorAction SilentlyContinue)) "Role module imported persistence"
+    Assert-True (-not (Get-Command Invoke-TaskProfileReview -ErrorAction SilentlyContinue)) "Coverage module imported review"
     Assert-True ([bool](Get-Command Get-ModelReleaseEvidence)) "Pure release metadata helper missing"
 }
 
-Run-Test "Consumption matching loads as a pure helper without acquisition, selection or state writers" {
+Run-Test "Consumption matching loads as a pure helper without acquisition or review" {
     . (Join-Path $PSScriptRoot "model-usage-evidence.ps1")
     Assert-True ([bool](Get-Command Get-ProfileUsageEvidence) -and [bool](Get-Command Get-MeasuredCostPolicy)) "Usage evidence helpers missing"
-    foreach ($name in @("Get-AAComponentData","ConvertFrom-AAComponentPage","Get-ProfileBenchmarkEvidence","Get-ProfileSelection",
-        "Get-ValueBalancedSelection","Resolve-ProfileSelectionState","Invoke-TaskProfileReview")) {
+    foreach ($name in @("Get-AAComponentData","ConvertFrom-AAComponentPage","Get-ProfileBenchmarkEvidence",
+        "Get-ProfileRecommendation","Invoke-TaskProfileReview")) {
         Assert-True (-not (Get-Command $name -ErrorAction SilentlyContinue)) "Usage evidence imported $name"
     }
 }

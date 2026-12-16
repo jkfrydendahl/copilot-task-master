@@ -46,7 +46,6 @@ Run-Test "Unsupported effort models use explicitly declared no-effort variant" {
     Assert-True ($r.records.Count -eq 1 -and $r.records[0].effort -eq "none") "Unsupported effort semantics"
 }
 . (Join-Path $PSScriptRoot "model-policy-config.ps1")
-. (Join-Path $PSScriptRoot "model-profile-selection.ps1")
 . (Join-Path $PSScriptRoot "model-artificial-analysis.ps1")
 . (Join-Path $PSScriptRoot "fixtures\model-ranking\agent-fixture.ps1")
 Run-Test "Structured agent evidence resolves new efforts and harnesses without aliases" {
@@ -84,15 +83,6 @@ Run-Test "Structured agent evidence resolves new efforts and harnesses without a
         Assert-True ($record.source -eq "artificialAnalysisCodingAgents" -and $record.harness -match "variant .*external agent harness, not Copilot CLI") "Harness provenance lost"
         Assert-True ($record.sourceMetadata.components.Count -eq 2) "Component coverage lost"
     }
-    $verdicts = @(foreach ($config in $configs.configurations) {
-        @{modelId=$config.model;effort=$config.effort;context="default";admissible=$true;reasonCodes=@();pricing=@{inputPerMillion=1;outputPerMillion=5}}
-    })
-    $fallback = [pscustomobject]@{model="gemini-3.8-flash";score=99;source="artificialAnalysis";metric="codingIndex";
-        effort="none";context="default";sourceVersion="fixture-aa";cached=$false;publicationAgeUnknown=$true}
-    $selection = Get-ProfileSelection -Profile $agentProfile -Evidence (@($r.records) + @($fallback)) `
-        -Verdicts $verdicts -Policy $configuredPolicy -Aliases @{}
-    Assert-True ($selection.winner.model -eq "claude-opus-5" -and $selection.winner.effort -eq "max" -and
-        $selection.decidingSource -eq "artificialAnalysisCodingAgents") "Specialized source/configuration lost"
     $agentProfile.effort="medium"
     $r = Get-ProfileBenchmarkEvidence -Profile $agentProfile -Models $models -Sources $sources `
         -Aliases @{} -Capabilities $caps -Policy $configuredPolicy -NowUtc ([datetime]"2026-09-09Z")

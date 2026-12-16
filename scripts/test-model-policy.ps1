@@ -2,7 +2,6 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference="Stop"
 . (Join-Path $PSScriptRoot "model-policy-config.ps1")
 . (Join-Path $PSScriptRoot "model-availability.ps1")
-. (Join-Path $PSScriptRoot "model-selection-policy.ps1")
 . (Join-Path $PSScriptRoot "model-admissibility.ps1")
 . (Join-Path $PSScriptRoot "model-aa-component-data.ps1")
 $repo=Split-Path $PSScriptRoot -Parent
@@ -231,14 +230,6 @@ Run-Test "Verified CLI discovery and unverified fallback remain distinct" {
 Run-Test "CLI model-id parsing covers current provider families" {
     $models=Get-ModelsFromHelpText 'Allowed values: "gpt-6-astra", "grok-4.6", "gemini-3.8-flash", "mai-code-1.1-flash", "claude-sonnet-5"'
     Assert-True ($models -contains "gpt-6-astra" -and $models -contains "grok-4.6") "Model discovery parser"
-}
-Run-Test "Family fallback is config-derived and constrained by admissibility" {
-    $p=Get-ModelSelectionPolicy
-    Assert-True ($p.classPreferences["default-development"][0] -eq "sonnet-family") "Policy config"
-    $v=Get-PreferredModelForProfilePolicy -ProfileKey "default-development" -ValidModels @("claude-sonnet-5","gpt-5.6-terra") -AdmissibleModels @("gpt-5.6-terra")
-    Assert-True ($v -eq "gpt-5.6-terra") "Inadmissible baseline"
-    $v=Get-PreferredModelForProfilePolicy -ProfileKey "default-development" -ValidModels @("claude-sonnet-5") -AdmissibleModels @()
-    Assert-True ($null -eq $v) "Empty eligible fallback pool"
 }
 Run-Test "All capability, availability and denylist gates report independently" {
     $now=[datetime]"2026-09-08Z"

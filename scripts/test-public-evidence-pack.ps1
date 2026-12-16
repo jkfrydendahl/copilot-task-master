@@ -7,6 +7,7 @@ $ErrorActionPreference = "Stop"
 $root = Join-Path ([IO.Path]::GetTempPath()) ("public-evidence-pack-" + [guid]::NewGuid().ToString("N"))
 [void](New-Item -ItemType Directory -Path $root)
 $repoRoot = Split-Path $PSScriptRoot -Parent
+$inputRoot = Join-Path $root "frozen-inputs"
 $exporter = Join-Path $PSScriptRoot "export-public-evidence-pack.ps1"
 $baselinePath = Join-Path $root "baseline.json"
 $packetPath = Join-Path $root "packet.json"
@@ -18,7 +19,7 @@ function Assert-True($Condition, $Message) {
 }
 function Assert-ExportFailure($Message) {
     $failed = $false
-    try { & $exporter -BaselinePath $baselinePath -SourcePacketPath $packetPath -OutputPath $outputPath -AsOfUtc $now }
+    try { & $exporter -InputRoot $inputRoot -BaselinePath $baselinePath -SourcePacketPath $packetPath -OutputPath $outputPath -AsOfUtc $now }
     catch { $failed = $_.Exception.Message -like "*$Message*" }
     Assert-True $failed "Expected explicit failure: $Message"
 }
@@ -48,13 +49,22 @@ try {
         "config\model-ranking-aliases.json","config\model-pricing-aliases.json",
         "data\model-discovery-snapshot.json","data\model-pricing-snapshot.json","data\model-ranking-snapshot.json"
     )
-    $capabilities=ConvertFrom-JsonAsHashtableCompat (Get-Content -LiteralPath (Join-Path $repoRoot "config\model-capabilities.json") -Raw)
-    $policy=ConvertFrom-JsonAsHashtableCompat (Get-Content -LiteralPath (Join-Path $repoRoot "config\model-policy.json") -Raw)
-    $taskProfiles=ConvertFrom-JsonAsHashtableCompat (Get-Content -LiteralPath (Join-Path $repoRoot "task-profiles.json") -Raw)
+    foreach ($path in $paths) {
+        $target = Join-Path $inputRoot $path
+        [void](New-Item -ItemType Directory -Path (Split-Path -Parent $target) -Force)
+        Copy-Item -LiteralPath (Join-Path $repoRoot $path) -Destination $target
+    }
+    $frozenProfiles = Join-Path $inputRoot "task-profiles.json"
+    $frozenPolicy = Join-Path $inputRoot "config\model-policy.json"
+    $capabilities=ConvertFrom-JsonAsHashtableCompat (Get-Content -LiteralPath (Join-Path $inputRoot "config\model-capabilities.json") -Raw)
+    $policy=ConvertFrom-JsonAsHashtableCompat (Get-Content -LiteralPath $frozenPolicy -Raw)
+    $policy.selectionPolicy.version++
+    Write-ModelJsonAtomic $frozenPolicy $policy
+    $taskProfiles=ConvertFrom-JsonAsHashtableCompat (Get-Content -LiteralPath $frozenProfiles -Raw)
     $baseline=@{
         schemaVersion=1;policyVersion=$policy.selectionPolicy.version;discoveryObservedAtUtc=$now.ToString("o");discoveryStatus="valid"
         inputs=@(foreach($path in $paths) {
-            @{path=$path;sha256=(Get-FileHash -LiteralPath (Join-Path $repoRoot $path) -Algorithm SHA256).Hash}
+            @{path=$path;sha256=(Get-FileHash -LiteralPath (Join-Path $inputRoot $path) -Algorithm SHA256).Hash}
         })
         profiles=@(foreach($profile in $taskProfiles) {
             $configuration=New-ModelConfiguration -Model $profile.model -Effort $profile.effort -Context $profile.context `
@@ -65,16 +75,20 @@ try {
     }
     Write-ModelJsonAtomic $baselinePath $baseline
     Write-ModelJsonAtomic $packetPath $packet
-    & $exporter -BaselinePath $baselinePath -SourcePacketPath $packetPath -OutputPath $outputPath -AsOfUtc $now
+    Assert-ActionFailure {
+        & $exporter -BaselinePath $baselinePath -SourcePacketPath $packetPath -OutputPath $outputPath -AsOfUtc $now
+    } "Baseline input differs: config\model-policy.json"
+    & $exporter -InputRoot $inputRoot -BaselinePath $baselinePath -SourcePacketPath $packetPath -OutputPath $outputPath -AsOfUtc $now
     $pack=ConvertFrom-JsonAsHashtableCompat (Get-Content -LiteralPath $outputPath -Raw)
     Assert-True ($pack.profiles.Count -eq 9 -and $pack.status -eq "candidate_not_accepted") "Incorrect pack shape or claimed acceptance"
+    Assert-True ($pack.selectionPolicyVersion -eq $policy.selectionPolicy.version) "Exporter used the live policy instead of the frozen policy"
     Assert-True (-not $pack.acceptance.targetsMet -and $pack.acceptance.additionalIndependentLineages -eq 0) "AA components claimed independent evidence"
     Assert-True ($pack.sources.artificialAnalysisComponents.fetchedAtUtc -eq $capturedAt -and
         $null -eq $pack.sources.artificialAnalysisComponents.sourceDate) "Offline parsing invented fresh retrieval/publication"
     Assert-True ($pack.inactiveMetricDefinitions.ContainsKey("artificialAnalysisComponents.frontierCode20") -and
         @($pack.profiles.inactiveAdditionalCoverage | Where-Object selectionActive).Count -eq 0) "New metrics activated"
     foreach($inputFile in $baseline.inputs) {
-        Assert-True ((Get-FileHash -LiteralPath (Join-Path $repoRoot $inputFile.path) -Algorithm SHA256).Hash -eq $inputFile.sha256) "Selection input changed"
+        Assert-True ((Get-FileHash -LiteralPath (Join-Path $inputRoot $inputFile.path) -Algorithm SHA256).Hash -eq $inputFile.sha256) "Selection input changed"
     }
     Write-Host "PASS: Offline pack preserves nine-profile shape, original dates, inactive metrics and selection inputs"
 
@@ -111,7 +125,7 @@ try {
         })
     }
     Write-ModelJsonAtomic $referencePath $reference
-    & $exporter -BaselinePath $baselinePath -SourcePacketPath $packetPath -OutputPath $outputPath -AsOfUtc $now `
+    & $exporter -InputRoot $inputRoot -BaselinePath $baselinePath -SourcePacketPath $packetPath -OutputPath $outputPath -AsOfUtc $now `
         -SupplementalPacketPath $referencePath
     $referencePack=ConvertFrom-JsonAsHashtableCompat (Get-Content -LiteralPath $outputPath -Raw)
     Assert-True ($referencePack.supplementalEvidence.status -eq "reference_only_units_unverified" -and
@@ -213,7 +227,7 @@ try {
     $reference.baseline.sha256=(Get-FileHash -LiteralPath $baselinePath -Algorithm SHA256).Hash
     $reference.submissions=@($documents | ForEach-Object { @{model=$_.model;source=$_.source;dates=@{publicationDate=$null}} })
     Write-ModelJsonAtomic $referencePath $reference
-    & $exporter -BaselinePath $baselinePath -SourcePacketPath $packetPath -OutputPath $outputPath -AsOfUtc $now `
+    & $exporter -InputRoot $inputRoot -BaselinePath $baselinePath -SourcePacketPath $packetPath -OutputPath $outputPath -AsOfUtc $now `
         -SupplementalPacketPath $referencePath -BankingUnitProofPath $proofPath
     $admitted=ConvertFrom-JsonAsHashtableCompat (Get-Content -LiteralPath $outputPath -Raw)
     $bankingPool=@($admitted.profiles.inactiveAdditionalCoverage | Where-Object { $_.metric -eq "tauBenchBanking.pass1" -and $_.comparableCohort })
@@ -227,7 +241,7 @@ try {
     Remove-Item -LiteralPath $outputPath
     foreach($submission in $reference.submissions) { $submission.dates.publicationDate=$now.AddDays(-91).ToString("o") }
     Write-ModelJsonAtomic $referencePath $reference
-    & $exporter -BaselinePath $baselinePath -SourcePacketPath $packetPath -OutputPath $outputPath -AsOfUtc $now `
+    & $exporter -InputRoot $inputRoot -BaselinePath $baselinePath -SourcePacketPath $packetPath -OutputPath $outputPath -AsOfUtc $now `
         -SupplementalPacketPath $referencePath -BankingUnitProofPath $proofPath
     $stale=ConvertFrom-JsonAsHashtableCompat (Get-Content -LiteralPath $outputPath -Raw)
     Assert-True ($stale.acceptance.additionalComparableDatasetCohorts.Count -eq 0 -and
@@ -248,7 +262,7 @@ try {
     $reference.baseline.sha256=(Get-FileHash -LiteralPath $baselinePath -Algorithm SHA256).Hash
     $reference.submissions=@($documents | ForEach-Object { @{model=$_.model;source=$_.source;dates=@{publicationDate=$null}} })
     Write-ModelJsonAtomic $referencePath $reference
-    & $exporter -BaselinePath $baselinePath -SourcePacketPath $packetPath -OutputPath $outputPath -AsOfUtc $now `
+    & $exporter -InputRoot $inputRoot -BaselinePath $baselinePath -SourcePacketPath $packetPath -OutputPath $outputPath -AsOfUtc $now `
         -SupplementalPacketPath $referencePath -BankingUnitProofPath $proofPath
     $singleModel=ConvertFrom-JsonAsHashtableCompat (Get-Content -LiteralPath $outputPath -Raw)
     Assert-True ($singleModel.acceptance.additionalComparableDatasetCohorts.Count -eq 0 -and
@@ -256,17 +270,17 @@ try {
     Remove-Item -LiteralPath $outputPath
     $proof.captures[0].sha256="invalid"
     Write-ModelJsonAtomic $proofPath $proof
-    Assert-ActionFailure { & $exporter -BaselinePath $baselinePath -SourcePacketPath $packetPath -OutputPath $outputPath `
+    Assert-ActionFailure { & $exporter -InputRoot $inputRoot -BaselinePath $baselinePath -SourcePacketPath $packetPath -OutputPath $outputPath `
         -AsOfUtc $now -SupplementalPacketPath $referencePath -BankingUnitProofPath $proofPath } "unit-proof capture provenance/hash differs"
     Assert-True (-not (Test-Path -LiteralPath $outputPath)) "Invalid proof produced a pack"
     foreach($inputFile in $baseline.inputs) {
-        Assert-True ((Get-FileHash -LiteralPath (Join-Path $repoRoot $inputFile.path) -Algorithm SHA256).Hash -eq $inputFile.sha256) "Native admission changed selection input"
+        Assert-True ((Get-FileHash -LiteralPath (Join-Path $inputRoot $inputFile.path) -Algorithm SHA256).Hash -eq $inputFile.sha256) "Native admission changed selection input"
     }
     Write-Host "PASS: Banking pools require two distinct eligible models/current dates; unit proof does not prove independence or change selection inputs"
     $baseline.inputs[0].sha256="invalid"
     Write-ModelJsonAtomic $baselinePath $baseline
     Assert-ExportFailure "Baseline input differs"
-    $baseline.inputs[0].sha256=(Get-FileHash -LiteralPath (Join-Path $repoRoot $paths[0]) -Algorithm SHA256).Hash
+    $baseline.inputs[0].sha256=(Get-FileHash -LiteralPath $frozenProfiles -Algorithm SHA256).Hash
     Write-ModelJsonAtomic $baselinePath $baseline
     $packet.captures[0].sha256="invalid"
     Write-ModelJsonAtomic $packetPath $packet
