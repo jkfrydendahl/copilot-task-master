@@ -361,6 +361,13 @@ or a missing task cost lowers confidence. With no role evidence, name a trial
 candidate, not a winner. The report explains what benefit would justify paying
 more for each of the nine roles.
 
+Deep Reasoning starts with long-document reasoning; Default Development starts
+with instruction following. Separately, the report shows the eligible leader
+on the first observed role benchmark the value pick does not already lead.
+A missing matched score or task cost is disclosed, not assumed or compared
+across benchmarks. The quality alternative cannot override the value pick or
+change a launch default.
+
 The default cost proxy is the versioned
 [AA Intelligence Index chart](https://artificialanalysis.ai/en/evaluations/artificial-analysis-intelligence-index)'s
 published weighted USD cost per task, matched by exact model and effort in the

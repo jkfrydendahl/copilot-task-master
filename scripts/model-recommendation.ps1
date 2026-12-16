@@ -11,7 +11,7 @@ $script:RecommendationRoles = @{
         premium="Better first-pass correctness on small tasks, enough to avoid rework."
     }
     "default-development" = @{
-        signals=@("liveBench.coding","liveBench.instructionFollowing","artificialAnalysis.intelligenceIndex")
+        signals=@("liveBench.instructionFollowing","liveBench.coding","artificialAnalysis.intelligenceIndex")
         premium="Correct ordinary changes with less correction for repo conventions and instructions."
     }
     "agentic-implementation" = @{
@@ -19,7 +19,7 @@ $script:RecommendationRoles = @{
         premium="More complete multi-file work or better recovery from failed checks."
     }
     "deep-reasoning" = @{
-        signals=@("artificialAnalysis.intelligenceIndex","liveBench.reasoning","artificialAnalysisComponents.lcr")
+        signals=@("artificialAnalysisComponents.lcr","liveBench.reasoning","artificialAnalysis.intelligenceIndex")
         premium="Better decisions under ambiguity or on genuinely long inputs, enough to avoid costly mistakes."
     }
     review = @{
@@ -147,13 +147,28 @@ function Get-ProfileRecommendation {
         if (Get-ObjectMemberValue $pick.evidence "publicationAgeUnknown") { "role benchmark publication age unknown" }
         if ($Profile.context -ne "default") { "benchmark does not measure this context tier" }
     })
-    $upgrade = if ($null -ne $pick -and $null -ne $pick.taskCost -and $null -ne $pick.evidence) {
-        $known | Where-Object { $_.taskCost -gt $pick.taskCost -and
-            $_.evidence.metricKey -eq $pick.evidence.metricKey -and $_.evidence.score -gt $pick.evidence.score } |
-            Sort-Object taskCost, @{Expression={$_.configuration.model}}, @{Expression={$_.configuration.effort}} | Select-Object -First 1
+    $qualityComparison = $null
+    if ($null -ne $pick -and -not $trial) {
+        foreach ($signal in $role.signals) {
+            if (-not $evidenceBySignal.ContainsKey($signal) -or $evidenceBySignal[$signal].leader -le 0) { continue }
+            $comparison = $evidenceBySignal[$signal]
+            $valueEvidence = $comparison.rows[$pick.configuration.configurationId]
+            if ($null -ne $valueEvidence -and $valueEvidence.score -eq $comparison.leader) { continue }
+            $leader = $candidates | Where-Object {
+                $row = $comparison.rows[$_.configuration.configurationId]
+                $null -ne $row -and $row.score -eq $comparison.leader
+            } | Sort-Object @{Expression={$null -eq $_.taskCost}}, taskCost,
+                @{Expression={$_.pricing.inputPerMillion}}, @{Expression={$_.pricing.outputPerMillion}},
+                @{Expression={$_.configuration.model}}, @{Expression={$_.configuration.effort}} | Select-Object -First 1
+            $qualityComparison = @{
+                alternative=$leader; evidence=$comparison.rows[$leader.configuration.configurationId]
+                valueEvidence=$valueEvidence; modelCount=$comparison.modelCount
+            }
+            break
+        }
     }
     return [pscustomobject]@{
-        candidate=$pick; upgrade=$upgrade; premium=$role.premium; gaps=$gaps
+        candidate=$pick; qualityComparison=$qualityComparison; premium=$role.premium; gaps=$gaps
         equalPriceAlternative=$equalPriceAlternative; premiumBaseline=$premiumBaseline
         unpricedAlternative=$(if ($known.Count -and $unpriced.Count) { $unpriced[0] })
         status=$(if ($null -eq $pick) { "No recommendation" } elseif ($trial) { "Trial only" } else { "Provisional" })

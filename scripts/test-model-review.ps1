@@ -56,7 +56,7 @@ try {
         }}
         liveBench=@{status="ok";fetchedAtUtc=$date;models=@{
             alpha=@{coding=88;reasoning=92;instructionFollowing=90;agenticCoding=79}
-            beta=@{coding=90;reasoning=89;instructionFollowing=82;agenticCoding=82}
+            beta=@{coding=90;reasoning=89;instructionFollowing=70;agenticCoding=82}
             gamma=@{coding=86;reasoning=80;instructionFollowing=84;agenticCoding=64}
         }}
     }
@@ -77,14 +77,18 @@ try {
     Assert-True ($run.results.Count -eq 9 -and @($run.results | Where-Object {$null -eq $_.recommendation.candidate}).Count -eq 0) "Advisory coverage did not reach all nine profiles"
     Assert-True ($rec.candidate.configuration.model -eq "beta" -and $rec.candidate.configuration.effort -eq "max" -and
         $rec.candidate.taskCost -eq 1.014 -and $rec.candidate.evidence.score -eq 0.713) "Higher token rate beat lower published task cost, or missing evidence vetoed beta"
-    Assert-True ($rec.upgrade.configuration.model -eq "alpha" -and $rec.unpricedAlternative.configuration.model -eq "gamma" -and
+    Assert-True ($rec.qualityComparison.alternative.configuration.model -eq "alpha" -and $rec.qualityComparison.valueEvidence.score -eq 0.713 -and
+        $rec.unpricedAlternative.configuration.model -eq "gamma" -and
         $rec.confidence -eq "Low") "Unpriced option, premium or confidence limit not explained"
+    $dev = ($run.results | Where-Object key -eq "default-development").recommendation
+    Assert-True ($dev.candidate.configuration.model -eq "alpha" -and $dev.candidate.evidence.metricKey -eq "liveBench.instructionFollowing") `
+        "Higher coding score hid a measured instruction-following weakness"
     $deep = ($run.results | Where-Object key -eq "deep-reasoning").recommendation
     Assert-True ($deep.status -eq "Provisional" -and $null -eq $deep.candidate.taskCost -and $deep.confidence -eq "Low") "Default chart cost leaked into a long-context recommendation"
     Assert-True (-not (Test-ObjectMember $run.snapshot "consensus") -and (Get-FileHash $profilesPath).Hash -eq $before.Hash) "Advisory review wrote launch or confirmation state"
     Assert-True (Test-Path (Join-Path $root "data\model-pricing-snapshot.json")) "Pricing evidence was not persisted"
     $report = Get-Content (Join-Path $root "reports\task-profile-review.md") -Raw
-    foreach ($phrase in @("Advisory only","beta / max / default","1.014","When paying more is worth it","No relative task saving claimed")) {
+    foreach ($phrase in @("Advisory only","beta / max / default","1.014","When paying more is worth it","Quality alternative:","No relative task saving claimed")) {
         Assert-True ($report.Contains($phrase)) "Advisory report lacks $phrase"
     }
 
@@ -129,6 +133,17 @@ try {
     $tradeoffArgs.Verdicts[1].pricing.inputPerMillion = 2.1
     Assert-True ((Get-ProfileRecommendation @tradeoffArgs).candidate.configuration.model -eq "alpha") `
         "The premium rule treated token rates as task costs"
+    $tradeoffArgs.Evidence += [pscustomobject]@{
+        model="alpha";metricKey="artificialAnalysisComponents.lcr";cached=$false;score=0.9
+        configurationId=$tradeoffArgs.Evidence[0].configurationId
+    }
+    $quality = Get-ProfileRecommendation @tradeoffArgs
+    Assert-True ($quality.candidate.configuration.model -eq "alpha" -and
+        $quality.candidate.evidence.metricKey -eq "artificialAnalysisComponents.lcr" -and
+        $quality.qualityComparison.alternative.configuration.model -eq "beta" -and
+        $quality.qualityComparison.evidence.metricKey -eq "liveBench.reasoning" -and
+        $quality.qualityComparison.valueEvidence.score -eq 80 -and $null -eq $quality.qualityComparison.alternative.taskCost) `
+        "Leading long-document evidence or missing task cost hid the separate reasoning trade-off"
 
     $sources.artificialAnalysisTaskCosts = @{status="error";message="fixture outage"}
     $cached = Invoke-TaskProfileReview @params -Sources $sources

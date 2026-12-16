@@ -365,6 +365,7 @@ function Get-AdvisoryTaskProfileReport {
     $lines.Add("AA task cost is weighted cost per Intelligence Index task at publisher prices, not Copilot spend. Unknown task costs are not compared against known task costs; where no costs exist, token rates only order suggestions.")
     $lines.Add("The first observed role signal is used. Scores within 15% of the observed leader on that same metric are a shortlist heuristic, not a task-success threshold. A missing signal lowers confidence; no role evidence yields a trial only. The incumbent has no special protection.")
     $lines.Add("A higher score on the same benchmark breaks an equal-price tie. Up to 10% more AA task cost is accepted for at least 10% higher on that same benchmark; the premium rule does not use token rates.")
+    $lines.Add("The quality alternative shows the eligible leader on the first role benchmark the value pick does not already lead. It is not an overall ranking and does not override the value advice.")
     $lines.Add("")
     $lines.Add("| Profile | Current configuration | Advisory configuration | Outcome / confidence | AA USD per task | GitHub input / output USD per M | When paying more is worth it |")
     $lines.Add("|---|---|---|---|---|---|---|")
@@ -401,9 +402,20 @@ function Get-AdvisoryTaskProfileReport {
             $alternative = $recommendation.unpricedAlternative
             $lines.Add("Lowest-rate alternative without an AA cost: **$(Format-ModelReportConfiguration $alternative.configuration)** at $(Format-ModelReportPrices $alternative.pricing) USD per M. No relative task saving claimed.")
         }
-        if ($null -ne $recommendation.upgrade) {
-            $upgrade = $recommendation.upgrade
-            $lines.Add("Higher-scoring option on the same metric: **$(Format-ModelReportConfiguration $upgrade.configuration)**, $(Format-ModelReportNumber $upgrade.taskCost) USD per AA task, score $(Format-ModelReportNumber $upgrade.evidence.score).")
+        if ($null -ne $recommendation.qualityComparison) {
+            $quality = $recommendation.qualityComparison.alternative
+            $qualityEvidence = $recommendation.qualityComparison.evidence
+            $valueEvidence = $recommendation.qualityComparison.valueEvidence
+            $comparison = if ($null -eq $valueEvidence) { "The value pick has no matching score; do not compare across benchmarks." }
+                else { "Value pick scores $(Format-ModelReportNumber $valueEvidence.score) on the same metric." }
+            $cached = if ($qualityEvidence.cached) { "; cached" } else { "" }
+            $taskCost = if ($null -eq $quality.taskCost -or $null -eq $recommendation.candidate.taskCost) {
+                "No comparable task costs for this pair."
+            } else {
+                "AA USD per task: $(Format-ModelReportNumber $quality.taskCost) vs. $(Format-ModelReportNumber $recommendation.candidate.taskCost)."
+            }
+            $lines.Add("Quality alternative: **$(Format-ModelReportConfiguration $quality.configuration)** scores **$(Format-ModelReportNumber $qualityEvidence.score)** on $(Format-ModelReportValue $qualityEvidence.metricKey) ($($recommendation.qualityComparison.modelCount) comparable models$cached). $comparison $(Format-ModelReportValue $qualityEvidence.limitation)")
+            $lines.Add("$taskCost GitHub input / output USD per M: $(Format-ModelReportPrices $quality.pricing) vs. $(Format-ModelReportPrices $recommendation.candidate.pricing).")
         }
         if ($result.currentVerdict.reasonCodes -contains "model_retired") {
             $successor = Get-ObjectMemberValue $result.currentVerdict.lifecycle "suggestedAlternative"
