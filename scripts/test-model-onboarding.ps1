@@ -455,7 +455,7 @@ Run-Test "Same-run onboarding persists catalogs and enters advisory comparison" 
         ConvertTo-Json -InputObject @(@{key="quick";model="old";effort="low";context="default"}) | Set-Content (Join-Path $root "task-profiles.json")
         $review=Invoke-TaskProfileReview -RepoRoot $root -Availability $f.Availability -RuntimeCatalog $f.RuntimeCatalog `
             -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -NowUtc $now
-        Assert-True ($review.results[0].recommendation.candidate.configuration.model -eq "future-1.0") "New model did not reach comparison"
+        Assert-True ($review.results[0].recommendation.qualityLeaders[0].alternative.configuration.model -eq "future-1.0") "New model did not reach comparison"
         $caps=Get-ModelCapabilitiesCatalog (Join-Path $root "config\model-capabilities.json")
         Assert-True ($caps.models.Contains("future-1.0")) "Verified capabilities not persistent"
         $storedAliases=Read-ModelConfig (Join-Path $root "config\model-ranking-aliases.json") 2
@@ -674,7 +674,8 @@ Run-Test "Unrecoverable retirement publishes an urgent warning without writing p
         $profilesBefore=Get-Content $path -Raw
         $review=Invoke-TaskProfileReview -RepoRoot $root -Availability $f.Availability -RuntimeCatalog $f.RuntimeCatalog `
             -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -NowUtc $now
-        Assert-True ($null -eq $review.results[0].recommendation.candidate) "Retirement bypassed the hard budget"
+        Assert-True ($null -eq $review.results[0].recommendation.candidate -and
+            -not $review.results[0].recommendation.qualityLeaders.Count) "Retirement bypassed the hard budget"
         Assert-True ((Get-Content $path -Raw) -ceq $profilesBefore -and
             (Get-Content $reportPath -Raw).Contains("Retired default: manual replacement required")) "Advisory review rewrote profiles or hid the urgent warning"
     }finally{
@@ -807,22 +808,25 @@ Run-Test "Local refresh and remote review use a sanitized persistent snapshot wi
         function Get-ModelLifecycleData {throw "Remote review must consume recorded lifecycle evidence"}
         foreach($days in @(1,2,7)){
             $r=Invoke-TaskProfileReview -RepoRoot $root -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -RequireFreshDiscovery -NowUtc $now.AddDays($days)
-            Assert-True ($r.results[0].recommendation.candidate.configuration.model -eq "future-1.0") "Committed local metadata not used"
+            Assert-True ($r.results[0].recommendation.qualityLeaders[0].alternative.configuration.model -eq "future-1.0") "Committed local metadata not used"
             $caps=Get-ModelCapabilitiesCatalog (Join-Path $root "config\model-capabilities.json")
             Assert-True ($caps.models["future-1.0"].asOf -eq "2026-09-23Z") "Remote review renewed capability age"
             Assert-True ((Get-Content $path -Raw) -ceq $before) "Review rewrote local observation"
         }
         $f.Sources.artificialAnalysis.models["old-low"].intelligenceIndex=100
         $r=Invoke-TaskProfileReview -RepoRoot $root -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -NowUtc $now.AddDays(7).AddSeconds(1)
-        Assert-True ($null -eq $r.results[0].recommendation.candidate -and $r.onboarding.discoverySnapshot.status -eq "expired") "Expired discovery authorized recommendations"
+        Assert-True ($r.results[0].recommendation.status -eq "No recommendation" -and
+            $r.onboarding.discoverySnapshot.status -eq "expired") "Expired discovery authorized recommendations"
         foreach($json in @("{broken","", "null")){
             Set-Content $path $json
             $r=Invoke-TaskProfileReview -RepoRoot $root -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -NowUtc $now
-            Assert-True ($null -eq $r.results[0].recommendation.candidate -and $r.onboarding.discoverySnapshot.status -eq "invalid") "Malformed snapshot authorized recommendations"
+            Assert-True ($r.results[0].recommendation.status -eq "No recommendation" -and
+                $r.onboarding.discoverySnapshot.status -eq "invalid") "Malformed snapshot authorized recommendations"
         }
         Remove-Item -LiteralPath $path
         $r=Invoke-TaskProfileReview -RepoRoot $root -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -NowUtc $now
-        Assert-True ($null -eq $r.results[0].recommendation.candidate -and $r.onboarding.discoverySnapshot.status -eq "missing") "Missing snapshot authorized recommendations"
+        Assert-True ($r.results[0].recommendation.status -eq "No recommendation" -and
+            $r.onboarding.discoverySnapshot.status -eq "missing") "Missing snapshot authorized recommendations"
         Assert-True (@($r.needsAttention | Where-Object {$_.stage -eq "Model onboarding" -and $_.subject -eq "quick"}).Count -eq 1) "Missing discovery froze the profile without an actionable incomplete-assessment outcome"
         $report=Get-Content (Join-Path $root "reports\task-profile-review.md") -Raw
         Assert-True ($report.Contains("not live-verified") -and $report.Contains("7 days")) "Recorded availability presented as live"

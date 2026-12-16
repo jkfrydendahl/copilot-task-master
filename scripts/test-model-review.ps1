@@ -74,7 +74,9 @@ try {
     $run = Invoke-TaskProfileReview @params -Sources $sources
     $orch = $run.results | Where-Object key -eq "orchestrator"
     $rec = $orch.recommendation
-    Assert-True ($run.results.Count -eq 9 -and @($run.results | Where-Object {$null -eq $_.recommendation.candidate}).Count -eq 0) "Advisory coverage did not reach all nine profiles"
+    Assert-True ($run.results.Count -eq 9 -and @($run.results | Where-Object {
+        $null -eq $_.recommendation.candidate -and -not $_.recommendation.qualityLeaders.Count
+    }).Count -eq 0) "Advisory coverage did not reach all nine profiles"
     Assert-True ($rec.candidate.configuration.model -eq "beta" -and $rec.candidate.configuration.effort -eq "max" -and
         $rec.candidate.taskCost -eq 1.014 -and $rec.candidate.evidence.score -eq 0.713) "Higher token rate beat lower published task cost, or missing evidence vetoed beta"
     Assert-True ($rec.qualityComparison.alternative.configuration.model -eq "alpha" -and $rec.qualityComparison.valueEvidence.score -eq 0.713 -and
@@ -87,12 +89,17 @@ try {
     Assert-True ($quick.candidate.configuration.model -eq "beta" -and
         $quick.secondaryGaps.metricKey -eq "liveBench.instructionFollowing") "Measured supporting weakness vetoed the pick or was not reported"
     $deep = ($run.results | Where-Object key -eq "deep-reasoning").recommendation
-    Assert-True ($deep.status -eq "Provisional" -and $null -eq $deep.candidate.taskCost -and $deep.confidence -eq "Low") "Default chart cost leaked into a long-context recommendation"
+    Assert-True ($deep.status -eq "Quality only" -and $null -eq $deep.candidate -and
+        $deep.qualityLeaders[0].alternative.configuration.model -eq "alpha" -and
+        $deep.qualityLeaders[0].evidence.metricKey -eq "liveBench.reasoning" -and
+        $deep.qualityLeaders[0].defaultContextTaskCost -eq 3.16 -and
+        $null -eq $deep.qualityLeaders[0].alternative.taskCost) "Default chart cost leaked into a long-context recommendation or was hidden"
     Assert-True (-not (Test-ObjectMember $run.snapshot "consensus") -and (Get-FileHash $profilesPath).Hash -eq $before.Hash) "Advisory review wrote launch or confirmation state"
     Assert-True (Test-Path (Join-Path $root "data\model-pricing-snapshot.json")) "Pricing evidence was not persisted"
     $report = Get-Content (Join-Path $root "reports\task-profile-review.md") -Raw
     foreach ($phrase in @("Advisory only","beta / max / default","1.014","When paying more is worth it","Quality alternative:",
-        "Other measured weakness: liveBench.instructionFollowing","No relative task saving claimed")) {
+        "Other measured weakness: liveBench.instructionFollowing","No relative task saving claimed",
+        "No value winner","AA USD per task (default context)")) {
         Assert-True ($report.Contains($phrase)) "Advisory report lacks $phrase"
     }
 
@@ -127,35 +134,48 @@ try {
     $tradeoffArgs.Evidence[1].score = 57
     Assert-True ((Get-ProfileRecommendation @tradeoffArgs).candidate.configuration.model -eq "beta") `
         "The lower price rescued a score more than 10% behind the leader"
-
+    $tradeoffSource.models.beta.usdPerTask = 1
+    $tradeoffArgs.Evidence[0].score = 52
+    $equalCost = Get-ProfileRecommendation @tradeoffArgs
+    Assert-True ($equalCost.candidate.configuration.model -eq "beta" -and $equalCost.equalPriceAlternative.configuration.model -eq "alpha") `
+        "Stronger evidence did not break a matched task-cost tie"
     $tradeoffArgs.Profile = @{key="deep-reasoning";context="long_context"}
     for ($i = 0; $i -lt $tradeoffArgs.Verdicts.Count; $i++) {
         $tradeoffArgs.Verdicts[$i].context = "long_context"
         $row = $tradeoffArgs.Evidence[$i]
         $row.configurationId = (New-ModelConfiguration $row.model "max" "long_context").configurationId
         $row.metricKey = "liveBench.reasoning"
-        $row.score = 86 + 2 * $i
+        $row.score = 80 + 8 * $i
     }
-    $tie = Get-ProfileRecommendation @tradeoffArgs
-    Assert-True ($tie.candidate.configuration.model -eq "beta" -and $tie.equalPriceAlternative.configuration.model -eq "alpha" -and
-        $null -eq $tie.candidate.taskCost) "Alphabetical order beat stronger evidence at equal long-context rates"
     $tradeoffArgs.Verdicts[1].pricing.inputPerMillion = 2.1
-    Assert-True ((Get-ProfileRecommendation @tradeoffArgs).candidate.configuration.model -eq "alpha") `
-        "The premium rule treated token rates as task costs"
-    $tradeoffArgs.Evidence += [pscustomobject]@{
+    $tradeoffArgs.Evidence += @([pscustomobject]@{
         model="alpha";metricKey="artificialAnalysisComponents.lcr";cached=$false;score=0.9
         configurationId=$tradeoffArgs.Evidence[0].configurationId
-    }
-    $tradeoffArgs.Evidence[0].score = 80
+    }, [pscustomobject]@{
+        model="alpha";metricKey="artificialAnalysis.intelligenceIndex";cached=$false;score=62
+        configurationId=$tradeoffArgs.Evidence[0].configurationId
+    })
     $quality = Get-ProfileRecommendation @tradeoffArgs
-    Assert-True ($quality.candidate.configuration.model -eq "beta" -and
-        $quality.candidate.evidence.metricKey -eq "liveBench.reasoning" -and $null -eq $quality.candidate.taskCost) `
-        "The lower-rate model escaped the reasoning band through its long-document score"
-    $tradeoffArgs.Evidence[0].metricKey = "artificialAnalysis.intelligenceIndex"
-    $fallbackReasoning = Get-ProfileRecommendation @tradeoffArgs
-    Assert-True ($fallbackReasoning.candidate.configuration.model -eq "alpha" -and
-        $fallbackReasoning.candidate.evidence.metricKey -eq "artificialAnalysis.intelligenceIndex" -and
-        $fallbackReasoning.gaps -contains "secondary role proxy") "Missing LiveBench evidence vetoed a general-reasoning fallback"
+    Assert-True ($null -eq $quality.candidate -and $quality.qualityLeaders.Count -eq 2 -and
+        $quality.qualityLeaders[0].evidence.metricKey -eq "liveBench.reasoning" -and
+        $quality.qualityLeaders[0].alternative.configuration.model -eq "beta" -and
+        $quality.qualityLeaders[1].evidence.metricKey -eq "artificialAnalysis.intelligenceIndex" -and
+        $quality.qualityLeaders[1].alternative.configuration.model -eq "alpha") `
+        "The cheaper option displaced the reasoning leader, or distinct benchmarks were conflated"
+
+    $tradeoffArgs.Profile = @{key="review";model="beta";context="default"}
+    $tradeoffArgs.Evidence = @($tradeoffArgs.Evidence | Select-Object -First 2)
+    $tradeoffSource.models.Remove("alpha")
+    for ($i = 0; $i -lt $tradeoffArgs.Verdicts.Count; $i++) {
+        $tradeoffArgs.Verdicts[$i].context = "default"
+        $row = $tradeoffArgs.Evidence[$i]
+        $row.configurationId = (New-ModelConfiguration $row.model "max" "default").configurationId
+        $row.score = 92 - 3 * $i
+    }
+    $review = Get-ProfileRecommendation @tradeoffArgs
+    Assert-True ($null -eq $review.candidate -and $review.status -eq "Quality only" -and
+        $review.qualityLeaders[0].alternative.configuration.model -eq "alpha") `
+        "The costed incumbent below the reasoning band displaced the unpriced Review leader"
 
     $sources.artificialAnalysisTaskCosts = @{status="error";message="fixture outage"}
     $cached = Invoke-TaskProfileReview @params -Sources $sources
@@ -166,9 +186,9 @@ try {
     $sources.liveBench.fetchedAtUtc = $params.NowUtc.ToString("o")
     $noCost = Invoke-TaskProfileReview @params -Sources $sources
     $fallback = ($noCost.results | Where-Object key -eq "orchestrator").recommendation
-    Assert-True ($fallback.candidate.configuration.model -eq "gamma" -and $fallback.status -eq "Provisional" -and
-        $fallback.confidence -eq "Low" -and $null -eq $fallback.candidate.taskCost -and
-        $fallback.gaps -contains "secondary role proxy") "Stale cost or missing primary evidence froze a credible rate-only alternative"
+    Assert-True ($null -eq $fallback.candidate -and $fallback.status -eq "Quality only" -and
+        $fallback.qualityLeaders[0].alternative.configuration.model -eq "alpha" -and
+        $null -eq $fallback.qualityLeaders[0].defaultContextTaskCost) "Stale cost led to a rate-only pick or hid the primary benchmark leader"
 
     $profiles = @(Get-Content $profilesPath -Raw | ConvertFrom-Json)
     $orchProfile = $profiles | Where-Object key -eq "orchestrator"

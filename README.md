@@ -378,12 +378,14 @@ The default cost proxy is the versioned
 published weighted USD cost per task, matched by exact model and effort in the
 default context. It uses AA's workload and prices, not Copilot billings or the
 cost of a successful Copilot task. Missing AA costs do not invalidate an
-otherwise credible candidate. Show unpriced alternatives; if no comparable
-task costs are available, order suggestions by input then output token rate
-and do not claim task savings. Do not use default-context costs for long context.
+otherwise credible candidate. If the shortlist has no comparable task costs,
+show benchmark leaders rather than picking a winner by token rate. This
+includes Deep Reasoning because the chart does not measure `long_context`. Token rates
+remain visible for comparison and can order trial suggestions when no role
+evidence is available. Default-context AA costs can be shown for reference
+but are never used to estimate long-context cost.
 
-At equal AA task cost, or equal input and output rates when no AA costs are
-available, prefer the higher score on the same metric. A costed option can
+At equal AA task cost, prefer the higher score on the same metric. A costed option can
 displace the cheapest choice if it costs at most 10% more per AA task and
 scores at least 10% higher on the same role metric. Don't apply this premium
 rule to token rates or compare scores across benchmarks.

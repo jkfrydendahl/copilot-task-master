@@ -50,6 +50,15 @@ function Get-ProfileAdvisoryMetrics {
     if ($role.ContainsKey("supportingSignals")) { $role.supportingSignals }
 }
 
+function Get-AdvisoryBenchmarkLeader {
+    param($Candidates, $Comparison)
+    $Candidates | Where-Object {
+        $row = $Comparison.rows[$_.configuration.configurationId]
+        $null -ne $row -and $row.score -eq $Comparison.leader
+    } | Sort-Object @{Expression={$null -eq $_.taskCost}}, taskCost,
+        @{Expression={$_.configuration.model}}, @{Expression={$_.configuration.effort}} | Select-Object -First 1
+}
+
 function Get-ProfileRecommendation {
     param($Profile, [object[]]$Verdicts, [object[]]$Evidence, [hashtable]$Policy,
         [hashtable]$Aliases, $Sources, [datetime]$NowUtc)
@@ -114,7 +123,8 @@ function Get-ProfileRecommendation {
     $unpriced = @($pool | Where-Object { $null -eq $_.taskCost } | Sort-Object `
         @{Expression={$_.pricing.inputPerMillion}}, @{Expression={$_.pricing.outputPerMillion}},
         @{Expression={$_.configuration.model}}, @{Expression={$_.configuration.effort}})
-    $pick = if ($known.Count) {
+    $qualityOnly = -not $trial -and -not $known.Count
+    $pick = if ($qualityOnly) { $null } elseif ($known.Count) {
         $known | Sort-Object taskCost, @{Expression={$_.configuration.model}}, @{Expression={$_.configuration.effort}} | Select-Object -First 1
     } elseif ($unpriced.Count) { $unpriced[0] }
     $equalPriceAlternative = $null
@@ -122,11 +132,7 @@ function Get-ProfileRecommendation {
     if ($null -ne $pick -and -not $trial) {
         $sameMetric = @($pool | Where-Object { $_.evidence.metricKey -eq $pick.evidence.metricKey })
         $strongerAtSamePrice = $sameMetric | Where-Object {
-            $_.evidence.score -gt $pick.evidence.score -and (
-                ($null -ne $pick.taskCost -and $_.taskCost -eq $pick.taskCost) -or
-                ($null -eq $pick.taskCost -and $_.pricing.inputPerMillion -eq $pick.pricing.inputPerMillion -and
-                    $_.pricing.outputPerMillion -eq $pick.pricing.outputPerMillion)
-            )
+            $_.evidence.score -gt $pick.evidence.score -and $_.taskCost -eq $pick.taskCost
         } | Sort-Object @{Expression={$_.evidence.score};Descending=$true},
             @{Expression={$_.configuration.model}}, @{Expression={$_.configuration.effort}} | Select-Object -First 1
         if ($null -ne $strongerAtSamePrice) {
@@ -156,14 +162,20 @@ function Get-ProfileRecommendation {
             }
         }
     })
-    $gaps = @(if ($null -ne $pick) {
+    $gaps = @(if ($qualityOnly) {
+        if (-not $known.Count) { "no comparable AA task cost for the shortlist" }
+        if ($observedModels.Count -lt $eligibleModels.Count) {
+            "exact role evidence for $($observedModels.Count) of $($eligibleModels.Count) eligible models"
+        }
+        if ($Profile.context -ne "default") { "benchmarks do not measure this context tier" }
+    } elseif ($null -ne $pick) {
         if ($trial) { "no exact role evidence" }
         elseif ($pick.evidence.metricKey -ne $role.signals[0]) { "secondary role proxy" }
         if ($pick.comparisonModels -le 1 -and -not $trial) { "sparse role benchmark coverage" }
         if (-not $trial -and $observedModels.Count -lt $eligibleModels.Count) {
             "exact role evidence for $($observedModels.Count) of $($eligibleModels.Count) eligible models"
         }
-        if ($null -eq $pick.taskCost) { "AA task cost unavailable; token rates only" }
+        if ($null -eq $pick.taskCost) { "AA task cost unavailable; token rates shown for this trial only" }
         elseif ($unpriced.Count) { "AA task cost missing for other credible options" }
         if ((Get-ObjectMemberValue $costSource "status") -eq "cached" -and $null -ne $pick.taskCost) { "cached AA cost" }
         if ($null -ne $pick.evidence -and $pick.evidence.cached) { "cached role evidence" }
@@ -172,30 +184,37 @@ function Get-ProfileRecommendation {
         if ($Profile.context -ne "default") { "benchmark does not measure this context tier" }
     })
     $qualityComparison = $null
-    if ($null -ne $pick -and -not $trial) {
+    $qualityLeaders = @(if ($qualityOnly -or ($null -ne $pick -and -not $trial)) {
         foreach ($signal in $role.signals) {
             if (-not $evidenceBySignal.ContainsKey($signal) -or $evidenceBySignal[$signal].leader -le 0) { continue }
             $comparison = $evidenceBySignal[$signal]
-            $valueEvidence = $comparison.rows[$pick.configuration.configurationId]
-            if ($null -ne $valueEvidence -and $valueEvidence.score -eq $comparison.leader) { continue }
-            $leader = $candidates | Where-Object {
-                $row = $comparison.rows[$_.configuration.configurationId]
-                $null -ne $row -and $row.score -eq $comparison.leader
-            } | Sort-Object @{Expression={$null -eq $_.taskCost}}, taskCost,
-                @{Expression={$_.pricing.inputPerMillion}}, @{Expression={$_.pricing.outputPerMillion}},
-                @{Expression={$_.configuration.model}}, @{Expression={$_.configuration.effort}} | Select-Object -First 1
-            $qualityComparison = @{
-                alternative=$leader; evidence=$comparison.rows[$leader.configuration.configurationId]
-                valueEvidence=$valueEvidence; modelCount=$comparison.modelCount
+            if (-not $qualityOnly) {
+                $valueEvidence = $comparison.rows[$pick.configuration.configurationId]
+                if ($null -ne $valueEvidence -and $valueEvidence.score -eq $comparison.leader) { continue }
             }
-            break
+            $leader = Get-AdvisoryBenchmarkLeader $candidates $comparison
+            $entry = @{
+                alternative=$leader; evidence=$comparison.rows[$leader.configuration.configurationId]
+                modelCount=$comparison.modelCount
+            }
+            if (-not $qualityOnly) {
+                $entry.valueEvidence = $valueEvidence
+                $qualityComparison = $entry
+                break
+            }
+            $entry.defaultContextTaskCost = if ($Profile.context -eq "default") { $leader.taskCost } else {
+                $chartConfiguration = @{ modelId=$leader.configuration.model; effort=$leader.configuration.effort; context="default" }
+                Get-ConfigurationAATaskCost $chartConfiguration $costSource $Aliases $identities $Policy.consensusPolicy.staleAfterDays $NowUtc
+            }
+            [pscustomobject]$entry
         }
-    }
+    })
     return [pscustomobject]@{
-        candidate=$pick; qualityComparison=$qualityComparison; premium=$role.premium; gaps=$gaps; secondaryGaps=$secondaryGaps
+        candidate=$pick; qualityComparison=$qualityComparison; qualityLeaders=$qualityLeaders
+        premium=$role.premium; gaps=$gaps; secondaryGaps=$secondaryGaps
         equalPriceAlternative=$equalPriceAlternative; premiumBaseline=$premiumBaseline
-        unpricedAlternative=$(if ($known.Count -and $unpriced.Count) { $unpriced[0] })
-        status=$(if ($null -eq $pick) { "No recommendation" } elseif ($trial) { "Trial only" } else { "Provisional" })
-        confidence=$(if ($null -eq $pick) { "None" } elseif ($gaps.Count) { "Low" } else { "Moderate" })
+        unpricedAlternative=$(if (-not $qualityOnly -and $known.Count -and $unpriced.Count) { $unpriced[0] })
+        status=$(if ($qualityOnly) { "Quality only" } elseif ($null -eq $pick) { "No recommendation" } elseif ($trial) { "Trial only" } else { "Provisional" })
+        confidence=$(if ($qualityOnly) { "n/a" } elseif ($null -eq $pick) { "None" } elseif ($gaps.Count) { "Low" } else { "Moderate" })
     }
 }
