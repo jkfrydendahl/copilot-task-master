@@ -413,8 +413,10 @@ use. Neither the score nor the cost proxy proves that benefit in Copilot.
 
 `scripts/export-public-evidence-pack.ps1` exports a candidate pack without
 running selection or updating launch defaults. Pass `-BaselinePath`,
-`-SourcePacketPath`, a new `-OutputPath`, and the pinned `-AsOfUtc` time. The
-exporter verifies baseline input and source capture hashes, preserves original
+`-SourcePacketPath`, a new `-OutputPath`, and the pinned `-AsOfUtc` time. Use
+`-InputRoot` for the checkout or directory containing the eight baseline inputs
+if they differ from the current checkout. The exporter verifies their hashes
+and the source capture hashes, preserves original
 retrieval dates, and distinguishes legacy-route coverage from inactive metrics.
 Optional `-SupplementalPacketPath` retains hash-verified Banking submissions;
 `-BankingUnitProofPath` additionally admits the compatible standard Banking
