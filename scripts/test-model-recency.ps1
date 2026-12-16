@@ -4,7 +4,6 @@ $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "model-benchmark-evidence.ps1")
 . (Join-Path $PSScriptRoot "model-profile-selection.ps1")
 . (Join-Path $PSScriptRoot "model-policy-config.ps1")
-. (Join-Path $PSScriptRoot "model-review-report.ps1")
 $script:Failed = 0
 $now = [datetime]"2026-09-23Z"
 function Assert-True($Condition, $Message) { if (-not $Condition) { throw $Message } }
@@ -184,18 +183,5 @@ Run-Test "Stable recency still requires two distinct observations and respects c
     Assert-True (Resolve-ProfileSelectionState -CurrentModel old -Selection $s -State $same.state -NowUtc $now).applied "Stable recency prevented confirmation"
     $f.sources.artificialAnalysis.status="cached";$s=Select-RecencyFixture $f
     Assert-True (-not (Resolve-ProfileSelectionState -CurrentModel old -Selection $s -ForceImmediateApply -NowUtc $now).applied) "Recency bypassed cached benchmark protection"
-}
-Run-Test "Report explains newest selection and missing-date fallback with provenance" {
-    $f=New-RecencyFixture
-    foreach ($missing in @($false,$true)) {
-        if ($missing) { $f.sources.artificialAnalysisComponents.Remove("releases") }
-        $s=Select-RecencyFixture $f
-        $r=Resolve-ProfileSelectionState -CurrentModel old -Selection $s -NowUtc $now
-        $result=@{key="quick";selection=$s;resolution=$r;requirement=$f.policy.profileRequirements.quick;fallback=$null;verdicts=$f.verdicts;evidence=@{records=@()}}
-        $report=(Get-ProfileReviewReportLines $result) -join "`n"
-        $term=if($missing){"Recency unavailable"}else{"Newest verified release day wins"}
-        Assert-True ($report.Contains($term) -and $report.Contains("not count as new confirmation observations")) "Recency decision hidden"
-        if (-not $missing) { Assert-True ($report.Contains("2026-09-01") -and $report.Contains("https://artificialanalysis.ai/models/new-low")) "Missing provenance" }
-    }
 }
 if ($script:Failed) { exit 1 }

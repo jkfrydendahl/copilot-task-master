@@ -405,176 +405,22 @@ default because that narrow miss did not justify a 3x premium. The premium
 is worth paying if it reliably avoids enough routing errors or rework in actual
 use. Neither the score nor the cost proxy proves that benefit in Copilot.
 
-<details>
-<summary>Historical policy and frozen evidence tools (not used for advisory selection)</summary>
+### Offline evidence exports
 
-Policy 20 raised Deep Reasoning's ceilings from $10 / $45 to $20 / $75. The
-following describes the historical evidence gates, confirmation and repricing
-kept for replay and parser regression coverage, not the advisory decision path.
+`scripts/export-public-evidence-pack.ps1` exports a candidate pack without
+running selection or updating launch defaults. Pass `-BaselinePath`,
+`-SourcePacketPath`, a new `-OutputPath`, and the pinned `-AsOfUtc` time. The
+exporter verifies baseline input and source capture hashes, preserves original
+retrieval dates, and distinguishes legacy-route coverage from inactive metrics.
+Optional `-SupplementalPacketPath` retains hash-verified Banking submissions;
+`-BankingUnitProofPath` additionally admits the compatible standard Banking
+cohort as numeric evidence. Neither adds a live recommendation route.
 
-Cost comparisons use a configurable aggregate reference basket of 1M uncached input and 100K output tokens across requests within the selected context tier. Reports express this as AI credits (AIC), using GitHub's conversion of **1 AIC = $0.01**. The basket excludes caching and is **not** a predicted task cost or a single oversized prompt. Actual consumption also depends on token use, reasoning, retries and cache reuse; a cheaper basket does not guarantee a cheaper completed task.
-
-Fixed-basket and measured costs normalize floating-point rates through invariant decimal representations before arithmetic, preventing representation noise from creating false savings; no approximate cost-tie tolerance is applied.
-
-**Measured, effort-aware cost (selection policy 19).** Among the configurations that already pass every quality requirement, a value profile prefers the lowest GitHub-repriced cost of the input/output tokens each exact model/effort consumed on one common benchmark workload, not simply the fewest tokens. The workload is Artificial Analysis's canonical Intelligence Index token totals (`canonicalIntelligenceIndexTokenCount`, from the same public model-page payload as the component scores, no API key), repriced as **uncached** input and output tokens at each configuration's own current GitHub rates. Output already includes reasoning, so reasoning is never charged twice, and no effort multiplier is used; AA's own dollar totals are not used. `config/model-policy.json` pins the workload (`measuredCost.workload`, `aa-intelligence-index-canonical-v1`): the parser accepts a row only when it has exactly the nine Intelligence Index evaluations with task counts pinned from [AA's v5.0.1 methodology](https://artificialanalysis.ai/methodology/intelligence-benchmarking) and the published per-task output reproduces the canonical output total. This is an external benchmark-workload cost proxy for ordering configurations, not predicted Copilot task spend, latency or cache behavior. It is a whole-suite workload kept separate from the task-specific quality gates (four existing quality dimensions publish no per-component usage).
-
-The basis is chosen once per profile (`missingUsagePolicy: profile_fallback`). If **any** qualified competitor lacks valid, fresh, comparable usage, the **entire profile** uses the fixed basket above and the report lists the reasons. Usage counts as unavailable for a missing row or alias, cached or stale source data, nonfinite, negative, fractional or non-decomposing counts, an unverified, ambiguous or conflicting release or effort identity, or a mismatched workload. Measured and fixed costs are never mixed, no qualified candidate is dropped to improve coverage, and configurations outside the qualified pool cannot disable measured ranking. An incumbent with no measured usage has unknown AIC and savings rather than a measured-versus-fixed comparison. Cost preference never lowers a quality band, hard price ceiling, stronger-incumbent protection or confirmation rule. LiveBench token fields and AA coding-agent aggregates are not used until their denominators and cache semantics are proven; coverage is limited to the comparison rows on the AA model page, so some profiles will fall back.
-
-Eligibility also requires unexpired locally verified availability, no denylist match, fresh capability metadata, supported effort/context, and verified vision when required. `effortMode: unsupported` uses explicitly mapped `none` evidence and preserves the launcher's omission of `--effort`. Long-context pricing is used where published; otherwise an unbounded published default rate applies. A default rate capped by an input-token threshold cannot price undocumented long-context usage. Missing previously known tiers preserve the model's last-known-good rates and timestamp. New models with unknown capabilities remain visibly unresolved rather than being guessed.
-
-### Evidence and selection
-
-`config/model-ranking-aliases.json` maps AA general-model and LiveBench model/effort pairs to explicit source IDs. AA public components reuse those exact AA identities, but remain separate source observations. Max/xhigh scores cannot stand in for high/medium/low. Onboarding adds verified new variants; unresolved mappings still require investigation. Price refresh alone does not supply capability facts.
-
-AA API aggregates and public components both reject fallback/composite identities and
-conflicting published efforts, including attempts to attach High scores to a native
-no-effort configuration. Structured agent labels normalize the casing of recognized
-efforts (`Max`, `Xhigh`), not unknown efforts or fallback labels. GitHub image-generation
-pricing tables are excluded from language-token pricing; malformed language tables
-still fail explicitly.
-
-- [Artificial Analysis API](https://artificialanalysis.ai/api/v2/language/models/free) supplies the Intelligence Index. AA no longer publishes a Coding Index on this endpoint. Quick, default-development, review and visual-ui decide on LiveBench coding first, then AA Intelligence Index. [AA coding-agent harnesses](https://artificialanalysis.ai/agents/coding-agents) supply specialized Agentic evidence.
-- AA public model pages supply workflow, instruction-following, long-document reasoning and visual-understanding components. One deterministically chosen known-model page supplies the bulk comparison records plus the current model; the adapter does not fetch every model separately or execute page scripts.
-- [LiveBench 1.x](https://livebench.ai/#/release/2026-06-25) supplies explicitly authorized fallback and supporting categories. Release names come from the [official site repository](https://github.com/LiveBench/livebench.github.io/tree/main/public); scores and category definitions come from the published `https://livebench.ai/v1/` files, not older repository copies or LiveBench 2.0. Incomplete categories are unusable, rather than averages of whichever columns happen to exist. Cost-feed failure does not discard quality data.
-- Single-source evidence is allowed with reduced confidence. AA and LiveBench raw scores are never averaged; disagreement from informational alternatives is disclosed, while explicitly required dimensions are binding.
-- All eligible models compete; there is no orchestration shortlist. Family preferences from `config/model-policy.json` are informational fallback suggestions, never benchmark gates or automatic family upgrades.
-
-For data-only acquisition, `Get-AAComponentData -IncludeVersionedBenchmarks` also
-reads the exact `intelligenceIndexEvaluations` slugs `frontiercode-2-0`,
-`terminalbench-4-0` and `critpt-v2-hard`, retaining their native 0-1 scores,
-published release/effort identities and metric-specific fingerprints. Its
-`metricDefinitions` describes units, benchmark identities, lineage and limitations.
-Unknown publication dates and evaluator revisions remain unknown. These AA
-measurements overlap Intelligence Index v5.0; they are not independent
-corroboration, and CritPt is not direct review-quality evidence. The switch is
-off by default, and these metrics have no selection routes or quality bands.
-It does not write snapshots/profiles or replace authenticated AA API aggregates.
-Independently of that switch, `Get-AAComponentData` also returns a separate `usage`
-section with whole-suite canonical input/output token totals for rows whose release
-and effort are verified and whose per-task output decomposes exactly. It is excluded
-from `metricVersions` and `sourceVersion`, so usage alone never creates a benchmark
-observation.
-
-`scripts/export-public-evidence-pack.ps1` exports an offline **candidate** pack
-from the pinned all-nine audit baseline and a captured-source packet
-(`schemaVersion: 1`, `resolvedSources`, `captures`). Supply `-BaselinePath`,
-`-SourcePacketPath`, a new `-OutputPath` and the comparison time `-AsOfUtc`.
-It verifies the eight baseline input hashes and raw captures, preserves original
-retrieval dates, and reports existing-route measurement intersections separately
-from inactive new metrics. It never runs selection or confirmation and refuses
-to overwrite a pack. Additional AA components alone do not meet the agreed
-independent-lineage or complete-coverage acceptance targets.
-`-SupplementalPacketPath` can additionally retain the hash-verified Banking
-admission packet and original published submissions as reference-only evidence.
-Eligibility is recomputed against the frozen baseline; unverified native
-units/ranges are not guessed, converted or admitted to numeric comparisons.
-Adding `-BankingUnitProofPath` opts into the versioned standard Banking cohort:
-the proof packet pins the official v1.0.1 schema/producer URLs, revision, capture
-hashes and retrieval dates. The importer verifies native 0-100 pass^k percentage
-bounds, explicit model/effort and compatible simulator/trial/seed settings,
-then exposes only pass^1 through the existing inactive evidence interface.
-Scores keep their original capture/publication dates. A two-model compatible
-profile cohort is reported as an additional comparable dataset cohort. Unit proof
-alone does not establish independence from frozen aggregates or independent
-result replication; no selection route or quality band is added.
-
-`selectionPolicy.profiles` in `config/model-policy.json` sets the strategy for every profile:
-
-| Profile | Primary deciding metric | Authorized primary fallbacks | Additional required dimensions |
-|---|---|---|---|
-| Quick | LiveBench Coding | AA Intelligence | None; narrow coding tasks |
-| Default Development | LiveBench Coding | AA Intelligence | Instruction following |
-| Agentic Implementation | AA Coding Agent Index | LiveBench Agentic Coding | None; the primary already measures end-to-end agentic coding |
-| Deep Reasoning | AA Intelligence | LiveBench Reasoning | Long-document reasoning |
-| Review | LiveBench Coding | AA Intelligence | Reasoning AND long-document reasoning |
-| Visual/UI | LiveBench Coding | AA Intelligence | Visual understanding |
-| Mechanical | AutomationBench-AA | EnterpriseOps-Gym-AA | Instruction following |
-| Orchestrator | AutomationBench-AA | EnterpriseOps-Gym-AA | Long-document reasoning AND instruction following |
-| Triage | AA Intelligence | LiveBench Reasoning | Instruction following |
-
-All nine profiles use `value_balanced`: the cheapest eligible configuration within the deciding metric's native score band **that also passes every required role dimension**. Each dimension has ordered metric alternatives: reasoning uses AA Intelligence then LiveBench Reasoning; instruction following uses LiveBench then AA IFBench for Orchestrator and Default Development, and AA IFBench then LiveBench for Mechanical and Triage; long-document reasoning uses AA-LCR; visual understanding uses MMMU Pro.
-
-The September 2026 cross-profile coverage audit repaired explicit effort aliases and found larger complete comparison groups with LiveBench instruction following for those two profiles. Other source priorities were preserved; routes are not changed just to produce a desired winner. More complete mappings or broader effort eligibility can raise eligible reference scores and leave a previously qualifying configuration outside a band. Sparse evidence at a particular effort remains an explicit limitation.
-
-The first usable authorized route supplies each dimension's comparable pool, preferring fresh over cached observations. Every pool requires at least **two distinct budget/capability-eligible models**; multiple efforts of one model do not inflate coverage. Set each metric's quality reference independently before intersecting the qualifying configurations. Every required band must pass: an exceptional coding score cannot compensate for weak reasoning, and a low price cannot compensate for missing visual evidence. No weighted average or cross-benchmark score conversion is used. A candidate cannot choose a weaker route simply because it fails the first usable one, and filtering candidates never lowers a reference score.
-
-Only the surviving intersection enters cost selection. **One surviving configuration can win** if each comparison had adequate coverage. Missing evidence excludes that candidate, not all its qualified peers. In normal optimization, if no candidate survives or any dimension lacks comparable coverage, retain the non-retired current configuration with an explicit reason. Retention does **not** certify the incumbent. Force cannot relax these requirements. Sparse coverage can therefore pause optimization, but cannot turn a retired model into a usable result: the mandatory recovery path above applies instead.
-
-Quick's IF scores and Agentic's workflow scores remain explicitly supporting-only. Supporting metrics never become hidden weights, vetoes or replacement routes. General coding cannot authorize an Agentic or Mechanical workflow replacement, and general intelligence cannot rescue Orchestrator. The policy's metric registry records units, ranges, benchmark lineage and limitations; overlapping components are not independent corroboration of their aggregate.
-
-These are external-harness proxies for local task performance, not guarantees: [AutomationBench-AA](https://artificialanalysis.ai/evaluations/automationbench-aa) measures guardrail-adjusted objective completion and prohibits clarifying questions. [EnterpriseOps-Gym-AA](https://artificialanalysis.ai/evaluations/enterprise-ops-gym-aa) uses AA's oracle-tool harness and strict pass@1; it does not test tool discovery or reproduce the original paper's setup. [IFBench](https://artificialanalysis.ai/evaluations/ifbench) is single-turn; [AA-LCR](https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning) measures long-document reasoning, not conversation memory. MMMU Pro measures visual understanding, not UI implementation fidelity. LiveBench coding is a proxy for review quality. BFCL is deferred; there is no family-score inheritance or personal-preference override.
-
-#### Automatic configuration selection
-
-Selection policy 16 introduced profile-independent effort authorization for all nine profiles. Every profile retains the existing `configurationSelection.mode: bounded_effort` and `effortChangePolicy: automatic` interface, authorizing all recognized effort names: `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`. Explicit narrower ranges remain supported for custom policies.
-
-Candidates are the intersection of that authorization and each model's verified CLI-supported efforts, at the profile's fixed context. A published `max` result does not authorize `max` on a model that only supports up to `xhigh`, and effort labels are not silently translated. A controlled model may use `none` only when its capabilities explicitly list it. Models without effort controls keep their one native configuration and exact `none` aliases; this does not assert that they perform no reasoning. Missing capability records and unmatched variants are reported, not guessed.
-
-Effort is an output of evidence-backed selection, not a role-specific prerequisite: compare measured configurations, select the cheapest fully qualified pair within the native quality bands, then carry its model and effective effort together into profile-writing logic. Do not rank a model using an `xhigh` score and run it at `low`, or combine different efforts across required dimensions as proof of one configuration. This effort-selection change preserved budgets, source priorities, metric-specific bands, freshness, incumbent protections and confirmation rules.
-
-`reports\native-effort-selection-preview-v1.json` records a non-activating policy 15/16 comparison using frozen pack v3 at its original November 3 clock, with recomputed eligibility and input/engine hashes. Profiles with complete configuration measurements increase from **5/9 to 9/9**; profiles with qualifying candidates increase from **5/9 to 6/9**. Default Development and Triage gain qualifying candidates. Visual/UI loses its prior cached AA Intelligence qualification when fresh LiveBench Coding becomes usable; no configuration passes both the coding and visual requirements. Review, Visual/UI and Mechanical remain unqualified; Agentic and Triage candidates are additionally held by incumbent protections. Quick and Default Development reach pending recommendations. The preview does not rewrite active profiles or consensus state, and does not declare the original data-pack acceptance targets met.
-
-AA coding-agent variants are resolved automatically from structured page data rather than a hand-maintained list of full leaderboard labels. The adapter retains source variant IDs, provider, published model, harness/version and complete benchmark-component identities. Conservative name-format rules match known CLI models; effort must be explicit unless the model has no effort control. New labels or harness names do not require new aliases, but unknown models still need verified availability, capabilities and pricing. Ambiguous identities or multiple variants for the same model/effort, composite systems, incomplete coverage and incompatible benchmark suites are reported rather than guessed. Legacy cached label-only agent records are not silently upgraded. The upstream host-model slug is optional provenance: it is retained when published and otherwise recorded as null, never inferred. Published model, provider, harness and source variant identity remain required.
-
-Selection policy 18 permits fully qualified replacements even when the incumbent lacks comparable exact-configuration evidence on a primary or required-dimension fallback. Missing incumbent measurements reduce confidence and are disclosed per selected metric; they do not prove an improvement or veto the candidate. Candidate eligibility, exact evidence, freshness, adequate comparison coverage and normal confirmation remain binding. An established stronger primary or qualification basis cannot be downgraded through a weaker fallback, even with force. If no authorized route is usable, the non-retired current assignment stays. Mandatory retirement recovery also bypasses the unusable incumbent's stronger optimization basis. The report distinguishes normal qualification from emergency operational migration. Incumbent provenance belongs to the actual model/effort/context, not to its family or profile name. Manual configuration changes do not inherit another configuration's basis.
-
-Orchestrator retains its $3 / $15 ceilings and workflow, long-document and instruction-following requirements. Broader effort authorization does not directly rewrite `task-profiles.json`; qualified recommendations still use the existing confirmation or explicitly forced review path. Benchmark qualification does not establish reliable Copilot CLI delegation, skill selection, constraint retention or supervision. All profiles show required metrics, comparison coverage, reference scores, bands and per-candidate pass/fail checks outside collapsed evidence details. Any remaining informational scores are labelled separately.
-
-The framework compares **measured configurations**, not the maximum setting by definition: an `xhigh` result can win even if the model supports an unmeasured `max` setting. Each configuration passes its own eligibility gates, and corroboration must match the same model, effort and context. Multiple efforts of one model do not count as independent model coverage. [AA's methodology](https://artificialanalysis.ai/methodology/coding-agents-benchmarking#agent-settings) describes agent variants and normally uses agent-default reasoning settings; it is not a universal maximum-effort comparison. Scores remain external-harness evidence, not Copilot CLI measurements.
-
-An effort change inside the allowed range requires no separate approval. For normal optimization, the same confirmation rules apply to model replacements, effort-only changes, and changes to both: the complete configuration must qualify twice on distinct decision-evidence observations, or once on a forced run. The model and effective effort are applied together; confirmation cannot be borrowed from a different effort of the same model. Native no-effort models retain the stored launcher effort preference, but it is not passed to the model or used as its benchmark identity.
-
-An effort change can alter token consumption and latency without changing the per-token rate. When every qualified configuration has measured benchmark-workload consumption, ranking uses it; otherwise Reference AIC remains a fixed-basket comparison, never an estimate that two effort settings cost the same per task. Even measured benchmark-workload AIC does not predict Copilot task cost or latency, which remain unknown. Token-price ceilings and AIC do not impose a total task or session spending cap.
-
-Each value profile has explicit `qualityBands` keyed by `source.metric`, for example `artificialAnalysisComponents.automationBench` and `artificialAnalysisComponents.enterpriseOpsGym` for Orchestrator. The tolerances are **0.03** for the 0-1 AA coding-agent index and **3 absolute score points** for applicable AA general-model and LiveBench metrics, except **12 absolute LiveBench Coding points** for Review and Visual/UI, introduced in selection policy 17. Their AA Intelligence fallback band remains **3**, and their additional reasoning, long-document and visual requirements are unchanged. Orchestrator's workflow metrics allow an absolute **0.03** gap; policy 18 allows Mechanical an absolute **0.01** gap on both AutomationBench-AA and EnterpriseOps-Gym-AA (one percentage point on these fractional metrics). These are configurable policy choices, not percentages of capability, absolute competence floors, or empirically established task-success thresholds. Bands are not transferred between sources or averaged. Every possible deciding-source metric needs its own band; zero permits only the top score.
-
-`qualification.dimensions` defines additional binding checks with their own ordered `evidenceRoutes` and `qualityBands`. Their tolerances are **3 absolute points** for 0-100 metrics, except **4 points for Default Development's LiveBench instruction following**, **0.05** for AA-LCR long-document reasoning (Orchestrator, Review and Deep Reasoning), and **0.03** for the other 0-1 qualification metrics. These are explicit policy choices, not a claim that different benchmarks measure equivalent capability or have comparable statistical uncertainty. Budgets are unchanged. `qualification.minimumModels` sets the distinct-model coverage requirement (initially two) for every primary and additional comparison.
-
-Selection policy 21 raises only Default Development's LiveBench instruction-following band from 3 to 4. The November 12 frozen replay showed Sonnet 5.5/xhigh passing its coding requirement but missing the previous instruction-following band with a 3.63775-point gap. Its $4 / $20 token-rate ceilings, 3-point coding and AA Intelligence bands, 0.03 AA IFBench fallback band, and all other profiles remain unchanged. The policy edit does not directly rewrite active profiles; recommendations still require a subsequent review and normal confirmation or an explicitly forced run.
-
-For value profiles, `costTieBreak: newest_verified_release` prefers the **newest verified model release day among equal-cost (on the profile's single cost basis), fully qualified candidates**, even if their scores differ inside the allowed bands. AA's explicit release metadata is reconciled across exact configured model aliases, independently of the deciding benchmark. Effort settings of the same model are not different releases. Missing, invalid, future, conflicting or stale release metadata for any tied model disables recency for the entire tie; unknown dates are never ranked as oldest. When recency is unavailable, or release days are equal, prefer the exact qualified incumbent configuration, then primary score, model ID, effort and context. Reports disclose the dates, provenance and fallback. Legacy snapshots without release metadata use this explicit fallback. Release facts are not benchmark publication dates, and metadata changes cannot supply a new confirmation observation; corrected tie facts reset the pending decision's identity. Hard-budget exclusions apply before setting the band's reference score. LiveBench corroboration uses its own band for value profiles rather than requiring the cheaper candidate to be its exact quality leader.
-
-The fixed ceilings replace the former incumbent-relative `maxAutomaticCostIncreasePercent` limit. A more-expensive qualified configuration, including a free-to-paid transition, can apply inside those ceilings. There is no separate premium veto and no automatic increase of the ceilings. An over-budget model is excluded before establishing the eligible quality reference, so adding it cannot raise the quality bar for affordable candidates.
-
-An incumbent without a matched score does not freeze an otherwise fully qualified candidate, including on an authorized fallback. Stronger-basis protection remains in force. Missing incumbent pricing is still not a veto. The candidate still needs its own eligible configuration, fresh pricing, matched evidence and confirmation. Reports disclose missing incumbent evidence rather than claiming a measured quality improvement on those comparisons. Missing incumbent prices leave savings and percentage cost changes unknown; a free-to-paid percentage is also undefined. Matched comparisons use the same source, metric, observation and complete configuration, including native `none` mappings.
-
-Retrieval age and publication age are distinct: retrieval must be within 45 days and a known publication date within 90 days. Unknown publication dates remain unknown and reduce confidence. Metric-scoped fingerprints identify score observations, not publisher methodology-version IDs; agent fingerprints also include variant, harness/version and benchmark-component identities. AA API scores are not substituted with numbers from its public pages. Benchmarks do not prove performance at the profile's requested context length or in the Copilot CLI harness. LLM Stats is not currently an input. Fresh sources take priority over cached sources, subject to stronger-basis protection. If only cached evidence remains, it may inform the recommendation but cannot authorize a change. LiveBench's dated filename is a **suite label**, not the latest results-publication date. The last artifact update is recorded separately; it does not refresh every row's unknown evaluation age. Model release dates and retrieval times are never substituted for score dates.
-
-### Confirmation, retention and reporting
-
-Two distinct observations of the **complete binding evidence** confirm a change to the same model, effective effort and context. Repeated content, older publications, cached observations, or unrelated source failures do not advance confirmation. Changes to a selected required metric can advance confirmation; supporting-only scores or unrelated page changes cannot. All selected required metrics must be fresh to authorize a change. Publication rollback checks cover every selected binding metric, including observations where no candidate qualifies. Failed qualification clears the pending candidate. Changing a selected metric, route, known methodology or harness identity resets pending confirmation. Policy, effort/context and alias fingerprints prevent old evidence from authorizing a new configuration. Strategy, band, ceiling or allowed-range changes also invalidate pending confirmation. A measured decision's identity includes the consumption that ranked it, so pending evidence from another cost basis or other usage cannot confirm it, and repeated retrieval of the same usage never counts as a new observation. Force bypasses only the wait, not value qualification, hard budgets, allowed ranges or the candidate's availability, capabilities, pricing and evidence requirements. No threshold change directly rewrites the current model.
-
-Policy schema 4 defines binding role contracts; ranking snapshot schema 4 stores the separated sources. Confirmation state schema 4 includes complete decision-evidence identities and the incumbent's primary and required-dimension routes. Migration invalidates incompatible pending counts while retaining current assignments, trustworthy provenance, compatible caches and publication rollback history. Unknown historical basis remains unknown rather than being inferred from the new policy. Legacy specialized AA-agent activations retain their unambiguous metric basis; a general AA activation alone cannot establish which historical index was used. The broad policy fingerprint can also reset other profiles' pending counts when policy changes. If evidence is insufficient, the report says **retained**, not **winner**. If no replacement qualifies, even an over-budget incumbent is retained with an explicit warning rather than writing an empty model ID. Automatic changes remain frozen when availability cannot be verified.
-
-The report separates quality leader, recommended candidate, pending change, and configuration actually applied, showing model / effective effort / context. Value profiles also show their eligible quality reference, score gap/band, the cost basis (measured benchmark workload, or the fixed basket with explicit fallback reasons), candidate and incumbent AIC, informational percentage cost change, fixed authorization limits, allowed efforts and any incumbent evidence or pricing gaps. Repeated exclusions and variant gaps are grouped by configuration with all affected profiles. Expandable sections retain the complete per-profile eligibility and benchmark evidence. Fresh capability metadata and valid mappings still require maintenance.
-
-#### Pinned ranking-repair replay
-
-[`ranking-coverage-audit.json`](reports/ranking-coverage-audit.json) records the
-before/after replay of the committed October 30 snapshot, with input hashes,
-per-dimension eligible model counts, exact-configuration checks and selection reasons.
-Both isolated reviews received identical benchmark/discovery inputs and one captured
-public pricing response; the review clock was pinned to the snapshot timestamp.
-The HTML capture remains session-local, not a committed portable replay fixture.
-
-The repairs recover current language-model pricing and one structured agent
-observation, but **did not change any profile selection** in that replay. Under the
-replay's High-only Orchestrator authorization, Orchestrator and Default development
-had empty fully qualifying intersections; Quick and
-Visual/UI lack comparable incumbent evidence on the usable fallback; Agentic retains
-its stronger historical basis; Review, Mechanical and Triage lack sufficient usable
-role comparisons. Deep reasoning remains rankable. The generated repaired tree passed
-all 13 test files before publication.
-
-The later Orchestrator-only high/xhigh authorization is a separate policy correction,
-not part of that unchanged-policy replay.
-
-Missing mappings are not proof that a matching published variant does not exist.
-These blockers need targeted exact-configuration measurements or an explicitly
-justified, versioned policy route; neither invented aliases, LiveBench 1.x/2.0 score
-mixing nor this small advisory routing sample resolves them automatically.
-
-</details>
+For historical qualification, confirmation, and token repricing, see the
+[last README before the advisory switch](https://github.com/jkfrydendahl/copilot-task-master/blob/5840fda8866f1315616c87565851f65ecb908ca2/README.md)
+and the [frozen ranking audit](reports/ranking-coverage-audit.json). The legacy
+report formatter is also available at commit `23c1901`; the monthly review
+does not load or render it.
 
 The implementation uses focused modules under `scripts/`:
 

@@ -2,7 +2,6 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "model-policy-config.ps1")
 . (Join-Path $PSScriptRoot "model-profile-selection.ps1")
-. (Join-Path $PSScriptRoot "model-review-report.ps1")
 $script:Failed = 0
 function Assert-True($Condition, $Message) { if (-not $Condition) { throw $Message } }
 function Run-Test($Name, [scriptblock]$Action) {
@@ -148,8 +147,6 @@ Run-Test "Empty intersections retain the incumbent even with force" {
     $s = Get-ProfileSelection @f
     $r = Resolve-ProfileSelectionState -CurrentModel incumbent -Selection $s -ForceImmediateApply
     Assert-True ($null -eq $s.winner -and -not $r.applied -and $r.status -eq "retained_no_role_qualified_candidate") "Conflicting leaders were blended or requirements relaxed"
-    $text = (Get-RoleQualificationReportLines @{selection=$s}) -join "`n"
-    Assert-True ($text.Contains("not certified") -and $text.Contains("outside_quality_band")) "Retention/failures not explained"
 }
 Run-Test "Missing role evidence excludes that candidate without freezing valid alternatives" {
     $f = New-QualificationFixture "visual-ui"
@@ -356,15 +353,6 @@ Run-Test "Mechanical's qualified fallback replaces an unscored incumbent only af
     $first=Resolve-ProfileSelectionState -CurrentModel incumbent -Selection $s
     $same=Resolve-ProfileSelectionState -CurrentModel incumbent -Selection $s -State $first.state
     Assert-True (-not $same.applied -and $same.state.pending.count -eq 1) "Missing incumbent evidence bypassed distinct-observation confirmation"
-    foreach ($verdict in $f.Verdicts) { $verdict.warningCodes=@();$verdict.capabilities=@{asOf="2026-09-22"} }
-    foreach ($record in $f.Evidence) { $record.harness="fixture" }
-    $report=(Get-ProfileReviewReportLines @{
-        key="mechanical";selection=$s;resolution=$first;requirement=$f.Policy.profileRequirements.mechanical
-        fallback=$null;verdicts=$f.Verdicts;evidence=@{records=$f.Evidence}
-    }) -join "`n"
-    Assert-True ($report.Contains("**Incumbent evidence gap:**") -and $report.Contains("liveBench.instructionFollowing") -and
-        $report.Contains("missing incumbent evidence alone is not a veto") -and
-        $report.Contains("No measured improvement is claimed for these comparisons.")) "Missing qualification comparison was hidden or claimed as an improvement"
     foreach ($record in @($f.Evidence | Where-Object metric -eq instructionFollowing)) { $record.sourceVersion="v2" }
     $confirmed=Resolve-ProfileSelectionState -CurrentModel incumbent -Selection (Get-ProfileSelection @f) -State $same.state
     Assert-True ($confirmed.applied -and $confirmed.finalConfiguration.model -eq "cheap" -and
@@ -441,17 +429,6 @@ Run-Test "Retirement uses primary value ranking before the official successor wi
     Assert-True ($s.qualification.status -eq "retained_insufficient_role_evidence" -and
         -not ($s.qualification.candidates | Where-Object model -eq cheap).qualified) "Normal role requirements relaxed"
     Assert-True ($null -eq (Get-ObjectMemberValue $r.state.incumbentBasis "qualificationRoutes")) "Failed dimensions became an established qualification basis"
-    $text=(Get-RoleQualificationReportLines @{selection=$s}) -join "`n"
-    Assert-True ($text.Contains("Emergency replacement, not certified") -and -not $text.Contains("Current configuration retained")) "Emergency migration misreported as ordinary retention"
-    foreach ($verdict in $f.Verdicts) { $verdict.warningCodes=@();$verdict.capabilities=@{asOf="2026-09-22"} }
-    foreach ($record in $f.Evidence) { $record.harness="fixture" }
-    $profileText=(Get-ProfileReviewReportLines @{
-        key="triage";selection=$s;resolution=$r;requirement=$f.Policy.profileRequirements.triage
-        fallback=$null;verdicts=$f.Verdicts;evidence=@{records=$f.Evidence}
-    }) -join "`n"
-    Assert-True ($profileText.Contains("**Incumbent evidence gap:**") -and
-        $profileText.Contains("Mandatory retirement recovery replaces the unusable incumbent without a confirmation wait") -and
-        -not $profileText.Contains("Candidate qualification, normal confirmation and stronger-basis protection remain binding.")) "Emergency evidence warning claimed normal qualification or confirmation"
     $f.Profile.model="cheap"
     $next=Resolve-ProfileSelectionState -CurrentModel cheap -Selection (Get-ProfileSelection @f) -State $r.state
     Assert-True (-not $next.applied -and $next.finalModel -eq "cheap" -and

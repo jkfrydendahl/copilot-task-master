@@ -3,7 +3,6 @@ $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "model-policy-config.ps1")
 . (Join-Path $PSScriptRoot "model-admissibility.ps1")
 . (Join-Path $PSScriptRoot "model-profile-selection.ps1")
-. (Join-Path $PSScriptRoot "model-review-report.ps1")
 $script:Failed = 0
 function Assert-True($Condition, $Message) { if (-not $Condition) { throw $Message } }
 function Run-Test($Name, [scriptblock]$Action) {
@@ -334,12 +333,6 @@ Run-Test "An incumbent without measured usage has unknown cost and savings, neve
     Assert-True (Step $f -State $same.resolution.state).resolution.applied "A distinct observation did not replace the unscored incumbent"
     Set-EvidenceVersion $f "v1"
     Assert-True (Step $f -State $same.resolution.state -Force).resolution.applied "Approved force did not replace the unscored incumbent"
-    $report = (Get-ProfileReviewReportLines @{
-        key = "quick"; selection = $s; resolution = (Step $f).resolution; requirement = $policy.profileRequirements.quick; fallback = $null
-        verdicts = $f.Verdicts; evidence = @{records = $f.Evidence}
-    }) -join "`n"
-    Assert-True ($report.Contains("**Cost comparison unavailable:**") -and $report.Contains("measured costs are never compared with fixed-basket costs") -and
-        $report.Contains("**Cost basis: measured benchmark workload**")) "The report did not explain the unknown incumbent comparison"
     $withUsage = @(New-EffortPairSpecs) + @(@{model = "old"; effort = "high"; in = 1.5; out = 6; usage = @{in = 3000000000; out = 300000000; reasoning = 100000000}})
     $s = Select-Cost (New-CostFixture $withUsage -IncumbentModel old -IncumbentEffort high)
     Assert-True ($s.costBasis.mode -eq "measured_workload" -and $s.incumbentReferenceAic -eq 630000d -and $s.valueDecision.costIncreasePercent -lt 0) "A measured incumbent was not compared on the same basis"
@@ -478,33 +471,5 @@ Run-Test "Retirement recovery uses the measured basis among qualified configurat
     $missing[1].Remove("usage")
     $s = Step (New-CostFixture $missing -IncumbentModel old -IncumbentEffort high)
     Assert-True ($s.selection.costBasis.mode -eq "fixed_basket" -and $s.selection.costBasis.fallback -and $s.resolution.applied) "Retirement recovery stalled instead of falling back"
-}
-Run-Test "The existing report names the cost basis, the fallback and its reasons without claiming task spend" {
-    $report = {
-        param($Fixture, $Step, $Policy = $policy)
-        (Get-ProfileReviewReportLines @{
-            key = $Fixture.Profile.key; selection = $Step.selection; resolution = $Step.resolution
-            requirement = $Policy.profileRequirements[$Fixture.Profile.key]; fallback = $null
-            verdicts = $Fixture.Verdicts; evidence = @{records = $Fixture.Evidence}
-        }) -join "`n"
-    }
-    $f = New-CostFixture (New-EffortPairSpecs) -IncumbentModel alpha -IncumbentEffort max
-    $text = & $report $f (Step $f)
-    Assert-True ($text.Contains("**Cost basis: measured benchmark workload** (``$workloadId``)") -and
-        $text.Contains("not predicted Copilot task spend, latency or cache behavior") -and
-        $text.Contains("Benchmark-workload usage: candidate **261911.7264 AIC**") -and
-        $text.Contains("Lowest measured benchmark-workload cost") -and -not $text.Contains("Reference usage:")) "Measured report wording is missing"
-    $specs = @(New-EffortPairSpecs) + @(@{model = "gamma"; effort = "high"; score = 81; in = 1; out = 4})
-    $f = New-CostFixture $specs -IncumbentModel alpha -IncumbentEffort max
-    $text = & $report $f (Step $f)
-    Assert-True ($text.Contains("**Cost basis: fixed reference basket (profile fallback).**") -and $text.Contains("usage_missing") -and
-        $text.Contains("Qualified configurations without valid measured usage: gamma / high / default") -and
-        $text.Contains("never mixed") -and $text.Contains("Reference usage:") -and -not $text.Contains("Benchmark-workload usage:")) "Fallback report wording is missing"
-    $fixedPolicy = Copy-PolicyWithMeasuredCost $null
-    $f = New-CostFixture (New-EffortPairSpecs) -IncumbentModel alpha -IncumbentEffort max
-    $selection = Get-ProfileSelection -Profile $f.Profile -Evidence $f.Evidence -Verdicts $f.Verdicts -Policy $fixedPolicy -Aliases @{} -Usage $f.Usage
-    $resolution = Resolve-ProfileSelectionState -CurrentModel alpha -Selection $selection -NowUtc $now
-    $text = & $report $f ([pscustomobject]@{selection = $selection; resolution = $resolution}) $fixedPolicy
-    Assert-True (-not $text.Contains("Cost basis:") -and $text.Contains("Reference usage:") -and $text.Contains("Lowest reference cost")) "Profiles without a measured-cost policy changed their report"
 }
 if ($script:Failed) { exit 1 }
