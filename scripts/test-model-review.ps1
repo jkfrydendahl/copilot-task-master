@@ -87,6 +87,49 @@ try {
     foreach ($phrase in @("Advisory only","beta / max / default","1.014","When paying more is worth it","No relative task saving claimed")) {
         Assert-True ($report.Contains($phrase)) "Advisory report lacks $phrase"
     }
+
+    $tradeoffSource = Get-FixtureAATaskCosts @((New-TaskCostRow "alpha" "max" 1), (New-TaskCostRow "beta" "max" 1.10))
+    $tradeoffSource.fetchedAtUtc = $date
+    $tradeoffArgs = @{
+        Profile=@{key="triage";model="alpha";effort="max";context="default"}; Aliases=$aliases; NowUtc=$now
+        Policy=Get-ModelPolicyConfig (Join-Path $root "config\model-policy.json")
+        Sources=@{artificialAnalysisTaskCosts=$tradeoffSource}
+        Verdicts=@(foreach ($model in @("alpha","beta")) {
+            @{modelId=$model;effort="max";context="default";admissible=$true;pricing=@{inputPerMillion=2;outputPerMillion=10}}
+        })
+        Evidence=@(foreach ($model in @("alpha","beta")) {
+            [pscustomobject]@{model=$model;metricKey="artificialAnalysis.intelligenceIndex";cached=$false;
+                configurationId=(New-ModelConfiguration $model "max" "default").configurationId;
+                score=$(if ($model -eq "alpha") { 50 } else { 55 })}
+        })
+    }
+    $premium = Get-ProfileRecommendation @tradeoffArgs
+    Assert-True ($premium.candidate.configuration.model -eq "beta" -and $premium.premiumBaseline.configuration.model -eq "alpha") `
+        "The cheapest incumbent blocked a qualifying 10% premium for a 10% same-metric improvement"
+    $tradeoffArgs.Profile.model = "beta"
+    $tradeoffArgs.Evidence[1].score = 54
+    Assert-True ((Get-ProfileRecommendation @tradeoffArgs).candidate.configuration.model -eq "alpha") `
+        "The premium incumbent displaced the cheapest option despite a small gain"
+    $tradeoffArgs.Evidence[1].score = 80
+    $tradeoffArgs.Evidence[1].metricKey = "liveBench.reasoning"
+    Assert-True ((Get-ProfileRecommendation @tradeoffArgs).candidate.configuration.model -eq "alpha") `
+        "The premium rule compared scores from different benchmarks"
+
+    $tradeoffArgs.Profile = @{key="deep-reasoning";context="long_context"}
+    for ($i = 0; $i -lt $tradeoffArgs.Verdicts.Count; $i++) {
+        $tradeoffArgs.Verdicts[$i].context = "long_context"
+        $row = $tradeoffArgs.Evidence[$i]
+        $row.configurationId = (New-ModelConfiguration $row.model "max" "long_context").configurationId
+        $row.metricKey = "liveBench.reasoning"
+        $row.score = 80 + 8 * $i
+    }
+    $tie = Get-ProfileRecommendation @tradeoffArgs
+    Assert-True ($tie.candidate.configuration.model -eq "beta" -and $tie.equalPriceAlternative.configuration.model -eq "alpha" -and
+        $null -eq $tie.candidate.taskCost) "Alphabetical order beat stronger evidence at equal long-context rates"
+    $tradeoffArgs.Verdicts[1].pricing.inputPerMillion = 2.1
+    Assert-True ((Get-ProfileRecommendation @tradeoffArgs).candidate.configuration.model -eq "alpha") `
+        "The premium rule treated token rates as task costs"
+
     $sources.artificialAnalysisTaskCosts = @{status="error";message="fixture outage"}
     $cached = Invoke-TaskProfileReview @params -Sources $sources
     $cachedOrch = ($cached.results | Where-Object key -eq "orchestrator").recommendation

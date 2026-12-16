@@ -104,6 +104,35 @@ function Get-ProfileRecommendation {
     $pick = if ($known.Count) {
         $known | Sort-Object taskCost, @{Expression={$_.configuration.model}}, @{Expression={$_.configuration.effort}} | Select-Object -First 1
     } elseif ($unpriced.Count) { $unpriced[0] }
+    $equalPriceAlternative = $null
+    $premiumBaseline = $null
+    if ($null -ne $pick -and -not $trial) {
+        $sameMetric = @($pool | Where-Object { $_.evidence.metricKey -eq $pick.evidence.metricKey })
+        $strongerAtSamePrice = $sameMetric | Where-Object {
+            $_.evidence.score -gt $pick.evidence.score -and (
+                ($null -ne $pick.taskCost -and $_.taskCost -eq $pick.taskCost) -or
+                ($null -eq $pick.taskCost -and $_.pricing.inputPerMillion -eq $pick.pricing.inputPerMillion -and
+                    $_.pricing.outputPerMillion -eq $pick.pricing.outputPerMillion)
+            )
+        } | Sort-Object @{Expression={$_.evidence.score};Descending=$true},
+            @{Expression={$_.configuration.model}}, @{Expression={$_.configuration.effort}} | Select-Object -First 1
+        if ($null -ne $strongerAtSamePrice) {
+            $equalPriceAlternative = $pick
+            $pick = $strongerAtSamePrice
+        }
+        if ($pick.taskCost -gt 0) {
+            $worthPremium = $sameMetric | Where-Object {
+                $_.taskCost -gt $pick.taskCost -and ($_.taskCost / $pick.taskCost) -le 1.10 -and
+                    ($_.evidence.score / $pick.evidence.score) -ge 1.10
+            } | Sort-Object @{Expression={$_.evidence.score};Descending=$true},taskCost,
+                @{Expression={$_.configuration.model}}, @{Expression={$_.configuration.effort}} | Select-Object -First 1
+            if ($null -ne $worthPremium) {
+                $premiumBaseline = $pick
+                $equalPriceAlternative = $null
+                $pick = $worthPremium
+            }
+        }
+    }
     $gaps = @(if ($null -ne $pick) {
         if ($trial) { "no exact role evidence" }
         elseif ($pick.evidence.metricKey -ne $role.signals[0]) { "secondary role proxy" }
@@ -125,6 +154,7 @@ function Get-ProfileRecommendation {
     }
     return [pscustomobject]@{
         candidate=$pick; upgrade=$upgrade; premium=$role.premium; gaps=$gaps
+        equalPriceAlternative=$equalPriceAlternative; premiumBaseline=$premiumBaseline
         unpricedAlternative=$(if ($known.Count -and $unpriced.Count) { $unpriced[0] })
         status=$(if ($null -eq $pick) { "No recommendation" } elseif ($trial) { "Trial only" } else { "Provisional" })
         confidence=$(if ($null -eq $pick) { "None" } elseif ($gaps.Count) { "Low" } else { "Moderate" })

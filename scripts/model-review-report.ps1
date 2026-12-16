@@ -364,6 +364,7 @@ function Get-AdvisoryTaskProfileReport {
     $lines.Add("")
     $lines.Add("AA task cost is weighted cost per Intelligence Index task at publisher prices, not Copilot spend. Unknown task costs are not compared against known task costs; where no costs exist, token rates only order suggestions.")
     $lines.Add("The first observed role signal is used. Scores within 15% of the observed leader on that same metric are a shortlist heuristic, not a task-success threshold. A missing signal lowers confidence; no role evidence yields a trial only. The incumbent has no special protection.")
+    $lines.Add("A higher score on the same benchmark breaks an equal-price tie. Up to 10% more AA task cost is accepted for at least 10% higher on that same benchmark; the premium rule does not use token rates.")
     $lines.Add("")
     $lines.Add("| Profile | Current configuration | Advisory configuration | Outcome / confidence | AA USD per task | GitHub input / output USD per M | When paying more is worth it |")
     $lines.Add("|---|---|---|---|---|---|---|")
@@ -383,6 +384,15 @@ function Get-AdvisoryTaskProfileReport {
         $lines.Add("### $($result.key)")
         if ($null -ne $record) {
             $lines.Add("Evidence: **$(Format-ModelReportValue $record.metricKey) $(Format-ModelReportNumber $record.score)** ($($recommendation.candidate.comparisonModels) comparable models). $(Format-ModelReportValue $record.limitation)")
+        }
+        if ($null -ne $recommendation.equalPriceAlternative) {
+            $alternative = $recommendation.equalPriceAlternative
+            $basis = if ($null -eq $alternative.taskCost) { "equal GitHub token rates, not measured task cost" } else { "equal AA task cost" }
+            $lines.Add("Tie broken by a higher score on the same metric: $(Format-ModelReportNumber $record.score) vs. $(Format-ModelReportNumber $alternative.evidence.score) for **$(Format-ModelReportConfiguration $alternative.configuration)** ($basis).")
+        }
+        if ($null -ne $recommendation.premiumBaseline) {
+            $baseline = $recommendation.premiumBaseline
+            $lines.Add("Small premium over **$(Format-ModelReportConfiguration $baseline.configuration)**: $(Format-ModelReportNumber $recommendation.candidate.taskCost) vs. $(Format-ModelReportNumber $baseline.taskCost) USD per AA task for a score of $(Format-ModelReportNumber $record.score) vs. $(Format-ModelReportNumber $baseline.evidence.score) on the same metric.")
         }
         if ($recommendation.gaps.Count) {
             $lines.Add("Confidence limits: $(Format-ModelReportValue ($recommendation.gaps -join '; ')).")

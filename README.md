@@ -351,7 +351,7 @@ These are fixed standing authorization limits, not spending targets. They do not
 
 ### Recommendation policy
 
-Recommend the cheapest eligible model, effort and context with credible evidence
+Start with the cheapest eligible model, effort and context with credible evidence
 for the job. Use one available role signal, in the order defined in
 `scripts/model-recommendation.ps1`; the shortlist allows a 15% relative gap on
 that same metric as a heuristic, not a task-success threshold. Do not intersect
@@ -369,6 +369,12 @@ cost of a successful Copilot task. Missing AA costs do not invalidate an
 otherwise credible candidate. Show unpriced alternatives; if no comparable
 task costs are available, order suggestions by input then output token rate
 and do not claim task savings. Do not use default-context costs for long context.
+
+At equal AA task cost, or equal input and output rates when no AA costs are
+available, prefer the higher score on the same metric. A costed option can
+displace the cheapest choice if it costs at most 10% more per AA task and
+scores at least 10% higher on the same role metric. Don't apply this premium
+rule to token rates or compare scores across benchmarks.
 
 **Worked example — Orchestrator.** In the December 16 evidence, GPT-6.2 Sol
 `max` scored 0.713 on AutomationBench at $1.01 per AA task. Gemini 4 Hydrogen
