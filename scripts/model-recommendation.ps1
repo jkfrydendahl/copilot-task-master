@@ -54,19 +54,28 @@ function Get-AdvisoryBenchmarkLeader {
     param($Candidates, $Comparison)
     $Candidates | Where-Object {
         $row = $Comparison.rows[$_.configuration.configurationId]
-        $null -ne $row -and $row.score -eq $Comparison.leader
+        $null -ne $row -and (ConvertTo-ModelDecimal $row.score) -eq $Comparison.leader
     } | Sort-Object @{Expression={$null -eq $_.taskCost}}, taskCost,
         @{Expression={$_.configuration.model}}, @{Expression={$_.configuration.effort}} | Select-Object -First 1
 }
 
 function Get-ProfileRecommendation {
     param($Profile, [object[]]$Verdicts, [object[]]$Evidence, [hashtable]$Policy,
-        [hashtable]$Aliases, $Sources, [datetime]$NowUtc)
+        [hashtable]$Aliases, $Sources, [datetime]$NowUtc, $OnboardingProofs)
 
     $role = $script:RecommendationRoles[$Profile.key]
     if ($null -eq $role) { throw "Missing advisory role: $($Profile.key)" }
     $costSource = Get-ObjectMemberValue $Sources "artificialAnalysisTaskCosts"
-    $identities = Get-ObjectMemberValue (Get-ObjectMemberValue $Sources "artificialAnalysisComponents") "identities"
+    $components = Get-ObjectMemberValue $Sources "artificialAnalysisComponents"
+    $maxAge = $Policy.consensusPolicy.staleAfterDays
+    $identities = if ((Get-ObjectMemberValue $components "status") -in @("ok", "cached") -and
+        (Test-ModelDataFresh (Get-ObjectMemberValue $components "fetchedAtUtc") $maxAge $NowUtc)) {
+        Get-ObjectMemberValue $components "identities"
+    }
+    $costOptions = @{
+        Source=$costSource; Aliases=$Aliases; ComponentIdentities=$identities; MaxAgeDays=$maxAge; NowUtc=$NowUtc
+        OnboardingProofs=$OnboardingProofs; Diagnostics=[System.Collections.Generic.List[string]]::new()
+    }
     $eligible = @{}
     foreach ($verdict in ($Verdicts | Where-Object admissible)) {
         $configuration = New-ModelConfiguration -Model $verdict.modelId -Effort $verdict.effort -Context $verdict.context
@@ -82,9 +91,9 @@ function Get-ProfileRecommendation {
             if ($group.Count -eq 1) { $byConfiguration[$group.Name] = $group.Group[0] }
         }
         if (-not $byConfiguration.Count) { continue }
-        $leader = ($byConfiguration.Values | Measure-Object -Property score -Maximum).Maximum
+        $leader = ConvertTo-ModelDecimal ($byConfiguration.Values | Measure-Object -Property score -Maximum).Maximum
         $minimum = if ($Profile.key -in @("deep-reasoning","review") -and $signal -in @(
-            "liveBench.reasoning","artificialAnalysis.intelligenceIndex")) { $leader - 2 } else { 0.90 * $leader }
+            "liveBench.reasoning","artificialAnalysis.intelligenceIndex")) { $leader - 2 } else { $leader * 0.90d }
         $evidenceBySignal[$signal] = @{
             rows=$byConfiguration
             leader=$leader; minimum=$minimum
@@ -105,12 +114,12 @@ function Get-ProfileRecommendation {
             }
         }
         $fit = if ($null -eq $record) { "unknown" }
-            elseif ($record.score -gt 0 -and $record.score -ge $comparison.minimum) { "credible" }
+            elseif ($record.score -gt 0 -and (ConvertTo-ModelDecimal $record.score) -ge $comparison.minimum) { "credible" }
             else { "weaker" }
         [pscustomobject]@{
             configuration=$configuration; pricing=$verdict.pricing; evidence=$record; fit=$fit
             comparisonModels=$(if ($null -ne $comparison) { $comparison.modelCount } else { 0 })
-            taskCost=Get-ConfigurationAATaskCost $verdict $costSource $Aliases $identities $Policy.consensusPolicy.staleAfterDays $NowUtc
+            taskCost=Get-ConfigurationAATaskCost -Configuration $verdict @costOptions
         }
     })
 
@@ -142,8 +151,8 @@ function Get-ProfileRecommendation {
         }
         if ($pick.taskCost -gt 0) {
             $worthPremium = $sameMetric | Where-Object {
-                $_.taskCost -gt $pick.taskCost -and ($_.taskCost / $pick.taskCost) -le 1.10 -and
-                    ($_.evidence.score / $pick.evidence.score) -ge 1.10
+                $_.taskCost -gt $pick.taskCost -and ($_.taskCost / 1.10d) -le $pick.taskCost -and
+                    (ConvertTo-ModelDecimal $_.evidence.score) -ge ((ConvertTo-ModelDecimal $pick.evidence.score) * 1.10d)
             } | Sort-Object @{Expression={$_.evidence.score};Descending=$true},taskCost,
                 @{Expression={$_.configuration.model}}, @{Expression={$_.configuration.effort}} | Select-Object -First 1
             if ($null -ne $worthPremium) {
@@ -154,9 +163,9 @@ function Get-ProfileRecommendation {
         }
         $comparison = $evidenceBySignal[$pick.evidence.metricKey]
         $nearMiss = $candidates | Where-Object {
-            $_.fit -eq "weaker" -and $null -ne $_.taskCost -and $pick.taskCost -gt (1.10 * $_.taskCost) -and
+            $_.fit -eq "weaker" -and $null -ne $_.taskCost -and ($pick.taskCost / 1.10d) -gt $_.taskCost -and
                 $_.evidence.metricKey -eq $pick.evidence.metricKey -and $_.evidence.score -gt 0 -and
-                ($comparison.minimum - $_.evidence.score) -le (0.005 * $comparison.leader)
+                ($comparison.minimum - (ConvertTo-ModelDecimal $_.evidence.score)) -le (0.005d * $comparison.leader)
         } | Sort-Object taskCost, @{Expression={$_.evidence.score};Descending=$true},
             @{Expression={$_.configuration.model}}, @{Expression={$_.configuration.effort}} | Select-Object -First 1
         if ($null -ne $nearMiss) {
@@ -172,7 +181,7 @@ function Get-ProfileRecommendation {
             if ($signal -eq $pick.evidence.metricKey -or -not $evidenceBySignal.ContainsKey($signal)) { continue }
             $comparison = $evidenceBySignal[$signal]
             $record = $comparison.rows[$pick.configuration.configurationId]
-            if ($null -ne $record -and $record.score -lt $comparison.minimum) {
+            if ($null -ne $record -and (ConvertTo-ModelDecimal $record.score) -lt $comparison.minimum) {
                 [pscustomobject]@{ metricKey=$signal; score=$record.score; leader=$comparison.leader; cached=$record.cached }
             }
         }
@@ -205,7 +214,7 @@ function Get-ProfileRecommendation {
             $comparison = $evidenceBySignal[$signal]
             if (-not $qualityOnly) {
                 $valueEvidence = $comparison.rows[$pick.configuration.configurationId]
-                if ($null -ne $valueEvidence -and $valueEvidence.score -eq $comparison.leader) { continue }
+                if ($null -ne $valueEvidence -and (ConvertTo-ModelDecimal $valueEvidence.score) -eq $comparison.leader) { continue }
             }
             $leader = Get-AdvisoryBenchmarkLeader $candidates $comparison
             $entry = @{
@@ -219,7 +228,7 @@ function Get-ProfileRecommendation {
             }
             $entry.defaultContextTaskCost = if ($Profile.context -eq "default") { $leader.taskCost } else {
                 $chartConfiguration = @{ modelId=$leader.configuration.model; effort=$leader.configuration.effort; context="default" }
-                Get-ConfigurationAATaskCost $chartConfiguration $costSource $Aliases $identities $Policy.consensusPolicy.staleAfterDays $NowUtc
+                Get-ConfigurationAATaskCost -Configuration $chartConfiguration @costOptions
             }
             [pscustomobject]$entry
         }
@@ -228,6 +237,7 @@ function Get-ProfileRecommendation {
         candidate=$(if ($null -eq $closeCall) { $pick })
         closeCall=$closeCall; qualityComparison=$qualityComparison; qualityLeaders=$qualityLeaders
         premium=$role.premium; gaps=$gaps; secondaryGaps=$secondaryGaps
+        diagnostics=@($costOptions.Diagnostics | Sort-Object -Unique)
         equalPriceAlternative=$equalPriceAlternative; premiumBaseline=$premiumBaseline
         unpricedAlternative=$(if (-not $qualityOnly -and $null -eq $closeCall -and $known.Count -and $unpriced.Count) { $unpriced[0] })
         status=$(if ($null -ne $closeCall) { "Close call" } elseif ($qualityOnly) { "Quality only" } elseif ($null -eq $pick) { "No recommendation" } elseif ($trial) { "Trial only" } else { "Provisional" })

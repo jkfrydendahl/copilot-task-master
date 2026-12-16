@@ -179,9 +179,10 @@ function Invoke-TaskProfileReview {
         )
         $evidence = Get-ProfileBenchmarkEvidence -Profile $profile -Configurations $candidates.configurations -Sources $resolvedSources `
             -Aliases $aliases -Capabilities $capabilities -Policy $policy -Metrics (Get-ProfileAdvisoryMetrics $profile.key) -NowUtc $NowUtc
-        $evidence.diagnostics = @($candidates.diagnostics) + @($evidence.diagnostics)
         $recommendation = Get-ProfileRecommendation -Profile $profile -Evidence $evidence.records -Verdicts $recommendationVerdicts `
-            -Policy $policy -Aliases $aliases -Sources $resolvedSources -NowUtc $NowUtc
+            -Policy $policy -Aliases $aliases -Sources $resolvedSources -NowUtc $NowUtc `
+            -OnboardingProofs (Get-ObjectMemberValue $onboarding.aliases "onboardingProofs")
+        $evidence.diagnostics = @($candidates.diagnostics) + @($evidence.diagnostics) + @($recommendation.diagnostics)
         $results.Add([pscustomobject]@{
             key = $profile.key
             currentConfiguration = $currentConfiguration

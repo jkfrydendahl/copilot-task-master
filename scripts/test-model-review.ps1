@@ -36,16 +36,17 @@ try {
     Copy-Item (Join-Path $repo "config\model-policy.json") (Join-Path $root "config")
     $before = Get-FileHash $profilesPath
     $models = @("alpha","beta","gamma","denied")
-    $caps = @{}; $aliases = @{}; $prices = @{}
+    $caps = @{}; $aliases = @{}; $prices = @{}; $proofs = @{}
     foreach ($model in $models) {
         $caps[$model] = @{asOf=$date;capabilitySource="fixture";vision=$true;visionSource="fixture";
             supportedContexts=@("default","long_context");supportedEfforts=@("high","max")}
         $aliases[$model] = @{artificialAnalysis=@{max=$model};liveBench=@{max=$model}}
+        $proofs["$model/artificialAnalysis/max"] = @{alias=$model;effort="max";releaseId=$model}
         $prices[$model] = $model
     }
     Write-ModelJsonAtomic (Join-Path $root "config\model-capabilities.json") `
         @{schemaVersion=2;generatedDate=$date;freshnessThresholdDays=60;models=$caps}
-    Write-ModelJsonAtomic (Join-Path $root "config\model-ranking-aliases.json") @{schemaVersion=2;aliases=$aliases}
+    Write-ModelJsonAtomic (Join-Path $root "config\model-ranking-aliases.json") @{schemaVersion=2;aliases=$aliases;onboardingProofs=$proofs}
     Write-ModelJsonAtomic (Join-Path $root "config\model-pricing-aliases.json") @{schemaVersion=1;aliases=$prices}
     $sources = @{
         artificialAnalysisTaskCosts=$aaa
@@ -78,7 +79,7 @@ try {
         $null -eq $_.recommendation.candidate -and -not $_.recommendation.qualityLeaders.Count
     }).Count -eq 0) "Advisory coverage did not reach all nine profiles"
     Assert-True ($rec.candidate.configuration.model -eq "beta" -and $rec.candidate.configuration.effort -eq "max" -and
-        $rec.candidate.taskCost -eq 1.014 -and $rec.candidate.evidence.score -eq 0.713) "Higher token rate beat lower published task cost, or missing evidence vetoed beta"
+        $rec.candidate.taskCost -eq 1.014d -and $rec.candidate.evidence.score -eq 0.713) "Higher token rate beat lower published task cost, or missing evidence vetoed beta"
     Assert-True ($rec.qualityComparison.alternative.configuration.model -eq "alpha" -and $rec.qualityComparison.valueEvidence.score -eq 0.713 -and
         $rec.unpricedAlternative.configuration.model -eq "gamma" -and
         $rec.confidence -eq "Low") "Unpriced option, premium or confidence limit not explained"
@@ -92,7 +93,7 @@ try {
     Assert-True ($deep.status -eq "Quality only" -and $null -eq $deep.candidate -and
         $deep.qualityLeaders[0].alternative.configuration.model -eq "alpha" -and
         $deep.qualityLeaders[0].evidence.metricKey -eq "liveBench.reasoning" -and
-        $deep.qualityLeaders[0].defaultContextTaskCost -eq 3.16 -and
+        $deep.qualityLeaders[0].defaultContextTaskCost -eq 3.16d -and
         $null -eq $deep.qualityLeaders[0].alternative.taskCost) "Default chart cost leaked into a long-context recommendation or was hidden"
     Assert-True (-not (Test-ObjectMember $run.snapshot "consensus") -and (Get-FileHash $profilesPath).Hash -eq $before.Hash) "Advisory review wrote launch or confirmation state"
     Assert-True (Test-Path (Join-Path $root "data\model-pricing-snapshot.json")) "Pricing evidence was not persisted"
@@ -114,10 +115,28 @@ try {
         "A narrow miss with a large task-cost premium did not show both options without a winner"
     $sources.artificialAnalysisComponents.models.alpha.automationBench = 0.79
 
+    $aaa.models.beta.releaseId = "different-release"
+    $wrongReleaseRun = Invoke-TaskProfileReview @params -Sources $sources
+    $wrongRelease = ($wrongReleaseRun.results | Where-Object key -eq "orchestrator").recommendation
+    $wrongReleaseReport = Get-Content (Join-Path $root "reports\task-profile-review.md") -Raw
+    Assert-True ($wrongRelease.candidate.configuration.model -eq "alpha" -and
+        $wrongReleaseReport.Contains("beta/max: AA task cost 'beta' has an unverified or conflicting release/effort identity")) `
+        "A task cost for another release bypassed the persisted proof when component identity was unavailable"
+    $aaa.models.beta.releaseId = "beta"
+
+    $sources.artificialAnalysisComponents.models.alpha.automationBench = 0.502
+    $sources.artificialAnalysisComponents.models.beta.automationBench = 0.4518
+    $boundaryRun = Invoke-TaskProfileReview @params -Sources $sources
+    $boundary = ($boundaryRun.results | Where-Object key -eq "orchestrator").recommendation
+    Assert-True ($boundary.status -eq "Provisional" -and $boundary.candidate.configuration.model -eq "beta") `
+        "The exact 10% boundary erroneously excluded the cheaper model"
+    $sources.artificialAnalysisComponents.models.alpha.automationBench = 0.79
+    $sources.artificialAnalysisComponents.models.beta.automationBench = 0.713
+
     $tradeoffSource = Get-FixtureAATaskCosts @((New-TaskCostRow "alpha" "max" 1), (New-TaskCostRow "beta" "max" 1.10))
     $tradeoffSource.fetchedAtUtc = $date
     $tradeoffArgs = @{
-        Profile=@{key="triage";model="alpha";effort="max";context="default"}; Aliases=$aliases; NowUtc=$now
+        Profile=@{key="triage";model="alpha";effort="max";context="default"}; Aliases=$aliases; NowUtc=$now; OnboardingProofs=$proofs
         Policy=Get-ModelPolicyConfig (Join-Path $root "config\model-policy.json")
         Sources=@{artificialAnalysisTaskCosts=$tradeoffSource}
         Verdicts=@(foreach ($model in @("alpha","beta")) {

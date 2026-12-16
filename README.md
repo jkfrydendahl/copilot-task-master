@@ -375,8 +375,10 @@ change a launch default.
 
 The default cost proxy is the versioned
 [AA Intelligence Index chart](https://artificialanalysis.ai/en/evaluations/artificial-analysis-intelligence-index)'s
-published weighted USD cost per task, matched by exact model and effort in the
-default context. It uses AA's workload and prices, not Copilot billings or the
+published weighted USD cost per task, matched by exact model release and effort in
+the default context. The chart row must agree with a recorded AA onboarding proof
+or a verified AA component identity; conflicting evidence makes the cost unusable.
+It uses AA's workload and prices, not Copilot billings or the
 cost of a successful Copilot task. Missing AA costs do not invalidate an
 otherwise credible candidate. If the shortlist has no comparable task costs,
 show benchmark leaders rather than picking a winner by token rate. This

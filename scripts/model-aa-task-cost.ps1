@@ -57,7 +57,8 @@ function Get-AATaskCostData {
 
 function Get-ConfigurationAATaskCost {
     param($Configuration, $Source, [hashtable]$Aliases, $ComponentIdentities,
-        [int]$MaxAgeDays, [datetime]$NowUtc)
+        [int]$MaxAgeDays, [datetime]$NowUtc, $OnboardingProofs,
+        [System.Collections.Generic.List[string]]$Diagnostics)
 
     if ($Configuration.context -ne "default" -or (Get-ObjectMemberValue $Source "status") -notin @("ok", "cached") -or
         [string]::IsNullOrWhiteSpace([string](Get-ObjectMemberValue $Source "datasetVersion")) -or
@@ -71,12 +72,26 @@ function Get-ConfigurationAATaskCost {
     })
     if ($uses.Count -ne 1) { return $null }
     $row = Get-ObjectMemberValue (Get-ObjectMemberValue $Source "models") $alias
+    if ($null -eq $row) { return $null }
+    $release = Get-ObjectMemberValue $row "releaseId"
+    $effort = $Configuration.effort
+    $proof = Get-ObjectMemberValue $OnboardingProofs "$($Configuration.modelId)/artificialAnalysis/$effort"
     $identity = Get-ObjectMemberValue $ComponentIdentities $alias
-    if ($null -ne $identity -and
-        ((Get-ObjectMemberValue $identity "status") -ne "verified" -or
-            (Get-ObjectMemberValue $identity "releaseId") -cne (Get-ObjectMemberValue $row "releaseId") -or
-            (Get-ObjectMemberValue $identity "effort") -cne $Configuration.effort)) { return $null }
-    if ((Get-ObjectMemberValue $row "effort") -cne $Configuration.effort -or
-        -not (Test-ModelScore (Get-ObjectMemberValue $row "usdPerTask") 0 ([double]::MaxValue))) { return $null }
-    return [double]$row.usdPerTask
+    if (-not $release -or (Get-ObjectMemberValue $row "effort") -cne $effort -or
+        ($null -eq $proof -and $null -eq $identity) -or
+        ($null -ne $proof -and ((Get-ObjectMemberValue $proof "alias") -cne $alias -or
+            (Get-ObjectMemberValue $proof "releaseId") -cne $release -or (Get-ObjectMemberValue $proof "effort") -cne $effort)) -or
+        ($null -ne $identity -and ((Get-ObjectMemberValue $identity "status") -ne "verified" -or
+            (Get-ObjectMemberValue $identity "releaseId") -cne $release -or (Get-ObjectMemberValue $identity "effort") -cne $effort))) {
+        if ($null -ne $Diagnostics) {
+            $Diagnostics.Add("$($Configuration.modelId)/${effort}: AA task cost '$alias' has an unverified or conflicting release/effort identity")
+        }
+        return $null
+    }
+    $cost = Get-ObjectMemberValue $row "usdPerTask"
+    if (-not (Test-ModelScore $cost 0 ([double]::MaxValue)) -or $cost -ge [double][decimal]::MaxValue) {
+        if ($null -ne $Diagnostics) { $Diagnostics.Add("${alias}: invalid AA task cost") }
+        return $null
+    }
+    return ConvertTo-ModelDecimal $cost
 }
