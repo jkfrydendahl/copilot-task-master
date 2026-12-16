@@ -199,6 +199,17 @@ function Get-ProfileRecommendation {
         if (-not $trial -and $observedModels.Count -lt $eligibleModels.Count) {
             "exact role evidence for $($observedModels.Count) of $($eligibleModels.Count) eligible models"
         }
+        if (-not $trial -and $null -eq $closeCall) {
+            $costBaseline = if ($null -ne $premiumBaseline) { $premiumBaseline.taskCost } else { $pick.taskCost }
+            $cheaperModel = $candidates | Where-Object {
+                $_.fit -eq "unknown" -and $_.configuration.model -ne $pick.configuration.model -and
+                    $null -ne $_.taskCost -and $_.taskCost -lt $costBaseline
+            } | Sort-Object taskCost, @{Expression={$_.configuration.model}}, @{Expression={$_.configuration.effort}} |
+                Select-Object -First 1
+            if ($null -ne $cheaperModel) {
+                "cheaper model $($cheaperModel.configuration.model) ($($cheaperModel.configuration.effort)) lacks deciding evidence"
+            }
+        }
         if ($null -eq $pick.taskCost) { "AA task cost unavailable; token rates shown for this trial only" }
         elseif ($unpriced.Count) { "AA task cost missing for other credible options" }
         if ((Get-ObjectMemberValue $costSource "status") -eq "cached" -and $null -ne $pick.taskCost) { "cached AA cost" }
