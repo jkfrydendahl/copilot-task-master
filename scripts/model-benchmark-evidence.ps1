@@ -50,6 +50,7 @@ function Get-ProfileBenchmarkEvidence {
         [Parameter(Mandatory)][hashtable]$Aliases,
         [hashtable]$Capabilities = @{},
         [Parameter(Mandatory)][hashtable]$Policy,
+        [string[]]$Metrics,
         [datetime]$NowUtc = [datetime]::UtcNow
     )
     $records = [System.Collections.Generic.List[object]]::new()
@@ -61,14 +62,20 @@ function Get-ProfileBenchmarkEvidence {
     }
     $contract = $Policy.selectionPolicy.profiles[$Profile.key]
     $modelReleases = @{}
-    foreach ($model in @($Configurations | ForEach-Object model | Sort-Object -Unique)) {
-        $modelReleases[$model] = Get-ModelReleaseEvidence -Model $model -Source (Get-ObjectMemberValue $Sources "artificialAnalysisComponents") `
-            -Aliases $Aliases -StaleAfterDays $Policy.consensusPolicy.staleAfterDays -NowUtc $NowUtc
+    $advisory = $PSBoundParameters.ContainsKey("Metrics")
+    $qualificationMetrics = @()
+    if ($advisory) {
+        $metricKeys = $Metrics
+    } else {
+        foreach ($model in @($Configurations | ForEach-Object model | Sort-Object -Unique)) {
+            $modelReleases[$model] = Get-ModelReleaseEvidence -Model $model -Source (Get-ObjectMemberValue $Sources "artificialAnalysisComponents") `
+                -Aliases $Aliases -StaleAfterDays $Policy.consensusPolicy.staleAfterDays -NowUtc $NowUtc
+        }
+        $qualificationMetrics = @(foreach ($dimension in @(Get-ObjectMemberValue (Get-ObjectMemberValue $contract "qualification") "dimensions")) {
+            if ($null -ne $dimension) { $dimension.evidenceRoutes }
+        })
+        $metricKeys = @(@($contract.evidenceRoutes) + $qualificationMetrics + @($contract.supportingMetrics) | Select-Object -Unique)
     }
-    $qualificationMetrics = @(foreach ($dimension in @(Get-ObjectMemberValue (Get-ObjectMemberValue $contract "qualification") "dimensions")) {
-        if ($null -ne $dimension) { $dimension.evidenceRoutes }
-    })
-    $metricKeys = @(@($contract.evidenceRoutes) + $qualificationMetrics + @($contract.supportingMetrics) | Select-Object -Unique)
     foreach ($metricKey in $metricKeys) {
         $definition = $Policy.evidenceMetrics[$metricKey]
         $sourceName = $definition.source
@@ -187,7 +194,7 @@ function Get-ProfileBenchmarkEvidence {
                 sourceVersion = $observation.version
                 metricIdentity = $observation.identity
                 metricKey = $metricKey
-                evidenceRole = if ($metricKey -in $contract.evidenceRoutes) { "deciding" } elseif ($metricKey -in $qualificationMetrics) { "qualification" } else { "supporting" }
+                evidenceRole = if ($advisory) { "advisory" } elseif ($metricKey -in $contract.evidenceRoutes) { "deciding" } elseif ($metricKey -in $qualificationMetrics) { "qualification" } else { "supporting" }
                 scale = $definition.scale
                 limitation = $definition.limitation
                 lineage = $definition.lineage
@@ -210,7 +217,9 @@ function Get-ProfileBenchmarkEvidence {
     return [pscustomobject]@{
         records = @($records)
         diagnostics = @($diagnostics)
-        usage = Get-ProfileUsageEvidence -Configurations $Configurations -Aliases $Aliases -Policy $Policy -NowUtc $NowUtc `
-            -Source (Get-ObjectMemberValue $Sources "artificialAnalysisComponents")
+        usage = if (-not $advisory) {
+            Get-ProfileUsageEvidence -Configurations $Configurations -Aliases $Aliases -Policy $Policy -NowUtc $NowUtc `
+                -Source (Get-ObjectMemberValue $Sources "artificialAnalysisComponents")
+        }
     }
 }

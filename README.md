@@ -293,26 +293,23 @@ Each explicit local refresh resolves the latest stable official SDK, including m
 
 Review the dependency changes and `data/model-discovery-snapshot.json`, then commit and push them using your normal Git workflow before running **Monthly task profile review** on that branch. Refresh never stages, commits, pushes or creates tracker items. If an SDK update succeeds but later discovery fails, dependency changes stay visible, are not rolled back, and the old snapshot remains unchanged. Resolve the reported compatibility/authentication/source failure and rerun refresh; do not treat an unchanged old snapshot as newly verified.
 
-Discovery only exports allowlisted model metadata, never credentials or account identity, and runs no inference. A failed local refresh does not overwrite or redate a previously valid snapshot. Discovery requires an installed CLI executable; `COPILOT_CLI_PATH` explicitly overrides that choice. Runtime and help discovery use the same selected executable; help failure does not switch to another installation through PATH or `gh copilot`. There is no bundled-runtime fallback or CLI auto-update. The successor `@microsoft/copilot-sdk` explicitly spawns this selected CLI; setting an environment variable alone does not select v2's runtime hosting mode. Discovery records both actual SDK and CLI versions, checks authentication/catalog access, and uses raw metadata rather than convenience defaults. Verified SDK billing amounts retain their `ai_credits` or `nano_aiu` unit; unknown units omit amounts with a warning. Profile costs still use separately verified public GitHub pricing.
+Discovery only exports allowlisted model metadata, never credentials or account identity, and runs no inference. A failed local refresh does not overwrite or redate a previously valid snapshot. Discovery requires an installed CLI executable; `COPILOT_CLI_PATH` explicitly overrides that choice. Runtime and help discovery use the same selected executable; help failure does not switch to another installation through PATH or `gh copilot`. There is no bundled-runtime fallback or CLI auto-update. The successor `@microsoft/copilot-sdk` explicitly spawns this selected CLI; setting an environment variable alone does not select v2's runtime hosting mode. Discovery records both actual SDK and CLI versions, checks authentication/catalog access, and uses raw metadata rather than convenience defaults. Verified SDK billing amounts retain their `ai_credits` or `nano_aiu` unit; unknown units omit amounts with a warning. Eligibility uses separately verified public GitHub pricing.
 
 Snapshot schema **2** also captures GitHub's official [model retirement history](https://docs.github.com/en/copilot/reference/ai-models/supported-models#model-retirement-history), including source URL, retrieval time, effective dates and exception notes. Older snapshots must be refreshed. A failed or malformed retirement fetch aborts the refresh without overwriting the previous snapshot; the remote Action consumes the recorded evidence and does not fetch account metadata or renew these timestamps.
 
-The snapshot is valid for **7 days**, configured by `consensusPolicy.discoveryFreshnessDays`. Missing, invalid, future-dated or expired metadata **fails the Action, even with force**. The review step uses `-RequireFreshDiscovery` and exits with an error explaining how to refresh and push the metadata. No review results are written and the PR step is skipped. Local reviews without this switch can still refresh public pricing/benchmarks and generate an explanatory report, but all profile changes remain frozen when discovery is invalid. Refresh and push metadata before a manual or scheduled review; the monthly schedule does not renew this seven-day validity. Availability is explicitly **locally verified at the recorded time**, not live-verified by the Action. Access changes after capture cannot be detected remotely. Help-only entries remain CLI-catalog evidence, not proof of per-account entitlement; the report distinguishes them from models listed by the authenticated runtime. Neither catalog is assumed exhaustive: a runtime omission is not a denial, and a help entry cannot override an effective, unconditional official retirement. Published identities are matched exactly against known pricing/runtime display names; ambiguous identities remain unresolved. Retirement dates are evaluated in UTC at review time, including dates scheduled after capture. Documented exceptions (such as annual-plan access) remain conditional rather than being applied as blanket retirements without entitlement evidence. The runtime and retirement observations must both be within the seven-day validity window.
+The snapshot is valid for **7 days**, configured by `consensusPolicy.discoveryFreshnessDays`. Missing, invalid, future-dated or expired metadata **fails the Action**. `-RequireFreshDiscovery` exits with refresh instructions before results are written or the PR step runs. Local reviews without this switch can still refresh public pricing/benchmarks and explain why no recommendations are available. The runtime and retirement observations must both be within the seven-day window. Availability is verified at the recorded time and is not live-verified by the Action. Help-only entries remain CLI-catalog evidence, not proof of account entitlement. A runtime omission is not a denial, but a help entry cannot override an effective, unconditional retirement. Retirement dates are evaluated in UTC at review time and documented plan exceptions remain conditional.
 
-An effectively retired incumbent triggers **mandatory retirement recovery**, not retention. Apply a fully role-qualified winner immediately; if none exists, reuse the profile's primary benchmark/value rules among admissible configurations. Only when no primary comparison is rankable may an exact, unambiguous GitHub-suggested successor supply migration guidance. The replacement must still pass availability, fresh capability/pricing, hard spending ceilings, authorized efforts and fixed-context checks. Scheduled dates and conditional plan exceptions do not trigger recovery. If no safe replacement exists, fail the review before writing profiles or a report rather than publish a retired assignment as a successful result.
-
-Recovery bypasses the confirmation wait and comparisons against an unusable incumbent, not hard limits or source-integrity checks. Partial-evidence and official-successor migrations are explicitly **emergency replacements, not certified**: missing scores and failed dimensions remain visible, normal qualification is unchanged, and no stronger qualification basis is fabricated. The report and consensus snapshot record the retired identity/date, selected configuration, recovery basis and whether full role qualification was met.
+An effectively retired current model is flagged for **urgent manual replacement**. It cannot be recommended. A GitHub-suggested successor is guidance and not proof of eligibility. The report still publishes when no eligible replacement is known, so the warning is visible.
 
 The [workflow](.github/workflows/monthly-task-profile-review.yml) runs the tests, consumes the committed local snapshot, refreshes GitHub prices, and evaluates configuration-matched benchmarks. It then reruns the complete offline suite against the generated catalogs and reports **before** publishing a PR. It never runs account discovery, refreshes the input snapshot, or runs the live orchestration evaluation. It opens/updates the review PR with:
 
-- `reports/task-profile-review.md`: current/recommended/applied configurations, confidence, exclusions, and price changes.
-- `task-profiles.json`: model and effort changes applied together after confirmation, or immediately for retirement recovery, within approved ranges. Context remains fixed.
-- `data/model-ranking-snapshot.json`: independent source observations and confirmation state.
+- `reports/task-profile-review.md`: current and recommended configurations, task costs, confidence, exclusions and reasons to pay more.
+- `data/model-ranking-snapshot.json`: independent source observations, including published AA task costs.
 - `data/model-pricing-snapshot.json`: independently verified rates and timestamps.
 - `data/model-onboarding-snapshot.json`: runtime metadata, discovered candidates, catalog changes and unresolved identities.
 - The capability, benchmark-alias and pricing-alias catalogs: verified onboarding additions and capability refreshes.
 
-Review changes before merging. Run manually with `force_benchmark_consensus` to apply a qualified recommendation on its first observation; this bypasses only the confirmation wait, never availability, capability, pricing, hard spending ceilings, allowed effort ranges, or evidence requirements.
+The review is advisory. It does not include `task-profiles.json`, write launch defaults, or use confirmation state or a force option. Change the launch configuration separately and explicitly.
 
 ### Automatic model onboarding
 
@@ -322,13 +319,13 @@ New models need verified runtime selectability with explicit supported efforts a
 
 The onboarding resolver adds exact runtime-display-name matches to GitHub pricing rows. AA aliases require structured release identity and effort metadata; LiveBench aliases require an exact model ID with an explicit effort suffix (or a native no-effort model). Cosmetic punctuation normalization must resolve uniquely. Existing conflicting mappings are not overwritten. AA onboarding proofs bind aliases to their published release identity and effort; a later contradictory identity quarantines that mapping for selection without silently rewriting it. Composite/fallback-served benchmarks, contradictory labels, ambiguous identities, missing efforts and family-level guesses are not accepted. A benchmark or pricing listing alone is not proof that a model is available in Copilot.
 
-Verified facts are persisted and can enter comparison in the same run. Missing pricing, capabilities or configuration-matched benchmark evidence still blocks the affected candidates. Onboarding is not qualification: all existing profile budgets, bands, required dimensions, recency rules and confirmation requirements remain in force. Reports show discovered, partial, blocked and comparison-ready models; the onboarding snapshot retains unmapped benchmark variants and exact catalog changes.
+Verified facts are persisted and can enter comparison in the same run. Missing GitHub pricing or capabilities blocks affected configurations; missing benchmark evidence does not. The onboarding snapshot retains unmapped benchmark variants and exact catalog changes.
 
-**Needs attention** identifies incomplete Model onboarding, admissibility or Role qualification in the terminal and review report, with the affected model/profile, blocking stage, reason and next action. Unknown required capabilities, such as vision for Visual/UI, remain actionable even when no candidates pass admissibility. Missing or cached required evidence is not a complete finding that no better model exists. The report distinguishes the qualified recommendation pool from the applied/current configuration; retention does not certify the incumbent. Explicit exclusions and fully evaluated losing configurations are not relabeled as missing evidence.
+**Needs attention** lists onboarding and eligibility problems and current defaults needing a manual change. Unknown required capabilities, such as vision for Visual/UI, are distinct from evidence that a model does not support them. Benchmark gaps are shown separately as confidence limits.
 
 Ordinary refresh remains catalog-only. Explicitly opt in to guarded cached diagnostics with `pwsh -NoProfile -File .\scripts\refresh-model-catalog.ps1 -VerifySelectability`. This may create one owned session and request one cached `session.providers.models.diagnose` result per otherwise-unknown eligible model, using its unique exact selection ID and provider ID from the same session catalog. No guessed IDs, retries, prompts or inference are permitted. Creation disables tools, skills, hooks, extensions, MCP execution and memory/retrieval; fresh policy/auth/plugin/MCP checks and an explicit post-create guard acknowledgement are required. The owned session and client are cleaned up. Guard, transport, deadline or cleanup failures prevent snapshot publication; unsupported contracts or model-scoped diagnostic problems remain explicitly unknown. Compatibility must be established for the installed SDK/CLI pairing; offline tests do not prove live compatibility.
 
-Sanitized evidence binds selection/provider identity, observation time, SDK/CLI versions, source and reason in the existing discovery snapshot. Review consumes that persisted evidence without authenticating or rerunning diagnostics. Missing, malformed, stale or mismatched evidence cannot authorize runtime-listed unknown access—even through help, existing facts or force. Reports distinguish runtime policy from selectability and show provenance/recovery reasons. Other independently verified models continue. Selectability only applies to the observed session/account/runtime context: it does not prove inference or role suitability, guarantee onboarding, or select the newest model automatically. Role evidence, quality, cost and confirmation requirements remain unchanged.
+Sanitized evidence binds selection/provider identity, observation time, SDK/CLI versions, source and reason in the existing discovery snapshot. Review consumes that persisted evidence without authenticating or rerunning diagnostics. Missing, malformed, stale or mismatched evidence cannot authorize runtime-listed unknown access through help or existing facts. Reports distinguish runtime policy from selectability. Selectability applies to the observed session/account/runtime context and does not establish role suitability.
 
 The Action's normal repository `GITHUB_TOKEN` is used for repository operations, not Copilot account discovery. The separate `ARTIFICIAL_ANALYSIS_API_KEY` secret remains necessary for AA API benchmarks. Local and remote invocations of `review-task-profiles.ps1` both consume the committed discovery snapshot; only `refresh-model-catalog.ps1` authenticates locally.
 
@@ -336,7 +333,7 @@ The Action's normal repository `GITHUB_TOKEN` is used for repository operations,
 
 Every run fetches [GitHub's Copilot pricing](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing), not provider API prices. `config/model-pricing-aliases.json` maps exact published names to CLI IDs. The parser stores default/long-context rates, thresholds, cached-input and cache-write rates. Missing optional cache prices stay null, not zero. Malformed or ambiguous tables cannot replace the last-known-good snapshot. Missing model rows retain their original verification dates; unmapped names and failures appear in the report. Onboarding can add verified mappings; conflicting existing mappings are never rewritten automatically.
 
-Prices expire after 45 days, independently of the 60-day capability lifetime. A successful pricing refresh never changes `config/model-capabilities.json` or its timestamps. Both freshness limits are configured in `config/model-policy.json`. Missing/expired candidate prices block automatic changes.
+Prices expire after 45 days, independently of the 60-day capability lifetime. A successful pricing refresh never changes `config/model-capabilities.json` or its timestamps. Both freshness limits are configured in `config/model-policy.json`. Missing/expired GitHub rates block eligibility, not just a cost comparison.
 
 Every profile has **hard input/output price ceilings**, configured in `profileRequirements` with `costSensitive: true`. Both limits must be met in the applicable pricing tier:
 
@@ -352,7 +349,41 @@ Every profile has **hard input/output price ceilings**, configured in `profileRe
 
 These are fixed standing authorization limits, not spending targets. They do not grow with the incumbent's price or benchmark rank, and only an explicit policy edit changes them.
 
-Selection policy 20 raises only Deep Reasoning's ceilings from $10 / $45 to $20 / $75 to admit premium long-context configurations into its quality comparison. Its value-balanced strategy, 3-point intelligence band and long-document requirement remain unchanged. A newly eligible quality leader can raise the minimum score and change the selected effort; the budget edit does not directly rewrite active profiles.
+### Recommendation policy
+
+Recommend the cheapest eligible model, effort and context with credible evidence
+for the job. Use one available role signal, in the order defined in
+`scripts/model-recommendation.ps1`; the shortlist allows a 15% relative gap on
+that same metric as a heuristic, not a task-success threshold. Do not intersect
+benchmark requirements, demand a minimum cohort, or favor the incumbent, a
+family or the newest model. A secondary signal, sparse coverage, cached evidence
+or a missing task cost lowers confidence. With no role evidence, name a trial
+candidate, not a winner. The report explains what benefit would justify paying
+more for each of the nine roles.
+
+The default cost proxy is the versioned
+[AA Intelligence Index chart](https://artificialanalysis.ai/en/evaluations/artificial-analysis-intelligence-index)'s
+published weighted USD cost per task, matched by exact model and effort in the
+default context. It uses AA's workload and prices, not Copilot billings or the
+cost of a successful Copilot task. Missing AA costs do not invalidate an
+otherwise credible candidate. Show unpriced alternatives; if no comparable
+task costs are available, order suggestions by input then output token rate
+and do not claim task savings. Do not use default-context costs for long context.
+
+**Worked example — Orchestrator.** In the December 16 evidence, GPT-6.2 Sol
+`max` scored 0.713 on AutomationBench at $1.01 per AA task. Gemini 4 Hydrogen
+`xhigh` scored 0.761 at $3.16 per AA task despite lower GitHub token rates.
+Both are within the heuristic band in this pairwise comparison. Sol is the
+provisional value pick between the two; Hydrogen's advantage is worth paying
+for if it reliably avoids enough routing errors or rework in actual use.
+Neither the score nor the cost proxy proves that benefit in Copilot.
+
+<details>
+<summary>Historical policy and frozen evidence tools (not used for advisory selection)</summary>
+
+Policy 20 raised Deep Reasoning's ceilings from $10 / $45 to $20 / $75. The
+following describes the historical evidence gates, confirmation and repricing
+kept for replay and parser regression coverage, not the advisory decision path.
 
 Cost comparisons use a configurable aggregate reference basket of 1M uncached input and 100K output tokens across requests within the selected context tier. Reports express this as AI credits (AIC), using GitHub's conversion of **1 AIC = $0.01**. The basket excludes caching and is **not** a predicted task cost or a single oversized prompt. Actual consumption also depends on token use, reasoning, retries and cache reuse; a cheaper basket does not guarantee a cheaper completed task.
 
@@ -516,6 +547,8 @@ These blockers need targeted exact-configuration measurements or an explicitly
 justified, versioned policy route; neither invented aliases, LiveBench 1.x/2.0 score
 mixing nor this small advisory routing sample resolves them automatically.
 
+</details>
+
 The implementation uses focused modules under `scripts/`:
 
 | Module | Responsibility |
@@ -524,18 +557,15 @@ The implementation uses focused modules under `scripts/`:
 | `model-artificial-analysis.ps1`, `model-livebench.ps1` | Provider-specific acquisition and parsing. |
 | `model-aa-component-data.ps1` | Pure, non-executing AA public-component normalization and validation. |
 | `model-aa-components.ps1` | Bulk public-component acquisition, separate from API aggregates and pricing. |
-| `model-usage-evidence.ps1` | Pure, configuration-matched measured token usage on the pinned AA benchmark workload, with explicit per-configuration unusable reasons. |
-| `model-role-evidence.ps1` | Pure profile-contract qualification and comparable metric pools. |
+| `model-aa-task-cost.ps1` | Published AA Intelligence Index task-cost acquisition and exact effort matching. |
+| `model-recommendation.ps1` | Advisory role signals, cost comparison, confidence and reasons to pay more. |
 | `refresh-model-catalog.ps1`, `get-runtime-models.mjs` | Local-only authenticated discovery using the user's own credentials; sanitized metadata export. |
 | `model-discovery-snapshot.ps1`, `model-onboarding.ps1` | Seven-day snapshot validation, conservative catalog reconciliation and explicit onboarding audit without remote authentication. |
 | `model-lifecycle-data.ps1` | Official, dated retirement evidence with scoped exceptions; independent of runtime catalog omissions and benchmark qualification. |
-| `model-release-data.ps1` | Verified release-date reconciliation and equal-cost recency decisions, independent of benchmark observations. |
 | `model-pricing-data.ps1` | GitHub pricing acquisition and last-known-good rates. |
 | `model-configuration.ps1` | Shared candidate generation, effective-effort normalization and model/effort/context identities. |
 | `model-benchmark-evidence.ps1`, `model-admissibility.ps1` | Configuration-matched evidence and independent eligibility gates. |
-| `model-profile-selection.ps1` | Pure selection and confirmation-state transitions. |
-| `model-value-selection.ps1` | Per-profile cost basis (measured workload or fixed-basket fallback), reference costs and cheapest-qualified ranking within native metric bands. |
-| `model-review-report.ps1` | Decision summary, grouped coverage and expandable audit detail. |
+| `model-review-report.ps1` | Advisory recommendations, confidence and grouped eligibility detail. |
 | `review-task-profiles.ps1` | End-to-end orchestration. |
 | `evaluate-orchestration.mjs` | Advisory, transcript-scored local routing evaluation; no role-policy or profile writes. |
 

@@ -353,177 +353,124 @@ function Get-ProfileReviewReportLines {
     return @($lines)
 }
 
-function Get-TaskProfileReviewReport {
-    param(
-        $Results,
-        $Pricing,
-        $Sources,
-        $SourceDiagnostics,
-        $Policy,
-        $Availability,
-        [datetime]$NowUtc,
-        [bool]$Forced,
-        $Onboarding = $null,
-        [object[]]$NeedsAttention = @()
-    )
+function Get-AdvisoryTaskProfileReport {
+    param($Results, $Pricing, $Sources, $SourceDiagnostics, $Availability, [datetime]$NowUtc,
+        $Onboarding, [object[]]$NeedsAttention)
+
     $lines = [System.Collections.Generic.List[string]]::new()
     $lines.Add("# Monthly task profile review ($($NowUtc.ToString('yyyy-MM-dd')))")
     $lines.Add("")
-    $lines.Add("Availability: **$($Availability.verified)** ($(Format-ModelReportValue $Availability.source)); manual confirmation override: **$Forced**.")
-    if($NeedsAttention.Count){
+    $lines.Add("Advisory only; launch defaults are never changed. Availability: **$($Availability.verified)** ($(Format-ModelReportValue $Availability.source)); not live-verified.")
+    $lines.Add("")
+    $lines.Add("AA task cost is weighted cost per Intelligence Index task at publisher prices, not Copilot spend. Unknown task costs are not compared against known task costs; where no costs exist, token rates only order suggestions.")
+    $lines.Add("The first observed role signal is used. Scores within 15% of the observed leader on that same metric are a shortlist heuristic, not a task-success threshold. A missing signal lowers confidence; no role evidence yields a trial only. The incumbent has no special protection.")
+    $lines.Add("")
+    $lines.Add("| Profile | Current configuration | Advisory configuration | Outcome / confidence | AA USD per task | GitHub input / output USD per M | When paying more is worth it |")
+    $lines.Add("|---|---|---|---|---|---|---|")
+    foreach ($result in $Results) {
+        $recommendation = $result.recommendation
+        $candidate = $recommendation.candidate
+        $lines.Add((Format-ModelReportRow @($result.key, (Format-ModelReportConfiguration $result.currentConfiguration),
+            (Format-ModelReportConfiguration (Get-ObjectMemberValue $candidate "configuration")),
+            "$($recommendation.status) / $($recommendation.confidence)",
+            (Format-ModelReportNumber (Get-ObjectMemberValue $candidate "taskCost")),
+            (Format-ModelReportPrices (Get-ObjectMemberValue $candidate "pricing")), $recommendation.premium)))
+    }
+    foreach ($result in $Results) {
+        $recommendation = $result.recommendation
+        $record = Get-ObjectMemberValue $recommendation.candidate "evidence"
+        $lines.Add("")
+        $lines.Add("### $($result.key)")
+        if ($null -ne $record) {
+            $lines.Add("Evidence: **$(Format-ModelReportValue $record.metricKey) $(Format-ModelReportNumber $record.score)** ($($recommendation.candidate.comparisonModels) comparable models). $(Format-ModelReportValue $record.limitation)")
+        }
+        if ($recommendation.gaps.Count) {
+            $lines.Add("Confidence limits: $(Format-ModelReportValue ($recommendation.gaps -join '; ')).")
+        }
+        if ($null -ne $recommendation.unpricedAlternative) {
+            $alternative = $recommendation.unpricedAlternative
+            $lines.Add("Lowest-rate alternative without an AA cost: **$(Format-ModelReportConfiguration $alternative.configuration)** at $(Format-ModelReportPrices $alternative.pricing) USD per M. No relative task saving claimed.")
+        }
+        if ($null -ne $recommendation.upgrade) {
+            $upgrade = $recommendation.upgrade
+            $lines.Add("Higher-scoring option on the same metric: **$(Format-ModelReportConfiguration $upgrade.configuration)**, $(Format-ModelReportNumber $upgrade.taskCost) USD per AA task, score $(Format-ModelReportNumber $upgrade.evidence.score).")
+        }
+        if ($result.currentVerdict.reasonCodes -contains "model_retired") {
+            $successor = Get-ObjectMemberValue $result.currentVerdict.lifecycle "suggestedAlternative"
+            $retiredOn = Get-ObjectMemberValue $result.currentVerdict.lifecycle "retirementDate"
+            $lines.Add("**Retired default: manual replacement required.** Effective date: $(Format-ModelReportValue $retiredOn). GitHub successor guidance: $(Format-ModelReportValue $successor). Guidance is not proof of eligibility.")
+        }
+    }
+    if ($NeedsAttention.Count) {
         $lines.Add("")
         $lines.Add("## Needs attention")
         $lines.Add("")
-        $lines.Add("Incomplete assessments are not findings that no better model exists. Explicit exclusions and fully evaluated losing configurations are distinct; no selection requirement is relaxed.")
+        $lines.Add("Missing benchmark evidence is distinct from a hard eligibility exclusion.")
         $lines.Add("")
-        $lines.Add("| Blocking stage | Model / profile | Reason | Next action |")
+        $lines.Add("| Stage | Model / profile | Reason | Next action |")
         $lines.Add("|---|---|---|---|")
-        foreach($entry in $NeedsAttention){$lines.Add((Format-ModelReportRow @($entry.stage,$entry.subject,$entry.reason,$entry.nextAction)))}
-    }
-    if ($null -ne $Onboarding) {
-        $lines.Add("")
-        $lines.Add("## Model discovery and onboarding")
-        $lines.Add("")
-        $lines.Add("Recorded authenticated runtime metadata usable: **$($Onboarding.runtimeAuthenticated)**; status **$($Onboarding.runtimeStatus)**; runtime $(Format-ModelReportValue $Onboarding.runtimeVersion). This review does not authenticate to a user's account.")
-        $discovery=Get-ObjectMemberValue $Onboarding "discoverySnapshot"
-        if($null -ne $discovery){
-            $lines.Add("Local discovery snapshot: **$($discovery.status)**; observed **$(Format-ModelReportValue $discovery.observedAtUtc)**; validity **$($discovery.maxAgeDays) days**. Availability was verified locally, not live-verified by this review.")
-            $lines.Add((Format-ModelReportValue $discovery.message))
-        }
-        $lines.Add("Runtime and help catalogs are reconciled, not assumed exhaustive. Absence is not an explicit denial; runtime-disabled, diagnostically unavailable, ambiguous, denylisted and virtual routing models cannot enter selection. Fresh provider-qualified cached diagnostics may prove selectability without inventing enabled policy. Unknown runtime-listed access cannot be authorized by help. Public pricing/benchmark rows alone do not prove Copilot availability.")
-        $lines.Add("Help-only entries are CLI-catalog evidence, not proof of per-account entitlement. The source columns distinguish these from recorded authenticated runtime entries.")
-        $lifecycle=Get-ObjectMemberValue $Onboarding "lifecycle"
-        if($null -ne $lifecycle){
-            $lines.Add("Official retirement evidence: **$(Format-ModelReportValue $lifecycle.status)**; retrieved **$(Format-ModelReportValue $lifecycle.fetchedAtUtc)**; source $(Format-ModelReportValue $lifecycle.sourceUrl). Effective, unconditional retirements override stale help entries. Scheduled dates are evaluated in UTC; documented exceptions remain conditional, not blanket denials. Suggested alternatives are migration guidance, not qualified winners.")
-        }
-        foreach($result in @($Results | Where-Object {$null -ne (Get-ObjectMemberValue $_.selection "retirementRecovery")})){
-            $recovery=$result.selection.retirementRecovery
-            $lines.Add("**Retirement recovery:** ``$($result.key)`` automatically migrated from ``$($recovery.retiredModel)``, officially retired on **$($recovery.retirementDate)**, to **$(Format-ModelReportConfiguration $recovery.configuration)**. Basis: **$($recovery.mode)**; full role qualification: **$($recovery.roleQualified)**. Hard limits remain enforced.")
-        }
-        $lines.Add("Verified catalog facts are updated before comparison. Ready for comparison is not role qualification: each profile still requires its exact configuration evidence, budget, bands and confirmation.")
-        foreach ($message in $Onboarding.diagnostics) { $lines.Add("- Warning: $(Format-ModelReportValue $message)") }
-        $lines.Add("")
-        $lines.Add("<details>")
-        $lines.Add("<summary>Discovered models, verified additions and remaining blockers</summary>")
-        $lines.Add("")
-        $lines.Add("| Model | Runtime listed | Help listed | Runtime policy | Selectability | Evidence / provenance | Lifecycle | Retirement date | Onboarding status | Blockers / limitations |")
-        $lines.Add("|---|---|---|---|---|---|---|---|---|---|")
-        foreach ($model in $Onboarding.models) {
-            $modelLifecycle=Get-ObjectMemberValue $model "lifecycle"
-            $policyState=Get-ObjectMemberValue $model "policyState"
-            $decision=Get-ObjectMemberValue $model "selectability"
-            $evidence=Get-ObjectMemberValue $decision "evidence"
-            $provenance=@((Get-ObjectMemberValue $decision "source"),(Get-ObjectMemberValue $decision "reasonCode"))
-            if($null -ne $evidence){
-                $provenance+=@("provider $(Get-ObjectMemberValue $evidence 'providerId')",
-                    "observed $(Get-ObjectMemberValue $evidence 'observedAtUtc')",
-                    "SDK $(Get-ObjectMemberValue $evidence 'sdkVersion'); CLI $(Get-ObjectMemberValue $evidence 'runtimeVersion')")
-            }
-            $lines.Add((Format-ModelReportRow @($model.model,$model.runtimeListed,$model.helpListed,
-                $(if($null -eq $policyState){"not published"}else{$policyState}),
-                (Get-ObjectMemberValue $decision "state"),($provenance -join "; "),
-                (Get-ObjectMemberValue $modelLifecycle "status"),(Get-ObjectMemberValue $modelLifecycle "retirementDate"),$model.status,($model.reasons -join "; "))))
-        }
-        $lines.Add("")
-        $lines.Add("Catalog changes: $($Onboarding.changes.Count). Unmapped benchmark variants: $($Onboarding.unmappedBenchmarkVariants.Count); complete discovery details are retained in ``data/model-onboarding-snapshot.json``. Such variants may be unrelated to Copilot and are not automatically admitted.")
-        $lines.Add("</details>")
-        $lines.Add("")
-    }
-    $lines.Add("")
-    $lines.Add("## Profile decisions")
-    $lines.Add("")
-    $lines.Add("| Profile | Strategy | Current configuration | Recommended configuration | Applied/current after run | Outcome | Confidence |")
-    $lines.Add("|---|---|---|---|---|---|---|")
-    foreach ($result in $Results) {
-        $recommendation = $result.selection.winner
-        $recovery = Get-ObjectMemberValue $result.selection "retirementRecovery"
-        if ($null -eq $recommendation -and $null -ne $recovery) { $recommendation = $recovery.configuration }
-        $lines.Add((Format-ModelReportRow @(
-            $result.key, $result.selection.strategy, (Format-ModelReportConfiguration $result.currentConfiguration),
-            (Format-ModelReportConfiguration $recommendation), (Format-ModelReportConfiguration $result.finalConfiguration),
-            $result.resolution.status, $result.selection.confidence
-        )))
-    }
-    $lines.Add("")
-    $lines.Add("Normal recommendations require the intersection of each profile's explicit qualification dimensions, not one global model ranking. Price decides only among configurations passing every required band. Every comparison needs at least two distinct eligible models; multiple efforts do not inflate coverage. Empty intersections or insufficient evidence retain a non-retired current configuration without certifying it. Supporting-only scores never blend, rank or veto; overlapping benchmark lineage is not independent corroboration. Unknown publication age, cached evidence, single-source coverage and external harnesses reduce confidence. A context capability is not a benchmark measurement at that context length.")
-    $lines.Add("An effectively retired incumbent triggers mandatory recovery without waiting for confirmation or comparable incumbent evidence: a fully qualified winner first, otherwise the existing primary benchmark/value rules, otherwise an exact GitHub-suggested successor. Emergency migrations are not certified role-qualified winners. All hard admissibility and authorized configuration limits remain binding; no safe replacement fails the review instead of publishing a retained retired model.")
-    $lines.Add("Value-balanced profiles minimize reference AIC within a source-specific gap of their best eligible score, under fixed hard input/output price ceilings. Bands are policy tolerances, not capability percentages or proof of task success. Token-price ceilings are not total session-spend limits.")
-    if ($null -ne (Get-ObjectMemberValue $Policy.selectionPolicy "measuredCost")) {
-        $lines.Add("Cost basis is decided per profile, once, over its qualified configurations: when every one has valid, fresh, comparable measured input/output token totals on the same pinned benchmark workload, ranking uses those totals repriced as uncached tokens at current GitHub rates (reasoning is already inside output; no effort multiplier). If any qualified configuration lacks such usage, the entire profile uses the fixed reference basket and says why; measured and fixed costs are never mixed, and unqualified configurations cannot disable measured ranking. Measured cost is an external benchmark-workload proxy, not predicted Copilot task spend, latency or cache behavior. It never lowers a quality band or bypasses a safeguard.")
-    }
-    $lines.Add("Orchestrator workflow metrics allow a 0.03 absolute gap; Mechanical allows 0.01. For normal optimization every other required dimension must also pass, so the intersection may be empty. These are policy tolerances, not statistical significance claims. Missing incumbent evidence reduces confidence, not candidate requirements, and does not alone block a qualified fallback replacement. An established stronger primary or qualification basis remains protected.")
-    $lines.Add("Configuration cells show model / effective effort / context; 'none' means the model exposes no effort control. Allowed effort ranges are standing authorization: model and effort changes apply together after confirmation, except mandatory retirement recovery. Force bypasses only the normal confirmation wait, never hard budgets, allowed ranges, availability, capabilities or evidence requirements.")
-    $lines.Add("")
-    $lines.Add("## Pricing refresh")
-    $lines.Add("")
-    $lines.Add("- Status: **$($Pricing.status)**. Source: https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing")
-    $lines.Add("- Last successful page fetch: $(Format-ModelReportValue (Get-ObjectMemberValue $Pricing.snapshot 'fetchedAtUtc')). Per-model verification ages govern eligibility.")
-    $lines.Add("- Freshness limit: $($Policy.consensusPolicy.pricingFreshnessDays) days. Missing rows retain their original timestamps. Capabilities are never refreshed by pricing.")
-    $lines.Add("- Reference-cost comparison: $($Policy.selectionPolicy.referenceUsageDescription)")
-    $lines.Add("- Reference tokens: input $($Policy.selectionPolicy.referenceInputTokens), output $($Policy.selectionPolicy.referenceOutputTokens).")
-    $measuredPolicy = Get-ObjectMemberValue $Policy.selectionPolicy "measuredCost"
-    if ($null -ne $measuredPolicy) {
-        $lines.Add("- Measured-cost basis: $(if ($measuredPolicy.enabled) { "enabled" } else { "disabled" }); workload ``$($measuredPolicy.workload)``; missing-usage policy ``$($measuredPolicy.missingUsagePolicy)`` (the fixed reference basket above applies to the entire profile). $($measuredPolicy.description)")
-    }
-    $lines.Add("")
-    $lines.Add("| Changed model | Tier | Previous input / output USD per M | Current input / output USD per M | Previous cached input / cache write | Current cached input / cache write |")
-    $lines.Add("|---|---|---|---|---|---|")
-    foreach ($change in $Pricing.changes) {
-        foreach ($tier in @($change.current.Keys | Sort-Object)) {
-            $old = Get-ObjectMemberValue $change.previous $tier
-            $new = $change.current[$tier]
-            $lines.Add((Format-ModelReportRow @(
-                $change.model, $tier,
-                (Format-ModelReportPrices $old), (Format-ModelReportPrices $new),
-                (Format-ModelReportPrices $old -Cache), (Format-ModelReportPrices $new -Cache)
-            )))
+        foreach ($entry in $NeedsAttention) {
+            $lines.Add((Format-ModelReportRow @($entry.stage,$entry.subject,$entry.reason,$entry.nextAction)))
         }
     }
     $lines.Add("")
-    foreach ($warning in $Pricing.diagnostics) {
-        $lines.Add("- Warning: $(Format-ModelReportValue $warning)")
+    $lines.Add("## Model discovery and onboarding")
+    $lines.Add("")
+    $discovery = Get-ObjectMemberValue $Onboarding "discoverySnapshot"
+    if ($null -ne $discovery) {
+        $lines.Add("Local snapshot: **$($discovery.status)**; observed $(Format-ModelReportValue $discovery.observedAtUtc); validity $($discovery.maxAgeDays) days.")
     }
-    $lines.Add("")
-    $lines.Add("## Benchmark sources")
-    $lines.Add("")
-    $lines.Add("| Source | Status | Results published | Suite label | Artifact updated | Retrieved | Raw observation identity |")
-    $lines.Add("|---|---|---|---|---|---|---|")
-    foreach ($name in @($Sources.Keys | Sort-Object)) {
-        $source = $Sources[$name]
-        $lines.Add((Format-ModelReportRow @(
-            $name, (Get-ObjectMemberValue $source "status"),
-            (Get-ObjectMemberValue $source "sourceDate"), (Get-ObjectMemberValue $source "datasetVersion"),
-            (Get-ObjectMemberValue $source "artifactPublishedAtUtc"), (Get-ObjectMemberValue $source "fetchedAtUtc"),
-            (Get-ObjectMemberValue $source "sourceVersion")
-        )))
-    }
-    $lines.Add("")
-    $lines.Add("Confirmation uses metric-scoped observations, not the raw page fingerprint. Suite labels, artifact updates, row evaluation ages and retrieval times are distinct: an artifact update does not make every row newly evaluated. Unknown dates or methodology versions are not fabricated. AA public components remain separate from API aggregates; public pricing is never imported. Data attribution: https://artificialanalysis.ai and https://livebench.ai (LiveBench 1.x data; not LiveBench 2.0).")
-    $lines.Add("")
-    foreach ($warning in $SourceDiagnostics) {
-        $lines.Add("- Source warning: $(Format-ModelReportValue $warning)")
-    }
-
-    $coverage = @(Get-ModelReviewCoverage -Results $Results)
-    $lines.Add("")
-    $lines.Add("## Coverage and exclusions")
-    $lines.Add("")
-    $lines.Add("$($coverage.Count) distinct exclusions, advisory warnings and evidence gaps. Repeated findings are listed once with every affected profile; full eligibility and scores remain available below.")
+    $lines.Add("The review does not authenticate or rerun discovery. Help-only entries are CLI-catalog evidence, not proof of account entitlement. Catalog changes, lifecycle evidence and unmapped identities are recorded in ``data/model-onboarding-snapshot.json``.")
+    foreach ($message in $Onboarding.diagnostics) { $lines.Add("- Warning: $(Format-ModelReportValue $message)") }
     $lines.Add("")
     $lines.Add("<details>")
-    $lines.Add("<summary>Grouped coverage details</summary>")
+    $lines.Add("<summary>Discovered models and selectability evidence</summary>")
     $lines.Add("")
-    $lines.Add("| Kind | Configuration (model / effort / context) | Finding | Affected profiles |")
-    $lines.Add("|---|---|---|---|")
-    foreach ($entry in $coverage) {
-        $lines.Add((Format-ModelReportRow @($entry.kind, (Format-ModelReportConfiguration $entry), $entry.message, ($entry.profiles -join ", "))))
+    $lines.Add("| Model | Runtime listed | Help listed | Runtime policy | Selectability | Evidence / provenance | Lifecycle | Onboarding status |")
+    $lines.Add("|---|---|---|---|---|---|---|---|")
+    foreach ($model in $Onboarding.models) {
+        $policyState = Get-ObjectMemberValue $model "policyState"
+        $decision = Get-ObjectMemberValue $model "selectability"
+        $proof = Get-ObjectMemberValue $decision "evidence"
+        $provenance = @((Get-ObjectMemberValue $decision "source"),(Get-ObjectMemberValue $decision "reasonCode"))
+        if ($null -ne $proof) {
+            $provenance += @("provider $(Get-ObjectMemberValue $proof 'providerId')",
+                "observed $(Get-ObjectMemberValue $proof 'observedAtUtc')",
+                "SDK $(Get-ObjectMemberValue $proof 'sdkVersion'); CLI $(Get-ObjectMemberValue $proof 'runtimeVersion')")
+        }
+        $lines.Add((Format-ModelReportRow @($model.model, $model.runtimeListed, $model.helpListed,
+            $(if ($null -eq $policyState) {"not published"} else {$policyState}),
+            (Get-ObjectMemberValue $decision "state"),($provenance -join "; "),
+            (Get-ObjectMemberValue (Get-ObjectMemberValue $model "lifecycle") "status"),$model.status)))
     }
     $lines.Add("")
     $lines.Add("</details>")
     $lines.Add("")
-    $lines.Add("## Profile evidence")
-    foreach ($result in $Results) {
-        $lines.AddRange([string[]](Get-ProfileReviewReportLines -Result $result))
+    $lines.Add("## Pricing and benchmark sources")
+    $lines.Add("")
+    $lines.Add("GitHub [pricing](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing): **$($Pricing.status)**. Missing rows retain their original verification dates.")
+    foreach ($warning in $Pricing.diagnostics) { $lines.Add("- Pricing warning: $(Format-ModelReportValue $warning)") }
+    $lines.Add("")
+    $lines.Add("| Source | Status | Suite | Retrieved | URL |")
+    $lines.Add("|---|---|---|---|---|")
+    foreach ($name in @($Sources.Keys | Sort-Object)) {
+        $source = $Sources[$name]
+        $lines.Add((Format-ModelReportRow @($name, (Get-ObjectMemberValue $source "status"),
+            (Get-ObjectMemberValue $source "datasetVersion"), (Get-ObjectMemberValue $source "fetchedAtUtc"), (Get-ObjectMemberValue $source "sourceUrl"))))
     }
+    foreach ($warning in @($SourceDiagnostics) + @(Get-ObjectMemberValue $Sources.artificialAnalysisTaskCosts "diagnostics")) {
+        if ($warning) { $lines.Add("- Source warning: $(Format-ModelReportValue $warning)") }
+    }
+    $lines.Add("")
+    $lines.Add("<details>")
+    $lines.Add("<summary>Grouped coverage and exclusions</summary>")
+    $lines.Add("")
+    $lines.Add("| Kind | Configuration | Finding | Affected profiles |")
+    $lines.Add("|---|---|---|---|")
+    foreach ($entry in @(Get-ModelReviewCoverage -Results $Results)) {
+        $lines.Add((Format-ModelReportRow @($entry.kind, (Format-ModelReportConfiguration $entry), $entry.message, ($entry.profiles -join ", "))))
+    }
+    $lines.Add("")
+    $lines.Add("</details>")
     return @($lines)
 }

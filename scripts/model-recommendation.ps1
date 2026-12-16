@@ -1,0 +1,132 @@
+Set-StrictMode -Version Latest
+. (Join-Path $PSScriptRoot "model-aa-task-cost.ps1")
+
+$script:RecommendationRoles = @{
+    orchestrator = @{
+        signals=@("artificialAnalysisComponents.automationBench","artificialAnalysisComponents.enterpriseOpsGym","liveBench.instructionFollowing")
+        premium="Better routing, approval handling or workflow continuity in normal use."
+    }
+    quick = @{
+        signals=@("liveBench.coding","artificialAnalysis.intelligenceIndex")
+        premium="Better first-pass correctness on small tasks, enough to avoid rework."
+    }
+    "default-development" = @{
+        signals=@("liveBench.coding","liveBench.instructionFollowing","artificialAnalysis.intelligenceIndex")
+        premium="Correct ordinary changes with less correction for repo conventions and instructions."
+    }
+    "agentic-implementation" = @{
+        signals=@("artificialAnalysisCodingAgents.codingAgentIndex","liveBench.agenticCoding")
+        premium="More complete multi-file work or better recovery from failed checks."
+    }
+    "deep-reasoning" = @{
+        signals=@("artificialAnalysis.intelligenceIndex","liveBench.reasoning","artificialAnalysisComponents.lcr")
+        premium="Better decisions under ambiguity or on genuinely long inputs, enough to avoid costly mistakes."
+    }
+    review = @{
+        signals=@("liveBench.reasoning","liveBench.coding")
+        premium="More consequential defects found without more false positives; use Deep reasoning for risky reviews."
+    }
+    "visual-ui" = @{
+        signals=@("artificialAnalysisComponents.mmmuPro","liveBench.coding")
+        premium="Better screenshot interpretation or closer implementation of the intended layout."
+    }
+    mechanical = @{
+        signals=@("artificialAnalysisComponents.automationBench","artificialAnalysisComponents.enterpriseOpsGym","liveBench.instructionFollowing")
+        premium="Fewer procedure errors, scope deviations or manual corrections."
+    }
+    triage = @{
+        signals=@("liveBench.instructionFollowing","liveBench.reasoning","artificialAnalysis.intelligenceIndex")
+        premium="More reliable task classification when the scope is ambiguous."
+    }
+}
+
+function Get-ProfileRecommendation {
+    param($Profile, [object[]]$Verdicts, [object[]]$Evidence, [hashtable]$Policy,
+        [hashtable]$Aliases, $Sources, [datetime]$NowUtc)
+
+    $role = $script:RecommendationRoles[$Profile.key]
+    if ($null -eq $role) { throw "Missing advisory role: $($Profile.key)" }
+    $costSource = Get-ObjectMemberValue $Sources "artificialAnalysisTaskCosts"
+    $identities = Get-ObjectMemberValue (Get-ObjectMemberValue $Sources "artificialAnalysisComponents") "identities"
+    $eligible = @{}
+    foreach ($verdict in ($Verdicts | Where-Object admissible)) {
+        $configuration = New-ModelConfiguration -Model $verdict.modelId -Effort $verdict.effort -Context $verdict.context
+        $eligible[$configuration.configurationId] = @{configuration=$configuration;verdict=$verdict}
+    }
+    $evidenceBySignal = @{}
+    foreach ($signal in $role.signals) {
+        $rows = @($Evidence | Where-Object { $_.metricKey -eq $signal -and $eligible.ContainsKey($_.configurationId) })
+        if (-not $rows.Count) { continue }
+        $byConfiguration = @{}
+        foreach ($group in ($rows | Group-Object configurationId)) {
+            if ($group.Count -eq 1) { $byConfiguration[$group.Name] = $group.Group[0] }
+        }
+        if (-not $byConfiguration.Count) { continue }
+        $evidenceBySignal[$signal] = @{
+            rows=$byConfiguration
+            leader=($byConfiguration.Values | Measure-Object -Property score -Maximum).Maximum
+            modelCount=@($byConfiguration.Values | ForEach-Object model | Sort-Object -Unique).Count
+        }
+    }
+
+    $candidates = @(foreach ($entry in $eligible.Values) {
+        $verdict = $entry.verdict
+        $configuration = $entry.configuration
+        $record = $null
+        $comparison = $null
+        foreach ($signal in $role.signals) {
+            if ($evidenceBySignal.ContainsKey($signal) -and $evidenceBySignal[$signal].rows.ContainsKey($configuration.configurationId)) {
+                $comparison = $evidenceBySignal[$signal]
+                $record = $comparison.rows[$configuration.configurationId]
+                break
+            }
+        }
+        # One same-metric 15% tolerance is a shortlist heuristic, not a claim about task success.
+        $fit = if ($null -eq $record) { "unknown" }
+            elseif ($record.score -gt 0 -and $record.score -ge 0.85 * $comparison.leader) { "credible" }
+            else { "weaker" }
+        [pscustomobject]@{
+            configuration=$configuration; pricing=$verdict.pricing; evidence=$record; fit=$fit
+            comparisonModels=$(if ($null -ne $comparison) { $comparison.modelCount } else { 0 })
+            taskCost=Get-ConfigurationAATaskCost $verdict $costSource $Aliases $identities $Policy.consensusPolicy.staleAfterDays $NowUtc
+        }
+    })
+
+    $fitPool = @($candidates | Where-Object fit -eq "credible")
+    $observedModels = @($candidates | Where-Object fit -ne "unknown" | ForEach-Object { $_.configuration.model } | Sort-Object -Unique)
+    $eligibleModels = @($candidates | ForEach-Object { $_.configuration.model } | Sort-Object -Unique)
+    $trial = -not $fitPool.Count
+    $pool = if ($trial) { @($candidates | Where-Object fit -eq "unknown") } else { $fitPool }
+    $known = @($pool | Where-Object { $null -ne $_.taskCost })
+    $unpriced = @($pool | Where-Object { $null -eq $_.taskCost } | Sort-Object `
+        @{Expression={$_.pricing.inputPerMillion}}, @{Expression={$_.pricing.outputPerMillion}},
+        @{Expression={$_.configuration.model}}, @{Expression={$_.configuration.effort}})
+    $pick = if ($known.Count) {
+        $known | Sort-Object taskCost, @{Expression={$_.configuration.model}}, @{Expression={$_.configuration.effort}} | Select-Object -First 1
+    } elseif ($unpriced.Count) { $unpriced[0] }
+    $gaps = @(if ($null -ne $pick) {
+        if ($trial) { "no exact role evidence" }
+        elseif ($pick.evidence.metricKey -ne $role.signals[0]) { "secondary role proxy" }
+        if ($pick.comparisonModels -le 1 -and -not $trial) { "sparse role benchmark coverage" }
+        if (-not $trial -and $observedModels.Count -lt $eligibleModels.Count) {
+            "exact role evidence for $($observedModels.Count) of $($eligibleModels.Count) eligible models"
+        }
+        if ($null -eq $pick.taskCost) { "AA task cost unavailable; token rates only" }
+        elseif ($unpriced.Count) { "AA task cost missing for other credible options" }
+        if ((Get-ObjectMemberValue $costSource "status") -eq "cached" -and $null -ne $pick.taskCost) { "cached AA cost" }
+        if ($null -ne $pick.evidence -and $pick.evidence.cached) { "cached role evidence" }
+        if (Get-ObjectMemberValue $pick.evidence "publicationAgeUnknown") { "role benchmark publication age unknown" }
+        if ($Profile.context -ne "default") { "benchmark does not measure this context tier" }
+    })
+    $upgrade = if ($null -ne $pick -and $null -ne $pick.taskCost -and $null -ne $pick.evidence) {
+        $known | Where-Object { $_.taskCost -gt $pick.taskCost -and
+            $_.evidence.metricKey -eq $pick.evidence.metricKey -and $_.evidence.score -gt $pick.evidence.score } |
+            Sort-Object taskCost, @{Expression={$_.configuration.model}}, @{Expression={$_.configuration.effort}} | Select-Object -First 1
+    }
+    return [pscustomobject]@{
+        candidate=$pick; upgrade=$upgrade; premium=$role.premium; gaps=$gaps
+        unpricedAlternative=$(if ($known.Count -and $unpriced.Count) { $unpriced[0] })
+        status=$(if ($null -eq $pick) { "No recommendation" } elseif ($trial) { "Trial only" } else { "Provisional" })
+        confidence=$(if ($null -eq $pick) { "None" } elseif ($gaps.Count) { "Low" } else { "Moderate" })
+    }
+}

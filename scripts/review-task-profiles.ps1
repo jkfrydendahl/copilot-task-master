@@ -11,8 +11,7 @@ $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "model-admissibility.ps1")
 . (Join-Path $PSScriptRoot "model-pricing-data.ps1")
 . (Join-Path $PSScriptRoot "model-benchmark-evidence.ps1")
-. (Join-Path $PSScriptRoot "model-profile-selection.ps1")
-. (Join-Path $PSScriptRoot "model-selection-policy.ps1")
+. (Join-Path $PSScriptRoot "model-recommendation.ps1")
 . (Join-Path $PSScriptRoot "model-review-report.ps1")
 . (Join-Path $PSScriptRoot "model-onboarding.ps1")
 . (Join-Path $PSScriptRoot "model-discovery-snapshot.ps1")
@@ -24,7 +23,6 @@ function Invoke-TaskProfileReview {
         $RuntimeCatalog = $null,
         [hashtable]$Sources = $null,
         [scriptblock]$FetchPricing = { param($url) Invoke-TextFetch -Url $url },
-        [switch]$ForceImmediateApply = ([string]$env:FORCE_BENCHMARK_CONSENSUS -match '^(?i:true|1)$'),
         [switch]$RequireFreshDiscovery,
         [datetime]$NowUtc = [datetime]::UtcNow
     )
@@ -86,6 +84,7 @@ function Invoke-TaskProfileReview {
             artificialAnalysis = Get-ArtificialAnalysisIntelligenceIndexData
             artificialAnalysisCodingAgents = Get-ArtificialAnalysisCodingAgentIndexData
             artificialAnalysisComponents = Get-AAComponentData -ModelSlugs $componentSlugs
+            artificialAnalysisTaskCosts = Get-AATaskCostData
             liveBench = Get-LiveBenchData
         }
     }
@@ -93,7 +92,7 @@ function Invoke-TaskProfileReview {
     if (-not $PSBoundParameters.ContainsKey("NowUtc")) { $NowUtc = [datetime]::UtcNow }
     $resolvedSources = @{}
     $sourceDiagnostics = [System.Collections.Generic.List[string]]::new()
-    foreach ($source in @("artificialAnalysis", "artificialAnalysisCodingAgents", "artificialAnalysisComponents", "liveBench")) {
+    foreach ($source in @("artificialAnalysis", "artificialAnalysisCodingAgents", "artificialAnalysisComponents", "liveBench", "artificialAnalysisTaskCosts")) {
         $current = $Sources[$source]
         if ((Get-ObjectMemberValue $current "status") -eq "ok") {
             $resolvedSources[$source] = $current
@@ -138,10 +137,8 @@ function Invoke-TaskProfileReview {
         schemaVersion = 4
         generatedAtUtc = $NowUtc.ToUniversalTime().ToString("o")
         sources = $resolvedSources
-        consensus = @{ profiles = @{} }
     }
     $results = [System.Collections.Generic.List[object]]::new()
-    $changed = $false
     foreach ($profile in $profiles) {
         $requirement = $policy.profileRequirements[$profile.key]
         $candidates = Get-ProfileModelConfigurations -Profile $profile -Models $models -Capabilities $capabilities -Policy $policy
@@ -172,75 +169,40 @@ function Invoke-TaskProfileReview {
             }
             Get-ModelAdmissibilityVerdict @admissibilityOptions
         })
-        $evidenceConfigurations = $verdictConfigurations
-        $evidence = Get-ProfileBenchmarkEvidence -Profile $profile -Configurations $evidenceConfigurations -Sources $resolvedSources `
-            -Aliases $aliases -Capabilities $capabilities -Policy $policy -NowUtc $NowUtc
-        $evidence.diagnostics = @($candidates.diagnostics) + @($evidence.diagnostics)
-        $selection = Get-ProfileSelection -Profile $profile -Evidence $evidence.records -Verdicts $verdicts -Policy $policy -Aliases $aliases `
-            -Usage (Get-ObjectMemberValue $evidence "usage")
-        $evidence.diagnostics += @($selection.roleDiagnostics)
-        $oldProfiles = Get-ObjectMemberValue (Get-ObjectMemberValue $previous "consensus") "profiles"
-        $oldState = Get-ObjectMemberValue $oldProfiles $profile.key
-        $resolved = Resolve-ProfileSelectionState -CurrentModel $profile.model -Selection $selection `
-            -State $oldState -ForceImmediateApply:$ForceImmediateApply -NowUtc $NowUtc
         $currentVerdict = @($verdicts | Where-Object {
             $_.modelId -eq $profile.model -and $_.effort -eq $currentConfiguration.effort -and $_.context -eq $currentConfiguration.context
         })[0]
-        if (-not $resolved.applied -and @($currentVerdict.reasonCodes | Where-Object {$_ -in @("pricing_input_exceeds_ceiling","pricing_output_exceeds_ceiling")}).Count) {
-            $resolved.status = "over_budget_retention; $($resolved.status)"
-        }
-        if (-not $Availability.verified) { $resolved.status = "retained_unverified_availability" }
-        if (-not $resolved.applied -and $currentVerdict.reasonCodes -contains "model_retired") {
-            throw [InvalidOperationException]::new("No admissible retirement replacement for profile '$($profile.key)'. A successful review cannot retain retired model '$($profile.model)'.")
-        }
-        $fallback = Get-PreferredModelForProfilePolicy -ProfileKey $profile.key -ValidModels $models `
-            -Policy $policy -AdmissibleModels @($verdicts | Where-Object admissible | ForEach-Object modelId | Sort-Object -Unique)
-        $qualification=Get-ObjectMemberValue $selection "qualification"
-        $finalRoleQualification="not_configured"
-        if($null -ne $qualification -and $qualification.enabled){
-            $finalChecks=@($qualification.candidates | Where-Object {
-                $_.model -eq $resolved.finalConfiguration.model -and $_.effort -eq $resolved.finalConfiguration.effort -and $_.context -eq $resolved.finalConfiguration.context
-            })
-            $finalRoleQualification=if($finalChecks.Count -ne 1){"not_certified"}
-                elseif($finalChecks[0].qualified){if($qualification.fresh){"qualified"}else{"incomplete"}}
-                elseif(@($finalChecks[0].checks | Where-Object status -in @("insufficient_comparison_evidence","exact_configuration_evidence_missing")).Count){"incomplete"}
-                else{"not_qualified"}
-        }
+        $allowedIds = @($candidates.configurations | ForEach-Object configurationId)
+        $recommendationVerdicts = @(
+            if ($currentConfiguration.configurationId -in $allowedIds) { $verdicts }
+            else { $verdicts | Where-Object { $_ -ne $currentVerdict } }
+        )
+        $evidence = Get-ProfileBenchmarkEvidence -Profile $profile -Configurations $candidates.configurations -Sources $resolvedSources `
+            -Aliases $aliases -Capabilities $capabilities -Policy $policy -Metrics $script:RecommendationRoles[$profile.key].signals -NowUtc $NowUtc
+        $evidence.diagnostics = @($candidates.diagnostics) + @($evidence.diagnostics)
+        $recommendation = Get-ProfileRecommendation -Profile $profile -Evidence $evidence.records -Verdicts $recommendationVerdicts `
+            -Policy $policy -Aliases $aliases -Sources $resolvedSources -NowUtc $NowUtc
         $results.Add([pscustomobject]@{
             key = $profile.key
-            currentModel = $profile.model
-            finalModel = $resolved.finalModel
             currentConfiguration = $currentConfiguration
-            finalConfiguration = $resolved.finalConfiguration
-            effort = $profile.effort
-            context = $profile.context
-            selection = $selection
-            resolution = $resolved
+            currentVerdict = $currentVerdict
+            recommendation = $recommendation
             evidence = $evidence
             verdicts = $verdicts
             requirement = $requirement
-            fallback = $fallback
-            finalRoleQualification = $finalRoleQualification
         })
-        if ($resolved.applied) {
-            $profile.model = $resolved.finalConfiguration.model
-            if ($resolved.finalConfiguration.effort -ne "none") { $profile.effort = $resolved.finalConfiguration.effort }
-            $profile.context = $resolved.finalConfiguration.context
-            $changed = $true
-        }
-        $snapshot.consensus.profiles[$profile.key] = $resolved.state
     }
     $needsAttention=@(
         foreach($model in $onboarding.audit.models){
             if((Get-ObjectMemberValue $model "needsAttention") -eq $true){
                 [pscustomobject]@{stage="Model onboarding";subject=$model.model;reason=($model.reasons -join "; ");
-                    nextAction="Refresh locally and resolve missing runtime/policy, capability or exact identity evidence. Omitted native policy remains unknown until an authoritative selectability contract is available; no diagnostic identity is guessed."}
+                    nextAction="Resolve missing runtime, capability or identity facts locally. Missing benchmark mappings lower confidence, not eligibility."}
             }
         }
         foreach($result in $results){
             if(-not $Availability.verified){
                 [pscustomobject]@{stage="Model onboarding";subject=$result.key;reason=$Availability.source;
-                    nextAction="Refresh discovery locally using your authenticated installed CLI, then review and commit/push the sanitized snapshot before rerunning Profile review. Force cannot bypass unverified availability."}
+                    nextAction="Refresh discovery locally using your authenticated installed CLI, then review and commit/push the sanitized snapshot before rerunning Profile review."}
                 continue
             }
             $incompleteCodes=@("capabilities_missing","capabilities_stale","vision_unknown","pricing_missing","pricing_stale","pricing_invalid")
@@ -251,21 +213,11 @@ function Invoke-TaskProfileReview {
             })
             if($incompleteAdmissibility.Count){
                 [pscustomobject]@{stage="Model admissibility";subject=$result.key;reason=($incompleteAdmissibility -join "; ");
-                    nextAction="Refresh authenticated runtime capabilities and current pricing to resolve the listed missing, unknown or stale facts, then rerun Profile review. Explicit denials, unsupported configurations and hard budget exclusions remain excluded; force cannot bypass eligibility."}
+                    nextAction="Refresh authenticated runtime capabilities and current pricing. Explicit denials, unsupported configurations and hard budget exclusions remain excluded."}
             }
-            $q=Get-ObjectMemberValue $result.selection "qualification"
-            if($null -eq $q -or -not $q.enabled -or -not @($result.verdicts | Where-Object admissible).Count){continue}
-            $missing=@($q.candidates | ForEach-Object {$_.checks} |
-                Where-Object status -in @("insufficient_comparison_evidence","exact_configuration_evidence_missing") |
-                ForEach-Object {"$($_.dimension): $($_.status)"} | Sort-Object -Unique)
-            $missing+=@(foreach($dimension in $q.dimensions){
-                if($dimension.pool.Count -and ($dimension.pool[0].cached -or [string]::IsNullOrWhiteSpace([string]$dimension.pool[0].sourceVersion))){
-                    "$($dimension.key): cached_or_unversioned_evidence"
-                }
-            })
-            if($missing.Count){
-                [pscustomobject]@{stage="Role qualification";subject=$result.key;reason=($missing -join "; ");
-                    nextAction="Obtain fresh, configuration-matched evidence for the listed dimensions and enough distinct eligible models, then rerun Profile review. Retention does not certify the incumbent; force cannot bypass these checks."}
+            if (-not $result.currentVerdict.admissible) {
+                [pscustomobject]@{stage="Current default";subject=$result.key;reason=($result.currentVerdict.reasonCodes -join "; ");
+                    nextAction="Review the recommendation and explicitly replace the default if it is no longer usable. This report never changes launch settings."}
             }
         }
     )
@@ -274,14 +226,12 @@ function Invoke-TaskProfileReview {
         Pricing = $pricing
         Sources = $resolvedSources
         SourceDiagnostics = @($sourceDiagnostics)
-        Policy = $policy
         Availability = $Availability
         NowUtc = $NowUtc
-        Forced = [bool]$ForceImmediateApply
         Onboarding = $onboarding.audit
         NeedsAttention = $needsAttention
     }
-    $lines = Get-TaskProfileReviewReport @reportOptions
+    $lines = Get-AdvisoryTaskProfileReport @reportOptions
     foreach ($catalog in @(
         @{path="config\model-capabilities.json";before=$capabilityCatalog;after=$onboarding.capabilities},
         @{path="config\model-ranking-aliases.json";before=$aliasConfig;after=$onboarding.aliases},
@@ -293,12 +243,11 @@ function Invoke-TaskProfileReview {
     }
     Write-ModelJsonAtomic -SnapshotPath (Join-Path $RepoRoot "data\model-onboarding-snapshot.json") -SnapshotObject $onboarding.audit
     Write-ModelJsonAtomic -SnapshotPath $snapshotPath -SnapshotObject $snapshot
-    if ($changed) { Write-ModelJsonAtomic -SnapshotPath $profilesPath -SnapshotObject $profiles }
     $reportPath = Join-Path $RepoRoot "reports\task-profile-review.md"
     $reportDirectory = Split-Path $reportPath -Parent
     if (-not (Test-Path $reportDirectory)) { New-Item -ItemType Directory $reportDirectory -Force | Out-Null }
     Set-Content -LiteralPath $reportPath -Value ($lines -join "`n") -Encoding utf8
-    if($needsAttention.Count){Write-Warning "Needs attention: $($needsAttention.Count) incomplete model/profile assessments. See $reportPath for blocking stages, reasons and next actions; retention is not certification."}
+    if($needsAttention.Count){Write-Warning "Needs attention: $($needsAttention.Count) model/profile observations. See $reportPath for reasons and next actions."}
     Write-Host "Updated pricing, ranking snapshot and $reportPath"
     return [pscustomobject]@{
         results = @($results)
