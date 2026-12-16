@@ -139,6 +139,15 @@ function Test-ModelScore {
         [double]::IsFinite([double]$Score) -and $Score -ge $Minimum -and $Score -le $Maximum
 }
 
+function ConvertTo-ModelDecimal {
+    param($Value)
+    if ($Value -is [double]) {
+        $culture = [Globalization.CultureInfo]::InvariantCulture
+        return [decimal]::Parse($Value.ToString("R", $culture), [Globalization.NumberStyles]::Float, $culture)
+    }
+    return [decimal]$Value
+}
+
 function Test-ModelTokenCount {
     # Token totals are exact non-negative integers; fractions, NaN/Infinity and absurd magnitudes are not counts.
     param($Value, [switch]$AllowZero)

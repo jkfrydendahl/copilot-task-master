@@ -443,7 +443,7 @@ Run-Test "Published identity changes quarantine onboarded aliases without overwr
     $f.RuntimeCatalog.status="error"
     Assert-True ((Resolve-ModelOnboarding @f).audit.rejectedMappings.Count -eq 1) "Runtime outage revived contradicted identity"
 }
-Run-Test "Same-run onboarding persists catalogs and enters normal profile qualification" {
+Run-Test "Same-run onboarding persists catalogs and enters advisory comparison" {
     $root=Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString("N"))
     foreach($dir in @("config","data","reports")){New-Item -ItemType Directory (Join-Path $root $dir) -Force | Out-Null}
     try{
@@ -454,8 +454,8 @@ Run-Test "Same-run onboarding persists catalogs and enters normal profile qualif
         $f.PricingAliasConfig | ConvertTo-Json -Depth 15 | Set-Content (Join-Path $root "config\model-pricing-aliases.json")
         ConvertTo-Json -InputObject @(@{key="quick";model="old";effort="low";context="default"}) | Set-Content (Join-Path $root "task-profiles.json")
         $review=Invoke-TaskProfileReview -RepoRoot $root -Availability $f.Availability -RuntimeCatalog $f.RuntimeCatalog `
-            -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -ForceImmediateApply -NowUtc $now
-        Assert-True ($review.results[0].finalModel -eq "future-1.0") "New model did not reach comparison"
+            -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -NowUtc $now
+        Assert-True ($review.results[0].recommendation.qualityLeaders[0].alternative.configuration.model -eq "future-1.0") "New model did not reach comparison"
         $caps=Get-ModelCapabilitiesCatalog (Join-Path $root "config\model-capabilities.json")
         Assert-True ($caps.models.Contains("future-1.0")) "Verified capabilities not persistent"
         $storedAliases=Read-ModelConfig (Join-Path $root "config\model-ranking-aliases.json") 2
@@ -492,7 +492,7 @@ Run-Test "Fresh persisted positive selectability admits missing-policy metadata 
         Update-LocalModelDiscovery -RepoRoot $root @fixtureSdkIo -RuntimeProbe {$f.RuntimeCatalog} `
             -HelpProbe {$f.Availability} -LifecycleProbe {$f.Availability.lifecycle} -NowUtc $now | Out-Null
         $review=Invoke-TaskProfileReview -RepoRoot $root -RequireFreshDiscovery `
-            -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -ForceImmediateApply -NowUtc $now
+            -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -NowUtc $now
         Assert-True (@($review.results[0].verdicts | Where-Object { $_.modelId -eq "future-1.0" -and $_.admissible }).Count -gt 0) "Positive selectability never reached candidate comparison"
         $stored=Read-ModelDiscoverySnapshot -Path (Join-Path $root "data\model-discovery-snapshot.json") -MaxAgeDays 7 -NowUtc $now
         $model=@($stored.runtime.models | Where-Object id -eq "future-1.0")[0]
@@ -506,7 +506,7 @@ Run-Test "Fresh persisted positive selectability admits missing-policy metadata 
                 $_.Contains("2.0.4") -and $_.Contains("1.2.3")}).Count -eq 1) "Report conflated policy with selectability or lost evidence provenance"
     }finally{Remove-DiscoveryFixture $root}
 }
-Run-Test "Profile review exposes unknown onboarding and incomplete qualification without relabeling denial" {
+Run-Test "Profile review exposes unknown onboarding and sparse evidence without relabeling denial" {
     foreach($state in @("unknown","disabled")){
         $root=Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString("N"))
         foreach($dir in @("config","data","reports")){New-Item -ItemType Directory (Join-Path $root $dir) -Force | Out-Null}
@@ -524,18 +524,19 @@ Run-Test "Profile review exposes unknown onboarding and incomplete qualification
             $before=Get-Content $profiles -Raw
             Write-ModelJsonAtomic (Join-Path $root "data\model-discovery-snapshot.json") (New-ModelDiscoverySnapshot $f.Availability $f.RuntimeCatalog)
             $review=Invoke-TaskProfileReview -RepoRoot $root -RequireFreshDiscovery `
-                -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -ForceImmediateApply -NowUtc $now
+                -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -NowUtc $now
             $attention=@(Get-ObjectMemberValue $review "needsAttention" | Where-Object {$null -ne $_})
             $modelAttention=@($attention | Where-Object {$_.stage -eq "Model onboarding" -and $_.subject -eq "future-1.0"})
             Assert-True ($modelAttention.Count -eq $(if($state -eq "unknown"){1}else{0})) "Unknown access and explicit denial were conflated"
-            Assert-True (@($attention | Where-Object {$_.stage -eq "Role qualification" -and $_.subject -eq "orchestrator"}).Count -eq 1) "Missing role evidence was presented as a complete comparison"
+            Assert-True ($review.results[0].recommendation.status -eq "Trial only" -and
+                $review.results[0].recommendation.confidence -eq "Low") "Missing role evidence was presented as a complete comparison"
             $report=Get-Content (Join-Path $root "reports\task-profile-review.md") -Raw
-            Assert-True ($report.Contains("## Needs attention") -and $report.Contains("Next action") -and $report.Contains("retained, not certified")) "Report lacks actionable incomplete-assessment status"
-            Assert-True ((Get-Content $profiles -Raw) -ceq $before) "Reporting changed profile selection or force bypassed missing evidence"
+            Assert-True ($report.Contains("Trial only") -and $report.Contains("no exact role evidence")) "Report lacks actionable incomplete-assessment status"
+            Assert-True ((Get-Content $profiles -Raw) -ceq $before) "Reporting changed profile selection"
         }finally{Remove-DiscoveryFixture $root}
     }
 }
-Run-Test "Persisted policy and diagnostic cases cannot be overridden by help, existing facts or force" {
+Run-Test "Persisted policy and diagnostic cases cannot be overridden by help or existing facts" {
     foreach($case in @("unconfigured-positive","disabled-positive","enabled-negative","missing-negative","unknown",
         "wrong-model","wrong-runtime","wrong-sdk","future","stale","malformed","string-schema")){
         $root=Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString("N"))
@@ -575,7 +576,7 @@ Run-Test "Persisted policy and diagnostic cases cannot be overridden by help, ex
             Update-LocalModelDiscovery -RepoRoot $root @fixtureSdkIo -RuntimeProbe {$f.RuntimeCatalog} `
                 -HelpProbe {$f.Availability} -LifecycleProbe {$f.Availability.lifecycle} -NowUtc $now | Out-Null
             $review=Invoke-TaskProfileReview -RepoRoot $root -RequireFreshDiscovery `
-                -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -ForceImmediateApply -NowUtc $now
+                -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -NowUtc $now
             $admitted=@($review.results[0].verdicts | Where-Object { $_.modelId -eq "future-1.0" -and $_.admissible }).Count -gt 0
             Assert-True ($admitted -eq ($case -eq "unconfigured-positive")) "$case crossed the access gate"
             $denied=$case -in @("disabled-positive","enabled-negative","missing-negative")
@@ -616,7 +617,7 @@ Run-Test "Profile review reports unknown vision even with no admissible candidat
             $before=Get-Content $profiles -Raw
             Write-ModelJsonAtomic (Join-Path $root "data\model-discovery-snapshot.json") (New-ModelDiscoverySnapshot $f.Availability $f.RuntimeCatalog)
             $review=Invoke-TaskProfileReview -RepoRoot $root -RequireFreshDiscovery `
-                -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -ForceImmediateApply -NowUtc $now
+                -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -NowUtc $now
             $attention=@($review.needsAttention | Where-Object {$_.stage -eq "Model admissibility" -and $_.subject -eq "visual-ui"})
             Assert-True ($attention.Count -eq $(if($case -eq "unknown"){1}else{0})) "$case vision evidence was omitted or conflated with an explicit exclusion"
             if($case -eq "unknown"){
@@ -628,7 +629,7 @@ Run-Test "Profile review reports unknown vision even with no admissible candidat
         }finally{Remove-DiscoveryFixture $root}
     }
 }
-Run-Test "A retired incumbent with no rankable comparison immediately migrates to its exact official successor" {
+Run-Test "A retired incumbent is flagged for manual replacement without certifying the official successor" {
     $root=Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString("N"))
     foreach($dir in @("config","data","reports")){New-Item -ItemType Directory (Join-Path $root $dir) -Force | Out-Null}
     try{
@@ -644,20 +645,18 @@ Run-Test "A retired incumbent with no rankable comparison immediately migrates t
             -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -NowUtc $now
         $result=$review.results[0]
         $stored=@(Get-Content $path -Raw | ConvertFrom-Json)
-        Assert-True ($result.resolution.status -eq "applied_retirement_official_successor" -and $result.resolution.applied) "Retirement recovery was blocked or waited for confirmation"
-        Assert-True ($result.finalModel -eq "future-1.0" -and $stored[0].model -eq "future-1.0" -and $stored[0].effort -eq "low") "Supported migration not persisted"
-        Assert-True ($null -eq $result.selection.winner -and -not $result.selection.retirementRecovery.roleQualified) "Successor guidance fabricated benchmark qualification"
+        Assert-True ($result.currentVerdict.reasonCodes -contains "model_retired") "Retired default was not excluded"
+        Assert-True ($stored[0].model -eq "old" -and $stored[0].effort -eq "low") "Advisory review rewrote launch defaults"
         $report=Get-Content (Join-Path $root "reports\task-profile-review.md") -Raw
-        Assert-True ($report.Contains("Retirement recovery:") -and $report.Contains("officially retired on **2026-09-22**") -and
-            $report.Contains("Emergency replacement, not certified") -and -not $report.Contains("Current configuration retained")) "Retirement recovery or qualification caveat missing"
-        Assert-True ($report.Contains("| quick | value_balanced | old / low / default | future-1.0 / low / default | future-1.0 / low / default |")) "Successor recommendation absent from decision table"
+        Assert-True ($report.Contains("Retired default: manual replacement required") -and
+            $report.Contains("Future 1.0") -and $report.Contains("Guidance is not proof of eligibility")) "Retirement guidance or caveat missing"
     }finally{
         foreach($file in @(Get-ChildItem -LiteralPath $root -File -Recurse)){Remove-Item -LiteralPath $file.FullName}
         foreach($dir in @("config","data","reports")){Remove-Item -LiteralPath (Join-Path $root $dir)}
         Remove-Item -LiteralPath $root
     }
 }
-Run-Test "Unrecoverable retirement fails without publishing profiles or replacing the prior report" {
+Run-Test "Unrecoverable retirement publishes an urgent warning without writing profiles" {
     $root=Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString("N"))
     foreach($dir in @("config","data","reports")){New-Item -ItemType Directory (Join-Path $root $dir) -Force | Out-Null}
     try{
@@ -673,15 +672,12 @@ Run-Test "Unrecoverable retirement fails without publishing profiles or replacin
         ConvertTo-Json -InputObject @(@{key="quick";model="old";effort="low";context="default"}) | Set-Content $path
         Set-Content $reportPath "previous report"
         $profilesBefore=Get-Content $path -Raw
-        $reportBefore=Get-Content $reportPath -Raw
-        $failed=$false
-        try{
-            Invoke-TaskProfileReview -RepoRoot $root -Availability $f.Availability -RuntimeCatalog $f.RuntimeCatalog `
-                -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -ForceImmediateApply -NowUtc $now | Out-Null
-        }catch [InvalidOperationException]{$failed=$_.Exception.Message.Contains("No admissible retirement replacement")}
-        Assert-True $failed "Unrecoverable retirement reported success or force bypassed the hard budget"
+        $review=Invoke-TaskProfileReview -RepoRoot $root -Availability $f.Availability -RuntimeCatalog $f.RuntimeCatalog `
+            -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -NowUtc $now
+        Assert-True ($null -eq $review.results[0].recommendation.candidate -and
+            -not $review.results[0].recommendation.qualityLeaders.Count) "Retirement bypassed the hard budget"
         Assert-True ((Get-Content $path -Raw) -ceq $profilesBefore -and
-            (Get-Content $reportPath -Raw) -ceq $reportBefore) "Failed recovery published a partial profile/report update"
+            (Get-Content $reportPath -Raw).Contains("Retired default: manual replacement required")) "Advisory review rewrote profiles or hid the urgent warning"
     }finally{
         foreach($file in @(Get-ChildItem -LiteralPath $root -File -Recurse)){Remove-Item -LiteralPath $file.FullName}
         foreach($dir in @("config","data","reports")){Remove-Item -LiteralPath (Join-Path $root $dir)}
@@ -811,23 +807,26 @@ Run-Test "Local refresh and remote review use a sanitized persistent snapshot wi
         function Get-ModelAvailability {throw "Remote review must not discover accounts"}
         function Get-ModelLifecycleData {throw "Remote review must consume recorded lifecycle evidence"}
         foreach($days in @(1,2,7)){
-            $r=Invoke-TaskProfileReview -RepoRoot $root -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -ForceImmediateApply -RequireFreshDiscovery -NowUtc $now.AddDays($days)
-            Assert-True ($r.results[0].finalModel -eq "future-1.0") "Committed local metadata not used"
+            $r=Invoke-TaskProfileReview -RepoRoot $root -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -RequireFreshDiscovery -NowUtc $now.AddDays($days)
+            Assert-True ($r.results[0].recommendation.qualityLeaders[0].alternative.configuration.model -eq "future-1.0") "Committed local metadata not used"
             $caps=Get-ModelCapabilitiesCatalog (Join-Path $root "config\model-capabilities.json")
             Assert-True ($caps.models["future-1.0"].asOf -eq "2026-09-23Z") "Remote review renewed capability age"
             Assert-True ((Get-Content $path -Raw) -ceq $before) "Review rewrote local observation"
         }
         $f.Sources.artificialAnalysis.models["old-low"].intelligenceIndex=100
-        $r=Invoke-TaskProfileReview -RepoRoot $root -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -ForceImmediateApply -NowUtc $now.AddDays(7).AddSeconds(1)
-        Assert-True (-not $r.results[0].resolution.applied -and $r.onboarding.discoverySnapshot.status -eq "expired") "Force bypassed expiry"
+        $r=Invoke-TaskProfileReview -RepoRoot $root -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -NowUtc $now.AddDays(7).AddSeconds(1)
+        Assert-True ($r.results[0].recommendation.status -eq "No recommendation" -and
+            $r.onboarding.discoverySnapshot.status -eq "expired") "Expired discovery authorized recommendations"
         foreach($json in @("{broken","", "null")){
             Set-Content $path $json
-            $r=Invoke-TaskProfileReview -RepoRoot $root -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -ForceImmediateApply -NowUtc $now
-            Assert-True (-not $r.results[0].resolution.applied -and $r.onboarding.discoverySnapshot.status -eq "invalid") "Malformed snapshot authorized changes"
+            $r=Invoke-TaskProfileReview -RepoRoot $root -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -NowUtc $now
+            Assert-True ($r.results[0].recommendation.status -eq "No recommendation" -and
+                $r.onboarding.discoverySnapshot.status -eq "invalid") "Malformed snapshot authorized recommendations"
         }
         Remove-Item -LiteralPath $path
-        $r=Invoke-TaskProfileReview -RepoRoot $root -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -ForceImmediateApply -NowUtc $now
-        Assert-True (-not $r.results[0].resolution.applied -and $r.onboarding.discoverySnapshot.status -eq "missing") "Missing snapshot authorized changes"
+        $r=Invoke-TaskProfileReview -RepoRoot $root -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} -NowUtc $now
+        Assert-True ($r.results[0].recommendation.status -eq "No recommendation" -and
+            $r.onboarding.discoverySnapshot.status -eq "missing") "Missing snapshot authorized recommendations"
         Assert-True (@($r.needsAttention | Where-Object {$_.stage -eq "Model onboarding" -and $_.subject -eq "quick"}).Count -eq 1) "Missing discovery froze the profile without an actionable incomplete-assessment outcome"
         $report=Get-Content (Join-Path $root "reports\task-profile-review.md") -Raw
         Assert-True ($report.Contains("not live-verified") -and $report.Contains("7 days")) "Recorded availability presented as live"
@@ -844,17 +843,15 @@ Run-Test "Local refresh and remote review use a sanitized persistent snapshot wi
                 if(Test-Path -LiteralPath $path){Remove-Item -LiteralPath $path}
             }else{Set-Content -LiteralPath $path -Value $case.json}
             $filesBefore=@(Get-ChildItem -LiteralPath $root -File -Recurse | Get-FileHash | Select-Object Path,Hash)
-            foreach($force in @($false,$true)){
-                $message=$null
-                try{
-                    Invoke-TaskProfileReview -RepoRoot $root -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} `
-                        -RequireFreshDiscovery -ForceImmediateApply:$force -NowUtc $case.at | Out-Null
-                }catch{$message=$_.Exception.Message}
-                Assert-True ($null -ne $message -and $message.Contains("snapshot is $($case.status)") -and
-                    $message.Contains("refresh-model-catalog.ps1") -and $message.Contains("commit and push")) "Strict review did not fail with actionable discovery guidance"
-                $filesAfter=@(Get-ChildItem -LiteralPath $root -File -Recurse | Get-FileHash | Select-Object Path,Hash)
-                Assert-True ((Get-ModelDataFingerprint $filesBefore) -eq (Get-ModelDataFingerprint $filesAfter)) "Strict discovery failure wrote review files"
-            }
+            $message=$null
+            try{
+                Invoke-TaskProfileReview -RepoRoot $root -Sources $f.Sources -FetchPricing {param($u)$f.PricingFetch} `
+                    -RequireFreshDiscovery -NowUtc $case.at | Out-Null
+            }catch{$message=$_.Exception.Message}
+            Assert-True ($null -ne $message -and $message.Contains("snapshot is $($case.status)") -and
+                $message.Contains("refresh-model-catalog.ps1") -and $message.Contains("commit and push")) "Strict review did not fail with actionable discovery guidance"
+            $filesAfter=@(Get-ChildItem -LiteralPath $root -File -Recurse | Get-FileHash | Select-Object Path,Hash)
+            Assert-True ((Get-ModelDataFingerprint $filesBefore) -eq (Get-ModelDataFingerprint $filesAfter)) "Strict discovery failure wrote review files"
         }
     }finally{
         Remove-DiscoveryFixture $root

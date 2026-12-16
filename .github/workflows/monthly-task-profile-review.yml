@@ -4,16 +4,6 @@ on:
   schedule:
     - cron: "0 7 1 * *"
   workflow_dispatch:
-    inputs:
-      force_benchmark_consensus:
-        description: >-
-          One-time manual override: apply a qualifying benchmark challenger
-          immediately on this run instead of waiting for a second distinct
-          deciding-source observation. Does not bypass availability, capability,
-          pricing, hard spending ceilings, allowed effort ranges, or evidence requirements.
-          Always false on scheduled runs.
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -47,7 +37,6 @@ jobs:
         run: .\scripts\review-task-profiles.ps1 -RequireFreshDiscovery
         env:
           GH_TOKEN: ${{ github.token }}
-          FORCE_BENCHMARK_CONSENSUS: ${{ github.event_name == 'workflow_dispatch' && inputs.force_benchmark_consensus || 'false' }}
           ARTIFICIAL_ANALYSIS_API_KEY: ${{ secrets.ARTIFICIAL_ANALYSIS_API_KEY }}
 
       - name: Validate generated review and catalogs
@@ -62,7 +51,6 @@ jobs:
           commit-message: "chore: update monthly task profile review report"
           add-paths: |
             reports/task-profile-review.md
-            task-profiles.json
             data/model-ranking-snapshot.json
             data/model-pricing-snapshot.json
             data/model-onboarding-snapshot.json
@@ -74,16 +62,13 @@ jobs:
 
             Uses committed `data/model-discovery-snapshot.json`, refreshed locally
             using the user's own credentials. Missing, invalid or expired discovery
-            metadata fails the Action before results are written or a PR is updated,
-            including forced runs.
+            metadata fails the Action before results are written or a PR is updated.
 
             Includes:
             - current profile matrix
-            - configuration-matched value recommendations and evidence confidence
-            - automatic model-effort selection within preauthorized ranges for all profiles
+            - advisory model/effort/context recommendations, AA task costs and evidence confidence
             - live GitHub pricing updates, hard-budget exclusions, and unresolved model metadata
-            - confirmed model-effort changes applied together in `task-profiles.json`
-            - invalid/deprecated model handling using locally recorded discovery
+            - manual replacement warnings for unavailable or retired defaults; no launch profile changes
             - newly available model candidates
             - locally verified runtime capabilities, exact source mappings and unresolved onboarding blockers
             - required manual check against:
