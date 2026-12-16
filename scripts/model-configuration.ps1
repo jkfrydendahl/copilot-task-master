@@ -31,18 +31,17 @@ function Get-ProfileModelConfigurations {
     )
     $configurations = [System.Collections.Generic.List[object]]::new()
     $diagnostics = [System.Collections.Generic.List[string]]::new()
-    $selection = Get-ObjectMemberValue $Policy.selectionPolicy.profiles[$Profile.key] "configurationSelection"
+    $allowedEfforts = $Policy.profileRequirements[$Profile.key].allowedEfforts
     foreach ($model in @($Models | Sort-Object -Unique)) {
         $capability = $Capabilities[$model]
         $efforts = @($Profile.effort)
-        if ((Get-ObjectMemberValue $selection "mode") -eq "bounded_effort" -and
-            (Get-ObjectMemberValue $capability "effortMode") -ne "unsupported") {
+        if ((Get-ObjectMemberValue $capability "effortMode") -ne "unsupported") {
             if ($null -eq $capability) {
                 $diagnostics.Add("${model}: configuration capabilities_missing")
                 continue
             }
             $supported = @(Get-ObjectMemberValue $capability "supportedEfforts")
-            $efforts = @($selection.allowedEfforts | Where-Object { $supported -contains $_ })
+            $efforts = @($allowedEfforts | Where-Object { $supported -contains $_ })
             if (-not $efforts.Count) { $diagnostics.Add("${model}: no supported effort within the configured range") }
         }
         foreach ($effort in $efforts) {
@@ -50,19 +49,4 @@ function Get-ProfileModelConfigurations {
         }
     }
     return [pscustomobject]@{configurations=@($configurations);diagnostics=@($diagnostics)}
-}
-
-function Get-RecordModelConfiguration {
-    param([Parameter(Mandatory)]$Record, [Parameter(Mandatory)]$Profile, [switch]$RequireExplicitEffort)
-    $model = Get-ObjectMemberValue $Record "modelId"
-    if ([string]::IsNullOrWhiteSpace([string]$model)) { $model = Get-ObjectMemberValue $Record "model" }
-    $effort = Get-ObjectMemberValue $Record "effort"
-    $context = Get-ObjectMemberValue $Record "context"
-    if ($RequireExplicitEffort -and $null -eq $effort) {
-        throw "Configuration for '$model' requires an explicit effort in bounded selection."
-    }
-    # Older fixed-profile callers have no per-record effort/context.
-    if ($null -eq $effort) { $effort = $Profile.effort }
-    if ($null -eq $context) { $context = $Profile.context }
-    New-ModelConfiguration -Model $model -Effort $effort -Context $context -CapabilityRecord (Get-ObjectMemberValue $Record "capabilities")
 }

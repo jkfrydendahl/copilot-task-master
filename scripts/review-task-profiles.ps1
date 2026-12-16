@@ -53,10 +53,18 @@ function Invoke-TaskProfileReview {
     }
     $profilesPath = Join-Path $RepoRoot "task-profiles.json"
     $profiles = @(Get-Content -LiteralPath $profilesPath -Raw | ConvertFrom-Json)
+    $metricsByProfile = @{}
     foreach ($profile in $profiles) {
         if (-not $policy.profileRequirements.Contains($profile.key) -or [string]::IsNullOrWhiteSpace($profile.model)) {
             throw "Invalid task profile: $($profile.key)"
         }
+        $metrics = @(Get-ProfileAdvisoryMetrics $profile.key)
+        foreach ($metric in $metrics) {
+            if (-not $policy.evidenceMetrics.Contains($metric)) {
+                throw "Missing advisory evidence metric '$metric' for profile '$($profile.key)'."
+            }
+        }
+        $metricsByProfile[$profile.key] = $metrics
     }
     $useDiscoverySnapshot=$null -eq $Availability
     if ($RequireFreshDiscovery -and -not $useDiscoverySnapshot) {
@@ -178,7 +186,7 @@ function Invoke-TaskProfileReview {
             else { $verdicts | Where-Object { $_ -ne $currentVerdict } }
         )
         $evidence = Get-ProfileBenchmarkEvidence -Profile $profile -Configurations $candidates.configurations -Sources $resolvedSources `
-            -Aliases $aliases -Capabilities $capabilities -Policy $policy -Metrics (Get-ProfileAdvisoryMetrics $profile.key) -NowUtc $NowUtc
+            -Aliases $aliases -Capabilities $capabilities -Policy $policy -Metrics $metricsByProfile[$profile.key] -NowUtc $NowUtc
         $recommendation = Get-ProfileRecommendation -Profile $profile -Evidence $evidence.records -Verdicts $recommendationVerdicts `
             -Policy $policy -Aliases $aliases -Sources $resolvedSources -NowUtc $NowUtc `
             -OnboardingProofs (Get-ObjectMemberValue $onboarding.aliases "onboardingProofs")

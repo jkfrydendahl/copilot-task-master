@@ -16,6 +16,46 @@ $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "model-aa-components.ps1")
 . (Join-Path $PSScriptRoot "model-tau-banking-data.ps1")
 
+function Read-FrozenEvidencePolicy {
+    param([string]$Path)
+    $policy = Read-ModelConfig $Path 4
+    Assert-ModelEvidencePolicy $policy
+    $selection = Get-ObjectMemberValue $policy "selectionPolicy"
+    Assert-ModelConfigNumber (Get-ObjectMemberValue $selection "version") "selectionPolicy.version" -Positive
+    $profiles = Get-ObjectMemberValue $selection "profiles"
+    if ($profiles -isnot [System.Collections.IDictionary] -or $profiles.Count -ne $script:KnownTaskProfileKeys.Count) {
+        throw "Frozen policy must define coverage for all nine profiles."
+    }
+    foreach ($key in $script:KnownTaskProfileKeys) {
+        $contract = $profiles[$key]
+        $qualification = Get-ObjectMemberValue $contract "qualification"
+        $dimensions = if ($qualification -is [System.Collections.IDictionary]) { ,$qualification["dimensions"] }
+        if ($contract -isnot [System.Collections.IDictionary] -or $dimensions -isnot [array]) {
+            throw "Invalid frozen coverage contract for '$key'."
+        }
+        $groups = @(@{key="primary";evidenceRoutes=$contract["evidenceRoutes"]}) + $dimensions
+        $dimensionKeys = @()
+        $metrics = @()
+        foreach ($group in $groups) {
+            $name = Get-ObjectMemberValue $group "key"
+            $routes = if ($group -is [System.Collections.IDictionary]) { ,$group["evidenceRoutes"] }
+            if ([string]::IsNullOrWhiteSpace([string]$name) -or $name -in $dimensionKeys -or
+                $routes -isnot [array] -or -not $routes.Count) {
+                throw "Invalid frozen coverage dimension for '$key'."
+            }
+            $dimensionKeys += $name
+            $metrics += $routes
+        }
+        if ($contract["supportingMetrics"] -isnot [array]) { throw "Invalid frozen supporting metrics for '$key'." }
+        $metrics += $contract.supportingMetrics
+        if (@($metrics | Where-Object { $_ -isnot [string] -or -not $policy.evidenceMetrics.Contains($_) }).Count -or
+            @($metrics | Select-Object -Unique).Count -ne $metrics.Count) {
+            throw "Unknown or reused frozen coverage metric for '$key'."
+        }
+    }
+    return $policy
+}
+
 $baseline = Read-ModelConfig $BaselinePath 1
 $packet = Read-ModelConfig $SourcePacketPath 1
 $inputPaths = @(
@@ -31,7 +71,7 @@ foreach ($relativePath in $inputPaths) {
         throw "Baseline input differs: $relativePath"
     }
 }
-$policy = Get-ModelPolicyConfig (Join-Path $InputRoot "config\model-policy.json")
+$policy = Read-FrozenEvidencePolicy (Join-Path $InputRoot "config\model-policy.json")
 $aliases = Read-ModelConfig (Join-Path $InputRoot "config\model-ranking-aliases.json") 2
 $capabilities = Read-ModelConfig (Join-Path $InputRoot "config\model-capabilities.json") 2
 $sources = Get-ObjectMemberValue $packet "resolvedSources"
@@ -162,18 +202,16 @@ if (-not [string]::IsNullOrWhiteSpace($SupplementalPacketPath)) {
 $dataOnlyPolicy = @{
     consensusPolicy=$policy.consensusPolicy
     evidenceMetrics=$newDefinitions
-    selectionPolicy=@{profiles=@{
-        "public-evidence-only"=@{evidenceRoutes=@();qualification=@{dimensions=@()};supportingMetrics=@($newDefinitions.Keys)}
-    }}
 }
+$dataOnlyContract = @{evidenceRoutes=@();qualification=@{dimensions=@()};supportingMetrics=@($newDefinitions.Keys)}
 $profiles = @(foreach ($profile in $baseline.profiles) {
     $configurations = @($profile.eligibleConfigurations | ForEach-Object {
         New-ModelConfiguration -Model $_.model -Effort $_.effort -Context $_.context
     })
-    $evidence = Get-ProfileBenchmarkEvidence -Profile @{key=$profile.profile;context=$profile.context} `
+    $contract = $policy.selectionPolicy.profiles[$profile.profile]
+    $evidence = Get-ProfileBenchmarkEvidence -Profile @{key=$profile.profile;context=$profile.context} -CoverageContract $contract `
         -Configurations $configurations -Sources $sources -Aliases $evidenceAliases `
         -Capabilities $capabilities.models -Policy $policy -NowUtc $AsOfUtc
-    $contract = $policy.selectionPolicy.profiles[$profile.profile]
     $dimensions = @(@{key="primary";evidenceRoutes=$contract.evidenceRoutes}) + @($contract.qualification.dimensions)
     $intersection = @($configurations.configurationId)
     $coverage = @(foreach ($dimension in $dimensions) {
@@ -202,7 +240,7 @@ $profiles = @(foreach ($profile in $baseline.profiles) {
         })
         $baselineIntersection = @($baselineIntersection | Where-Object { $_ -in $ids })
     }
-    $additional = Get-ProfileBenchmarkEvidence -Profile @{key="public-evidence-only";context=$profile.context} `
+    $additional = Get-ProfileBenchmarkEvidence -Profile @{key=$profile.profile;context=$profile.context} -CoverageContract $dataOnlyContract `
         -Configurations $configurations -Sources $sources -Aliases $evidenceAliases `
         -Capabilities $capabilities.models -Policy $dataOnlyPolicy -NowUtc $AsOfUtc
     $additionalPools = @(foreach ($metricKey in @($newDefinitions.Keys | Sort-Object)) {

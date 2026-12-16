@@ -271,13 +271,8 @@ Run-Test "LiveBench supports public unauthenticated access and exposes sanitized
         }
     } finally { [Environment]::SetEnvironmentVariable("GH_TOKEN",$oldToken,"Process") }
 }
-Run-Test "Generic JSON and text transports never attach the GitHub token" {
+Run-Test "Generic text transport never attaches the GitHub token" {
     $oldToken=[Environment]::GetEnvironmentVariable("GH_TOKEN","Process")
-    function Invoke-RestMethod {
-        param($Uri,$TimeoutSec,$Headers)
-        Assert-True (-not $Headers.ContainsKey("Authorization")) "GitHub token attached to generic JSON fetch"
-        return @{ok=$true}
-    }
     function Invoke-WebRequest {
         param($Uri,$TimeoutSec,$Headers)
         Assert-True (-not $Headers.ContainsKey("Authorization")) "GitHub token attached to generic text fetch"
@@ -285,7 +280,6 @@ Run-Test "Generic JSON and text transports never attach the GitHub token" {
     }
     try {
         [Environment]::SetEnvironmentVariable("GH_TOKEN","fixture-github-token","Process")
-        Assert-True ((Invoke-JsonFetch -Url "https://example.test/data").status -eq "ok") "Generic JSON transport changed"
         $text=Invoke-TextFetch -Url "https://artificialanalysis.ai/agents/coding-agents"
         Assert-True ($text.status -eq "ok" -and $text.lastModified -eq "Sun, 18 Oct 2026 18:54:26 GMT") "Text content or artifact metadata lost"
     } finally { [Environment]::SetEnvironmentVariable("GH_TOKEN",$oldToken,"Process") }

@@ -2,7 +2,6 @@ Set-StrictMode -Version Latest
 . (Join-Path $PSScriptRoot "model-configuration.ps1")
 . (Join-Path $PSScriptRoot "model-agent-identity.ps1")
 . (Join-Path $PSScriptRoot "model-release-data.ps1")
-. (Join-Path $PSScriptRoot "model-usage-evidence.ps1")
 
 function Get-SourceMetricObservation {
     param($Source, $Definition)
@@ -41,6 +40,7 @@ function Get-SourceMetricObservation {
 }
 
 function Get-ProfileBenchmarkEvidence {
+    [CmdletBinding()]
     param(
         [Parameter(Mandatory)]$Profile,
         [AllowEmptyCollection()][string[]]$Models,
@@ -49,7 +49,8 @@ function Get-ProfileBenchmarkEvidence {
         [Parameter(Mandatory)][hashtable]$Aliases,
         [hashtable]$Capabilities = @{},
         [Parameter(Mandatory)][hashtable]$Policy,
-        [string[]]$Metrics,
+        [Parameter(Mandatory, ParameterSetName = "Advisory")][string[]]$Metrics,
+        [Parameter(Mandatory, ParameterSetName = "FrozenCoverage")][hashtable]$CoverageContract,
         [datetime]$NowUtc = [datetime]::UtcNow
     )
     $records = [System.Collections.Generic.List[object]]::new()
@@ -59,9 +60,8 @@ function Get-ProfileBenchmarkEvidence {
             New-ModelConfiguration -Model $model -Effort $Profile.effort -Context $Profile.context -CapabilityRecord $Capabilities[$model]
         })
     }
-    $contract = $Policy.selectionPolicy.profiles[$Profile.key]
     $modelReleases = @{}
-    $advisory = $PSBoundParameters.ContainsKey("Metrics")
+    $advisory = $PSCmdlet.ParameterSetName -eq "Advisory"
     $qualificationMetrics = @()
     if ($advisory) {
         $metricKeys = $Metrics
@@ -70,10 +70,10 @@ function Get-ProfileBenchmarkEvidence {
             $modelReleases[$model] = Get-ModelReleaseEvidence -Model $model -Source (Get-ObjectMemberValue $Sources "artificialAnalysisComponents") `
                 -Aliases $Aliases -StaleAfterDays $Policy.consensusPolicy.staleAfterDays -NowUtc $NowUtc
         }
-        $qualificationMetrics = @(foreach ($dimension in @(Get-ObjectMemberValue (Get-ObjectMemberValue $contract "qualification") "dimensions")) {
-            if ($null -ne $dimension) { $dimension.evidenceRoutes }
+        $qualificationMetrics = @(foreach ($dimension in $CoverageContract.qualification.dimensions) {
+            $dimension.evidenceRoutes
         })
-        $metricKeys = @(@($contract.evidenceRoutes) + $qualificationMetrics + @($contract.supportingMetrics) | Select-Object -Unique)
+        $metricKeys = @(@($CoverageContract.evidenceRoutes) + $qualificationMetrics + @($CoverageContract.supportingMetrics) | Select-Object -Unique)
     }
     foreach ($metricKey in $metricKeys) {
         $definition = $Policy.evidenceMetrics[$metricKey]
@@ -193,7 +193,7 @@ function Get-ProfileBenchmarkEvidence {
                 sourceVersion = $observation.version
                 metricIdentity = $observation.identity
                 metricKey = $metricKey
-                evidenceRole = if ($advisory) { "advisory" } elseif ($metricKey -in $contract.evidenceRoutes) { "deciding" } elseif ($metricKey -in $qualificationMetrics) { "qualification" } else { "supporting" }
+                evidenceRole = if ($advisory) { "advisory" } elseif ($metricKey -in $CoverageContract.evidenceRoutes) { "deciding" } elseif ($metricKey -in $qualificationMetrics) { "qualification" } else { "supporting" }
                 scale = $definition.scale
                 limitation = $definition.limitation
                 lineage = $definition.lineage
@@ -216,9 +216,5 @@ function Get-ProfileBenchmarkEvidence {
     return [pscustomobject]@{
         records = @($records)
         diagnostics = @($diagnostics)
-        usage = if (-not $advisory) {
-            Get-ProfileUsageEvidence -Configurations $Configurations -Aliases $Aliases -Policy $Policy -NowUtc $NowUtc `
-                -Source (Get-ObjectMemberValue $Sources "artificialAnalysisComponents")
-        }
     }
 }

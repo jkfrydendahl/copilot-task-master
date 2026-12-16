@@ -114,7 +114,7 @@ function Resolve-ModelDiscoverySnapshot {
         $availability.lifecycle=$clean.lifecycle
         $catalog=$clean.runtime
     }else{
-        $message+=" Schema 2 requires recorded official retirement evidence. Refresh locally with scripts\refresh-model-catalog.ps1 using your own credentials, then commit and push the metadata. Profile changes are blocked, including force."
+        $message+=" Schema 2 requires recorded official retirement evidence. Refresh locally with scripts\refresh-model-catalog.ps1 using your own credentials, then commit and push the metadata. Recommendations require valid discovery metadata."
         $availability=@{models=@();verified=$false;source=$source}
         $catalog=@{status="unavailable";authenticated=$false;models=@();message=$message}
     }

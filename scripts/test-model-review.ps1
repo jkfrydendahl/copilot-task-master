@@ -285,12 +285,22 @@ try {
     Write-ModelJsonAtomic $profilesPath $profiles
     $policyPath = Join-Path $root "config\model-policy.json"
     $policy = Get-Content $policyPath -Raw | ConvertFrom-Json -AsHashtable
-    $policy.selectionPolicy.profiles.orchestrator.configurationSelection.allowedEfforts = @("high")
+    $policy.profileRequirements.orchestrator.allowedEfforts = @("high")
     Write-ModelJsonAtomic $policyPath $policy
     $restricted = (Invoke-TaskProfileReview @params -Sources $sources).results | Where-Object key -eq "orchestrator"
     Assert-True ($restricted.currentConfiguration.effort -eq "max" -and
         $restricted.recommendation.status -eq "Trial only" -and $restricted.recommendation.candidate.configuration.effort -eq "high") `
         "The current assignment bypassed the recommendation's allowed effort range"
+
+    $policy.evidenceMetrics.Remove("artificialAnalysisComponents.automationBench")
+    Write-ModelJsonAtomic $policyPath $policy
+    $invalidPolicyParams = $params.Clone()
+    $invalidPolicyParams.FetchPricing = { throw "Pricing fetch should not run with an invalid advisory policy." }
+    $errorMessage = $null
+    try { Invoke-TaskProfileReview @invalidPolicyParams -Sources $sources | Out-Null }
+    catch { $errorMessage = $_.Exception.Message }
+    Assert-True ($errorMessage -eq "Missing advisory evidence metric 'artificialAnalysisComponents.automationBench' for profile 'orchestrator'.") `
+        "Missing advisory metric was not diagnosed before acquisition"
 } finally {
     foreach ($file in (Get-ChildItem -LiteralPath $root -File -Recurse)) { Remove-Item -LiteralPath $file.FullName }
     foreach ($dir in @("config","data","reports")) { Remove-Item -LiteralPath (Join-Path $root $dir) }
