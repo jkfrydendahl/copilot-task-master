@@ -359,7 +359,11 @@ allows a two-point gap on the 0-100 score scale. These are heuristics, not
 task-success thresholds. Do not intersect
 benchmark requirements, demand a minimum cohort, or favor the incumbent, a
 family or the newest model. A secondary signal, sparse coverage, cached evidence
-or a missing task cost lowers confidence. With no role evidence, name a trial
+or a missing task cost lowers confidence. A cheaper effort can win, even for
+the same model, when that exact configuration qualifies. Flag a cheaper
+unbenchmarked configuration only if it belongs to a different model and costs
+less per AA task than every shortlisted option with a known cost. It still
+needs matching deciding evidence to win. With no role evidence, name a trial
 candidate, not a winner. The report explains what benefit would justify paying
 more for each of the nine roles.
 

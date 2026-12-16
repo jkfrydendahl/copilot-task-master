@@ -3,8 +3,8 @@ $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "review-task-profiles.ps1")
 
 function Assert-True($Condition, $Message) { if (-not $Condition) { throw $Message } }
-function New-TaskCostRow($Slug, $Effort, $Cost) {
-    @{slug=$Slug;name="$Slug ($Effort)";release=@{slug=$Slug};effort=@{slug=$Effort};
+function New-TaskCostRow($Slug, $Effort, $Cost, $Release = $Slug) {
+    @{slug=$Slug;name="$Slug ($Effort)";release=@{slug=$Release};effort=@{slug=$Effort};
         evalCost=@{total=999};costPerTask=@{cost=@{total=$Cost}}}
 }
 function Get-FixtureAATaskCosts($Rows) {
@@ -177,6 +177,56 @@ try {
     $tradeoffSource.models.beta.usdPerTask = 3
     Assert-True ((Get-ProfileRecommendation @tradeoffArgs).candidate.configuration.model -eq "beta") `
         "A material benchmark miss was treated as a close call"
+
+    $modelChoice = $tradeoffArgs.Clone()
+    $modelChoice.Profile = @{key="triage";model="alpha";context="default"}
+    $modelChoice.Sources = @{artificialAnalysisTaskCosts=(Get-FixtureAATaskCosts @(
+        (New-TaskCostRow "alpha" "max" 2), (New-TaskCostRow "beta" "max" 3),
+        (New-TaskCostRow "alpha-high" "high" 0.5 "alpha"), (New-TaskCostRow "beta-high" "high" 1 "beta")
+    ))}
+    $modelChoice.Sources.artificialAnalysisTaskCosts.fetchedAtUtc = $date
+    $modelChoice.Aliases = @{}
+    $modelChoice.OnboardingProofs = $proofs.Clone()
+    $modelChoice.Evidence = @(foreach ($model in @("alpha","beta")) {
+        $highAlias = "$model-high"
+        $modelChoice.Aliases[$model] = @{artificialAnalysis=@{max=$model;high=$highAlias}}
+        $modelChoice.OnboardingProofs["$model/artificialAnalysis/high"] = @{alias=$highAlias;effort="high";releaseId=$model}
+        [pscustomobject]@{
+            configurationId=(New-ModelConfiguration $model "max" "default").configurationId
+            model=$model; metricKey="liveBench.instructionFollowing"; score=90; cached=$false
+        }
+    })
+    $modelChoice.Verdicts = @($tradeoffArgs.Verdicts) + @(
+        @{modelId="alpha";effort="high";context="default";admissible=$true;pricing=@{inputPerMillion=2;outputPerMillion=10}}
+    )
+    $effortOnly = Get-ProfileRecommendation @modelChoice
+    Assert-True ($effortOnly.candidate.configuration.model -eq "alpha" -and $effortOnly.confidence -eq "Moderate") `
+        "A cheaper unbenchmarked effort of the winning model changed model confidence"
+    $lowerEffortEvidence = [pscustomobject]@{
+        configurationId=(New-ModelConfiguration "alpha" "high" "default").configurationId
+        model="alpha"; metricKey="liveBench.instructionFollowing"; score=90; cached=$false
+    }
+    $originalEvidence = $modelChoice.Evidence
+    $modelChoice.Evidence = $originalEvidence + $lowerEffortEvidence
+    $measuredEffort = Get-ProfileRecommendation @modelChoice
+    Assert-True ($measuredEffort.candidate.configuration.model -eq "alpha" -and
+        $measuredEffort.candidate.configuration.effort -eq "high" -and $measuredEffort.candidate.taskCost -eq 0.5d) `
+        "A cheaper measured effort of the same model did not replace max in the recommendation"
+    $modelChoice.Evidence = $originalEvidence
+    $modelChoice.Verdicts += @{modelId="beta";effort="high";context="default";admissible=$true;pricing=@{inputPerMillion=2;outputPerMillion=10}}
+    $unmeasuredModel = Get-ProfileRecommendation @modelChoice
+    Assert-True ($unmeasuredModel.candidate.configuration.model -eq "alpha" -and $unmeasuredModel.confidence -eq "Low" -and
+        $unmeasuredModel.gaps -contains "cheaper model beta (high) lacks deciding evidence") `
+        "Model-level coverage hid a cheaper competitor, or the unbenchmarked model displaced the winner"
+    $modelChoice.Evidence += [pscustomobject]@{
+        configurationId=(New-ModelConfiguration "beta" "high" "default").configurationId
+        model="beta"; metricKey="liveBench.instructionFollowing"; score=90; cached=$false
+    }
+    $measuredModel = Get-ProfileRecommendation @modelChoice
+    Assert-True ($measuredModel.candidate.configuration.model -eq "beta" -and
+        $measuredModel.candidate.configuration.effort -eq "high" -and $measuredModel.candidate.taskCost -eq 1d) `
+        "A cheaper competing model did not take over when its exact effort qualified"
+
     $tradeoffArgs.Profile = @{key="deep-reasoning";context="long_context"}
     for ($i = 0; $i -lt $tradeoffArgs.Verdicts.Count; $i++) {
         $tradeoffArgs.Verdicts[$i].context = "long_context"
