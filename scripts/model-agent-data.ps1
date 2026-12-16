@@ -31,14 +31,34 @@ function ConvertFrom-AgentPageData {
                     $diagnostics.Add("agent_record: variant_id_missing")
                     continue
                 }
-                $fingerprint = Get-ModelDataFingerprint $row
+                $display = Get-ObjectMemberValue $row "display"
+                $hostModelSlug = Get-ObjectMemberValue $row "hostModelSlug"
+                $count = Get-ObjectMemberValue $row "indexComponentCount"
+                $evaluations = @(Get-ObjectMemberValue $row "evals")
+                $componentFacts = @(foreach ($evaluation in $evaluations) {
+                    @{
+                        name=(Get-ObjectMemberValue $evaluation "datasetIndexName")
+                        reference=(Get-ObjectMemberValue $evaluation "refDatasetName")
+                        weight=(Get-ObjectMemberValue $evaluation "weight")
+                        score=(Get-ObjectMemberValue (Get-ObjectMemberValue $evaluation "mean") "reward")
+                    }
+                })
+                $fingerprint = Get-ModelDataFingerprint @{
+                    publishedModel=(Get-ObjectMemberValue $display "model")
+                    provider=(Get-ObjectMemberValue $row "provider")
+                    harness=(Get-ObjectMemberValue $row "agentName")
+                    label=(Get-ObjectMemberValue $row "displayLabel")
+                    hostModelSlug=$hostModelSlug;versions=(Get-ObjectMemberValue $row "versions")
+                    isUnavailable=(Get-ObjectMemberValue $row "isUnavailable")
+                    indexComponentCount=$count;evalCount=(Get-ObjectMemberValue $row "evalCount")
+                    indexScore=(Get-ObjectMemberValue $row "indexScore")
+                    components=@($componentFacts | Sort-Object name,reference)
+                }
                 if ($seen.ContainsKey($id)) {
                     if ($seen[$id] -ne $fingerprint) { throw [FormatException]::new("Conflicting agent variant '$id'.") }
                     continue
                 }
                 $seen[$id] = $fingerprint
-                $display = Get-ObjectMemberValue $row "display"
-                $hostModelSlug = Get-ObjectMemberValue $row "hostModelSlug"
                 $required = @(
                     (Get-ObjectMemberValue $display "model"), (Get-ObjectMemberValue $row "provider"),
                     (Get-ObjectMemberValue $row "agentName"),
@@ -53,23 +73,16 @@ function ConvertFrom-AgentPageData {
                     $diagnostics.Add("${id}: variant_unavailable_or_unknown")
                     continue
                 }
-                $count = Get-ObjectMemberValue $row "indexComponentCount"
-                $evaluations = @(Get-ObjectMemberValue $row "evals")
                 if (($count -isnot [int] -and $count -isnot [long]) -or $count -le 0 -or
                     (Get-ObjectMemberValue $row "evalCount") -ne $count -or $evaluations.Count -ne $count -or
                     -not (Test-AgentScore (Get-ObjectMemberValue $row "indexScore"))) {
                     $diagnostics.Add("${id}: index_coverage_or_score_invalid")
                     continue
                 }
-                $components = @(foreach ($evaluation in $evaluations) {
-                    $name = Get-ObjectMemberValue $evaluation "datasetIndexName"
-                    $reference = Get-ObjectMemberValue $evaluation "refDatasetName"
-                    $weight = Get-ObjectMemberValue $evaluation "weight"
-                    $reward = Get-ObjectMemberValue (Get-ObjectMemberValue $evaluation "mean") "reward"
-                    if ($name -isnot [string] -or [string]::IsNullOrWhiteSpace($name) -or
-                        $reference -isnot [string] -or [string]::IsNullOrWhiteSpace($reference) -or
-                        -not (Test-AgentScore $weight) -or $weight -le 0 -or -not (Test-AgentScore $reward)) { continue }
-                    @{name=$name;reference=$reference;weight=$weight;score=$reward}
+                $components = @($componentFacts | Where-Object {
+                    $_.name -is [string] -and -not [string]::IsNullOrWhiteSpace($_.name) -and
+                    $_.reference -is [string] -and -not [string]::IsNullOrWhiteSpace($_.reference) -and
+                    (Test-AgentScore $_.weight) -and $_.weight -gt 0 -and (Test-AgentScore $_.score)
                 })
                 if ($components.Count -ne $count -or @($components.name | Select-Object -Unique).Count -ne $count -or
                     [math]::Abs(($components.weight | Measure-Object -Sum).Sum - 1) -gt 0.000001) {
