@@ -97,14 +97,12 @@ function Get-ModelRecommendationBrief {
         $result = $byProfile[$profile.key]
         $recommendation = $result.recommendation
         $model = $null
-        $fallback = $false
         $citations = @()
         if ($recommendation.status -eq "Provisional") {
             $model = $recommendation.candidate.configuration.model
             $citations = @(Get-ModelBriefBenchmarkCitation $recommendation.candidate.evidence $EvidenceMetrics)
         } elseif ($result.currentEligible) {
             $model = $result.currentConfiguration.model
-            $fallback = $true
             $citations = @(switch ($recommendation.status) {
                 "Close call" { Get-ModelBriefBenchmarkCitation $recommendation.closeCall.shortlisted.evidence $EvidenceMetrics }
                 "Quality only" {
@@ -115,7 +113,7 @@ function Get-ModelRecommendationBrief {
             })
         }
         @{
-            label=$profile.label;description=$profile.description;model=$model;fallback=$fallback;sources=$citations
+            label=$profile.label;description=$profile.description;model=$model;sources=$citations
         }
     })
     $sharedSources = @(
