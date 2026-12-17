@@ -226,12 +226,12 @@ try {
         $closeReport.Contains("| Cheaper, just outside shortlist | beta / max / default | 0.713 | 1.014 |")) `
         "A narrow miss with a large task-cost premium did not show both options without a winner"
     $closeBrief = Read-FixtureRecommendationBrief $closeInputPath
-    Assert-True ($closeBrief.pages -eq 1 -and
-        $closeBrief.text.Contains("$($beforeOrch.label) $($beforeOrch.description) gamma Launcher fallback AutomationBench-AA") -and
-        $closeBrief.links -contains $automationBenchUrl) "The close call did not cite its benchmark alongside the eligible launcher fallback"
-    Assert-True ($closeBrief.text.Contains("$($beforeDeep.label) $($beforeDeep.description) gamma Launcher fallback LiveBench Reasoning AA Intelligence Index") -and
+    Assert-True ($closeBrief.pages -eq 1 -and $closeBrief.text -notmatch 'Launcher fallback' -and
+        $closeBrief.text.Contains("$($beforeOrch.label) $($beforeOrch.description) gamma AutomationBench-AA") -and
+        $closeBrief.links -contains $automationBenchUrl) "The close call did not show the eligible launcher model ID and its benchmark without a fallback label"
+    Assert-True ($closeBrief.text.Contains("$($beforeDeep.label) $($beforeDeep.description) gamma LiveBench Reasoning AA Intelligence Index") -and
         $closeBrief.links -contains $liveBenchUrl -and $closeBrief.links -contains $indexUrl -and $closeBrief.links -notcontains $indexFetchUrl) `
-        "The quality-only comparison did not cite its benchmarks alongside the eligible launcher fallback"
+        "The quality-only comparison did not show the eligible launcher model ID and its benchmarks"
     Copy-Item -LiteralPath (Join-Path $repo "task-profiles.json") -Destination $profilesPath
     $sources.artificialAnalysisComponents.models.alpha.automationBench = 0.79
 
@@ -419,8 +419,8 @@ try {
         "The current assignment bypassed the recommendation's allowed effort range"
     $restrictedBrief = Read-FixtureRecommendationBrief $restrictedBriefInputPath
     $development = $profiles | Where-Object key -eq "default-development"
-    Assert-True ($restrictedBrief.text.Contains("$($quickProfile.label) $($quickProfile.description) beta Launcher fallback $($development.label)")) `
-        "The PDF did not use only the eligible fallback when there was no comparable benchmark"
+    Assert-True ($restrictedBrief.text.Contains("$($quickProfile.label) $($quickProfile.description) beta - $($development.label)")) `
+        "The PDF did not show the eligible launcher model ID with a dash when no benchmark was comparable"
     Assert-True ($restrictedBrief.text.Contains("$($orchProfile.label) $($orchProfile.description) No recommendation -")) `
         "The PDF promoted a trial or a launcher default outside the allowed effort range"
 

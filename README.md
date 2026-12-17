@@ -310,7 +310,7 @@ The [workflow](.github/workflows/monthly-task-profile-review.yml) runs the tests
 - `data/model-onboarding-snapshot.json`: runtime metadata, discovered candidates, catalog changes and unresolved identities.
 - The capability, benchmark-alias and pricing-alias catalogs: verified onboarding additions and capability refreshes.
 
-After a successful scheduled or manual review, download `model-recommendation-brief.pdf` from the Action run's **Artifacts** section. The one-page brief shows each task profile, its description, a model ID, and clickable sources. If the review makes no pick, it labels an eligible launcher default as a fallback; if neither is available, it shows **No recommendation**. The PDF is not committed or included in the review PR.
+After a successful scheduled or manual review, open the Action run's **Summary** and click the **Artifacts** count to find `model-recommendation-brief.pdf`. The one-page brief shows each task profile, its description, a model ID, and clickable sources. If the review makes no pick, the brief shows the eligible launcher model ID or **No recommendation** if there is no eligible default. The PDF is not committed or included in the review PR.
 
 The monthly review proposes launch-default changes in its PR; it does not push them directly to `main` or merge the PR. A change normally needs two distinct, fresh benchmark observations recommending the same exact configuration against the same current default and policy. The first is recorded in the review snapshot; merge that PR before a later run can use it. Re-fetching the same deciding score and benchmark revision, or reusing cached benchmark evidence or task costs, does not confirm a change. Pending observations expire after `consensusPolicy.staleAfterDays`.
 

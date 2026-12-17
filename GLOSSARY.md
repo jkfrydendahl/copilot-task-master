@@ -54,8 +54,7 @@ certifying its **Role qualification**.
 
 **Model recommendation brief**:
 A shareable summary of each **Task profile**, its model guidance and the
-analysis sources. It distinguishes the **Profile review**'s recommendation from
-a launcher-default fallback.
+sources used in the **Profile review**.
 
 **Needs attention**:
 An outcome indicating that incomplete evidence prevents **Model onboarding** or

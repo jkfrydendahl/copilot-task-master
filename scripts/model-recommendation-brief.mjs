@@ -79,7 +79,6 @@ for (const profile of brief.profiles) {
   const description = requireText(profile.description, `description for ${label}`);
   const model = profile.model === null ? 'No recommendation' : requireText(profile.model, `model for ${label}`);
   const sources = profile.sources.map(citation);
-  if (profile.fallback) sources.unshift({ text: 'Launcher fallback' });
   drawRule();
   drawRow([
     [{ text: label, bold: true }, { text: description }],
