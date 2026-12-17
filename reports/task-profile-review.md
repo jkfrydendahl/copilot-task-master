@@ -242,11 +242,11 @@ GitHub [pricing](https://docs.github.com/en/copilot/reference/copilot-billing/mo
 
 | Source | Status | Suite | Retrieved | URL |
 |---|---|---|---|---|
-| artificialAnalysis | ok | n/a | 2026-12-17T11:49:37.2053338Z | https://artificialanalysis.ai/api/v2/language/models/free |
-| artificialAnalysisCodingAgents | ok | n/a | 2026-12-17T11:49:39.8181694Z | https://artificialanalysis.ai/agents/coding-agents |
-| artificialAnalysisComponents | ok | n/a | 2026-12-17T11:49:41.3328388Z | https://artificialanalysis.ai/models/claude-4-5-haiku |
-| artificialAnalysisTaskCosts | ok | Artificial Analysis Intelligence Index v5.0.2 | 2026-12-17T11:49:41.7918489Z | https://artificialanalysis.ai/en/evaluations/artificial-analysis-intelligence-index |
-| liveBench | ok | 2026-06-25 | 2026-12-17T11:49:41.8520562Z | https://livebench.ai/v1/table_2026_06_25.csv |
+| artificialAnalysis | ok | n/a | 2026-12-17T13:10:49.2195449Z | https://artificialanalysis.ai/api/v2/language/models/free |
+| artificialAnalysisCodingAgents | ok | n/a | 2026-12-17T13:10:51.3966042Z | https://artificialanalysis.ai/agents/coding-agents |
+| artificialAnalysisComponents | ok | n/a | 2026-12-17T13:10:52.4348780Z | https://artificialanalysis.ai/models/claude-4-5-haiku |
+| artificialAnalysisTaskCosts | ok | Artificial Analysis Intelligence Index v5.0.2 | 2026-12-17T13:10:52.8243050Z | https://artificialanalysis.ai/en/evaluations/artificial-analysis-intelligence-index |
+| liveBench | ok | 2026-06-25 | 2026-12-17T13:10:52.8682662Z | https://livebench.ai/v1/table_2026_06_25.csv |
 
 <details>
 <summary>Grouped coverage and exclusions</summary>
