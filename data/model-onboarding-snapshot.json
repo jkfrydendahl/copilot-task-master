@@ -1,29 +1,26 @@
 {
-  "runtimeStatus": "ok",
   "runtimeVersion": "1.0.125",
-  "generatedAtUtc": "2026-12-16T14:47:11.6913427Z",
-  "schemaVersion": 1,
-  "runtimeFetchedAtUtc": "2026-12-14T12:56:51.216Z",
+  "diagnostics": [],
   "runtimeModels": [
     {
       "name": "Auto",
       "id": "auto"
     },
     {
-      "toolCalls": true,
-      "tokenPriceUnit": "ai_credits",
-      "id": "claude-haiku-4.5",
-      "name": "Claude Haiku 4.5",
-      "policyState": "enabled",
-      "maxContextTokens": 200000,
       "reasoningEffort": false,
+      "policyState": "enabled",
+      "toolCalls": true,
+      "name": "Claude Haiku 4.5",
+      "id": "claude-haiku-4.5",
+      "maxContextTokens": 200000,
       "tokenPrices": {
-        "batchSize": 1000000,
         "cacheWritePrice": 125,
+        "outputPrice": 500,
         "inputPrice": 100,
         "cacheReadPrice": 10,
-        "outputPrice": 500
+        "batchSize": 1000000
       },
+      "tokenPriceUnit": "ai_credits",
       "vision": true
     },
     {
@@ -34,30 +31,30 @@
         "xhigh",
         "max"
       ],
+      "reasoningEffort": true,
+      "policyState": "enabled",
       "toolCalls": true,
-      "tokenPriceUnit": "ai_credits",
-      "id": "claude-haiku-5.5",
       "name": "Claude Haiku 5.5",
-      "policyState": "enabled",
+      "id": "claude-haiku-5.5",
       "maxContextTokens": 1000000,
-      "reasoningEffort": true,
       "tokenPrices": {
-        "cacheWrite1hPrice": 20,
-        "cacheReadPrice": 1,
-        "longContext": {
-          "cacheWrite1hPrice": 100,
-          "cacheReadPrice": 5,
-          "outputPrice": 250,
-          "maxPromptTokens": 936000,
-          "inputPrice": 50,
-          "cacheWritePrice": 62.5
-        },
         "outputPrice": 50,
-        "maxPromptTokens": 100000,
+        "cacheReadPrice": 1,
+        "batchSize": 1000000,
         "inputPrice": 10,
-        "batchSize": 1000000,
-        "cacheWritePrice": 12.5
+        "cacheWritePrice": 12.5,
+        "maxPromptTokens": 100000,
+        "longContext": {
+          "outputPrice": 250,
+          "cacheReadPrice": 5,
+          "inputPrice": 50,
+          "cacheWritePrice": 62.5,
+          "maxPromptTokens": 936000,
+          "cacheWrite1hPrice": 100
+        },
+        "cacheWrite1hPrice": 20
       },
+      "tokenPriceUnit": "ai_credits",
       "vision": true
     },
     {
@@ -68,30 +65,30 @@
         "xhigh",
         "max"
       ],
+      "reasoningEffort": true,
+      "policyState": "enabled",
       "toolCalls": true,
-      "tokenPriceUnit": "ai_credits",
-      "id": "claude-opus-5.5",
       "name": "Claude Opus 5.5",
-      "policyState": "enabled",
+      "id": "claude-opus-5.5",
       "maxContextTokens": 1000000,
-      "reasoningEffort": true,
       "tokenPrices": {
-        "cacheWrite1hPrice": 800,
-        "cacheReadPrice": 20,
-        "longContext": {
-          "cacheWrite1hPrice": 800,
-          "cacheReadPrice": 20,
-          "outputPrice": 2000,
-          "maxPromptTokens": 1000000,
-          "inputPrice": 400,
-          "cacheWritePrice": 500
-        },
         "outputPrice": 2000,
-        "maxPromptTokens": 200000,
-        "inputPrice": 400,
+        "cacheReadPrice": 20,
         "batchSize": 1000000,
-        "cacheWritePrice": 500
+        "inputPrice": 400,
+        "cacheWritePrice": 500,
+        "maxPromptTokens": 200000,
+        "longContext": {
+          "outputPrice": 2000,
+          "cacheReadPrice": 20,
+          "inputPrice": 400,
+          "cacheWritePrice": 500,
+          "maxPromptTokens": 1000000,
+          "cacheWrite1hPrice": 800
+        },
+        "cacheWrite1hPrice": 800
       },
+      "tokenPriceUnit": "ai_credits",
       "vision": true
     },
     {
@@ -102,130 +99,130 @@
         "xhigh",
         "max"
       ],
+      "reasoningEffort": true,
+      "policyState": "enabled",
       "toolCalls": true,
-      "tokenPriceUnit": "ai_credits",
-      "id": "claude-sonnet-5.5",
       "name": "Claude Sonnet 5.5",
-      "policyState": "enabled",
+      "id": "claude-sonnet-5.5",
       "maxContextTokens": 1000000,
-      "reasoningEffort": true,
       "tokenPrices": {
-        "cacheWrite1hPrice": 400,
-        "cacheReadPrice": 10,
-        "longContext": {
-          "cacheWrite1hPrice": 400,
-          "cacheReadPrice": 10,
-          "outputPrice": 1000,
-          "maxPromptTokens": 936000,
-          "inputPrice": 200,
-          "cacheWritePrice": 250
-        },
         "outputPrice": 1000,
-        "maxPromptTokens": 200000,
+        "cacheReadPrice": 10,
+        "batchSize": 1000000,
         "inputPrice": 200,
-        "batchSize": 1000000,
-        "cacheWritePrice": 250
-      },
-      "vision": true
-    },
-    {
-      "supportedReasoningEfforts": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "toolCalls": true,
-      "tokenPriceUnit": "ai_credits",
-      "id": "gemini-3.8-flash",
-      "name": "Gemini 3.8 Flash",
-      "policyState": "enabled",
-      "maxContextTokens": 1048576,
-      "reasoningEffort": true,
-      "tokenPrices": {
-        "cacheReadPrice": 7.5,
-        "longContext": {
-          "maxPromptTokens": 983040,
-          "cacheWritePrice": 0,
-          "inputPrice": 75,
-          "cacheReadPrice": 7.5,
-          "outputPrice": 375
-        },
-        "outputPrice": 375,
+        "cacheWritePrice": 250,
         "maxPromptTokens": 200000,
-        "inputPrice": 75,
-        "batchSize": 1000000,
-        "cacheWritePrice": 0
-      },
-      "vision": true
-    },
-    {
-      "supportedReasoningEfforts": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "toolCalls": true,
-      "tokenPriceUnit": "ai_credits",
-      "id": "gemini-4-argon",
-      "name": "Gemini 4 Argon",
-      "policyState": "enabled",
-      "maxContextTokens": 1048576,
-      "reasoningEffort": true,
-      "tokenPrices": {
-        "cacheReadPrice": 20,
         "longContext": {
-          "maxPromptTokens": 983040,
-          "cacheWritePrice": 0,
-          "inputPrice": 400,
-          "cacheReadPrice": 20,
-          "outputPrice": 2000
-        },
-        "outputPrice": 2000,
-        "maxPromptTokens": 200000,
-        "inputPrice": 400,
-        "batchSize": 1000000,
-        "cacheWritePrice": 0
-      },
-      "vision": true
-    },
-    {
-      "supportedReasoningEfforts": [
-        "low",
-        "medium",
-        "high"
-      ],
-      "toolCalls": true,
-      "id": "gemini-4-carbon",
-      "name": "Gemini 4 Carbon",
-      "tokenPriceUnit": "ai_credits",
-      "maxContextTokens": 1000000,
-      "reasoningEffort": true,
-      "tokenPrices": {
-        "cacheReadPrice": 20,
-        "longContext": {
+          "outputPrice": 1000,
+          "cacheReadPrice": 10,
+          "inputPrice": 200,
+          "cacheWritePrice": 250,
           "maxPromptTokens": 936000,
-          "cacheWritePrice": 0,
-          "inputPrice": 400,
-          "cacheReadPrice": 20,
-          "outputPrice": 2000
+          "cacheWrite1hPrice": 400
         },
-        "outputPrice": 2000,
-        "maxPromptTokens": 200000,
-        "inputPrice": 400,
+        "cacheWrite1hPrice": 400
+      },
+      "tokenPriceUnit": "ai_credits",
+      "vision": true
+    },
+    {
+      "supportedReasoningEfforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "reasoningEffort": true,
+      "policyState": "enabled",
+      "toolCalls": true,
+      "name": "Gemini 3.8 Flash",
+      "id": "gemini-3.8-flash",
+      "maxContextTokens": 1048576,
+      "tokenPrices": {
+        "outputPrice": 375,
+        "cacheReadPrice": 7.5,
         "batchSize": 1000000,
+        "inputPrice": 75,
+        "maxPromptTokens": 200000,
+        "longContext": {
+          "cacheWritePrice": 0,
+          "outputPrice": 375,
+          "maxPromptTokens": 983040,
+          "inputPrice": 75,
+          "cacheReadPrice": 7.5
+        },
         "cacheWritePrice": 0
       },
+      "tokenPriceUnit": "ai_credits",
+      "vision": true
+    },
+    {
+      "supportedReasoningEfforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "reasoningEffort": true,
+      "policyState": "enabled",
+      "toolCalls": true,
+      "name": "Gemini 4 Argon",
+      "id": "gemini-4-argon",
+      "maxContextTokens": 1048576,
+      "tokenPrices": {
+        "outputPrice": 2000,
+        "cacheReadPrice": 20,
+        "batchSize": 1000000,
+        "inputPrice": 400,
+        "maxPromptTokens": 200000,
+        "longContext": {
+          "cacheWritePrice": 0,
+          "outputPrice": 2000,
+          "maxPromptTokens": 983040,
+          "inputPrice": 400,
+          "cacheReadPrice": 20
+        },
+        "cacheWritePrice": 0
+      },
+      "tokenPriceUnit": "ai_credits",
+      "vision": true
+    },
+    {
+      "supportedReasoningEfforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "reasoningEffort": true,
       "selectability": {
         "reasonCode": "diagnostic_available",
-        "state": "selectable",
-        "schemaVersion": 1,
-        "source": "copilot-sdk session.providers.models.diagnose",
         "runtimeVersion": "1.0.125",
-        "providerId": "copilot",
+        "schemaVersion": 1,
         "selectionId": "gemini-4-carbon",
+        "state": "selectable",
+        "source": "copilot-sdk session.providers.models.diagnose",
+        "providerId": "copilot",
         "sdkVersion": "2.0.12",
         "observedAtUtc": "2026-12-14T12:56:51.093Z"
       },
+      "toolCalls": true,
+      "name": "Gemini 4 Carbon",
+      "id": "gemini-4-carbon",
+      "maxContextTokens": 1000000,
+      "tokenPrices": {
+        "outputPrice": 2000,
+        "cacheReadPrice": 20,
+        "batchSize": 1000000,
+        "inputPrice": 400,
+        "maxPromptTokens": 200000,
+        "longContext": {
+          "cacheWritePrice": 0,
+          "outputPrice": 2000,
+          "maxPromptTokens": 936000,
+          "inputPrice": 400,
+          "cacheReadPrice": 20
+        },
+        "cacheWritePrice": 0
+      },
+      "tokenPriceUnit": "ai_credits",
       "vision": true
     },
     {
@@ -235,31 +232,31 @@
         "high",
         "xhigh"
       ],
-      "toolCalls": true,
-      "id": "gemini-4-hydrogen",
-      "name": "Gemini 4 Hydrogen",
-      "tokenPriceUnit": "ai_credits",
-      "maxContextTokens": 1048576,
       "reasoningEffort": true,
-      "tokenPrices": {
-        "cacheReadPrice": 7.5,
-        "outputPrice": 750,
-        "maxPromptTokens": 983040,
-        "inputPrice": 150,
-        "batchSize": 1000000,
-        "cacheWritePrice": 0
-      },
       "selectability": {
         "reasonCode": "diagnostic_available",
-        "state": "selectable",
-        "schemaVersion": 1,
-        "source": "copilot-sdk session.providers.models.diagnose",
         "runtimeVersion": "1.0.125",
-        "providerId": "copilot",
+        "schemaVersion": 1,
         "selectionId": "gemini-4-hydrogen",
+        "state": "selectable",
+        "source": "copilot-sdk session.providers.models.diagnose",
+        "providerId": "copilot",
         "sdkVersion": "2.0.12",
         "observedAtUtc": "2026-12-14T12:56:51.091Z"
       },
+      "toolCalls": true,
+      "name": "Gemini 4 Hydrogen",
+      "id": "gemini-4-hydrogen",
+      "maxContextTokens": 1048576,
+      "tokenPrices": {
+        "outputPrice": 750,
+        "cacheReadPrice": 7.5,
+        "batchSize": 1000000,
+        "inputPrice": 150,
+        "maxPromptTokens": 983040,
+        "cacheWritePrice": 0
+      },
+      "tokenPriceUnit": "ai_credits",
       "vision": true
     },
     {
@@ -269,38 +266,38 @@
         "high",
         "xhigh"
       ],
-      "toolCalls": true,
-      "id": "gemini-4-neon",
-      "name": "Gemini 4 Neon",
-      "tokenPriceUnit": "ai_credits",
-      "maxContextTokens": 1048576,
       "reasoningEffort": true,
-      "tokenPrices": {
-        "cacheReadPrice": 15,
-        "longContext": {
-          "maxPromptTokens": 983040,
-          "cacheWritePrice": 0,
-          "inputPrice": 300,
-          "cacheReadPrice": 15,
-          "outputPrice": 1500
-        },
-        "outputPrice": 1500,
-        "maxPromptTokens": 200000,
-        "inputPrice": 300,
-        "batchSize": 1000000,
-        "cacheWritePrice": 0
-      },
       "selectability": {
         "reasonCode": "diagnostic_available",
-        "state": "selectable",
-        "schemaVersion": 1,
-        "source": "copilot-sdk session.providers.models.diagnose",
         "runtimeVersion": "1.0.125",
-        "providerId": "copilot",
+        "schemaVersion": 1,
         "selectionId": "gemini-4-neon",
+        "state": "selectable",
+        "source": "copilot-sdk session.providers.models.diagnose",
+        "providerId": "copilot",
         "sdkVersion": "2.0.12",
         "observedAtUtc": "2026-12-14T12:56:51.090Z"
       },
+      "toolCalls": true,
+      "name": "Gemini 4 Neon",
+      "id": "gemini-4-neon",
+      "maxContextTokens": 1048576,
+      "tokenPrices": {
+        "outputPrice": 1500,
+        "cacheReadPrice": 15,
+        "batchSize": 1000000,
+        "inputPrice": 300,
+        "maxPromptTokens": 200000,
+        "longContext": {
+          "cacheWritePrice": 0,
+          "outputPrice": 1500,
+          "maxPromptTokens": 983040,
+          "inputPrice": 300,
+          "cacheReadPrice": 15
+        },
+        "cacheWritePrice": 0
+      },
+      "tokenPriceUnit": "ai_credits",
       "vision": true
     },
     {
@@ -310,31 +307,31 @@
         "high",
         "xhigh"
       ],
-      "toolCalls": true,
-      "id": "gpt-5.3-codex",
-      "name": "GPT-5.3-Codex",
-      "tokenPriceUnit": "ai_credits",
-      "maxContextTokens": 400000,
       "reasoningEffort": true,
-      "tokenPrices": {
-        "cacheReadPrice": 17.5,
-        "outputPrice": 1400,
-        "maxPromptTokens": 272000,
-        "inputPrice": 175,
-        "batchSize": 1000000,
-        "cacheWritePrice": 0
-      },
       "selectability": {
         "reasonCode": "diagnostic_available",
-        "state": "selectable",
-        "schemaVersion": 1,
-        "source": "copilot-sdk session.providers.models.diagnose",
         "runtimeVersion": "1.0.125",
-        "providerId": "copilot",
+        "schemaVersion": 1,
         "selectionId": "gpt-5.3-codex",
+        "state": "selectable",
+        "source": "copilot-sdk session.providers.models.diagnose",
+        "providerId": "copilot",
         "sdkVersion": "2.0.12",
         "observedAtUtc": "2026-12-14T12:56:51.088Z"
       },
+      "toolCalls": true,
+      "name": "GPT-5.3-Codex",
+      "id": "gpt-5.3-codex",
+      "maxContextTokens": 400000,
+      "tokenPrices": {
+        "outputPrice": 1400,
+        "cacheReadPrice": 17.5,
+        "batchSize": 1000000,
+        "inputPrice": 175,
+        "maxPromptTokens": 272000,
+        "cacheWritePrice": 0
+      },
+      "tokenPriceUnit": "ai_credits",
       "vision": true
     },
     {
@@ -345,28 +342,28 @@
         "xhigh",
         "max"
       ],
-      "toolCalls": true,
-      "tokenPriceUnit": "ai_credits",
-      "id": "gpt-6-astra",
-      "name": "GPT-6 Astra",
-      "policyState": "enabled",
-      "maxContextTokens": 1050000,
       "reasoningEffort": true,
+      "policyState": "enabled",
+      "toolCalls": true,
+      "name": "GPT-6 Astra",
+      "id": "gpt-6-astra",
+      "maxContextTokens": 1050000,
       "tokenPrices": {
-        "cacheReadPrice": 100,
-        "longContext": {
-          "maxPromptTokens": 1050000,
-          "cacheWritePrice": 2500,
-          "inputPrice": 2000,
-          "cacheReadPrice": 200,
-          "outputPrice": 7500
-        },
         "outputPrice": 5000,
-        "maxPromptTokens": 272000,
-        "inputPrice": 1000,
+        "cacheReadPrice": 100,
         "batchSize": 1000000,
+        "inputPrice": 1000,
+        "maxPromptTokens": 272000,
+        "longContext": {
+          "cacheWritePrice": 2500,
+          "outputPrice": 7500,
+          "maxPromptTokens": 1050000,
+          "inputPrice": 2000,
+          "cacheReadPrice": 200
+        },
         "cacheWritePrice": 1250
       },
+      "tokenPriceUnit": "ai_credits",
       "vision": true
     },
     {
@@ -378,28 +375,28 @@
         "xhigh",
         "max"
       ],
-      "toolCalls": true,
-      "tokenPriceUnit": "ai_credits",
-      "id": "gpt-6-luna",
-      "name": "GPT-6 Luna",
-      "policyState": "enabled",
-      "maxContextTokens": 1000000,
       "reasoningEffort": true,
+      "policyState": "enabled",
+      "toolCalls": true,
+      "name": "GPT-6 Luna",
+      "id": "gpt-6-luna",
+      "maxContextTokens": 1000000,
       "tokenPrices": {
-        "cacheReadPrice": 1,
-        "longContext": {
-          "maxPromptTokens": 872000,
-          "cacheWritePrice": 25,
-          "inputPrice": 20,
-          "cacheReadPrice": 2,
-          "outputPrice": 75
-        },
         "outputPrice": 50,
-        "maxPromptTokens": 272000,
-        "inputPrice": 10,
+        "cacheReadPrice": 1,
         "batchSize": 1000000,
+        "inputPrice": 10,
+        "maxPromptTokens": 272000,
+        "longContext": {
+          "cacheWritePrice": 25,
+          "outputPrice": 75,
+          "maxPromptTokens": 872000,
+          "inputPrice": 20,
+          "cacheReadPrice": 2
+        },
         "cacheWritePrice": 12.5
       },
+      "tokenPriceUnit": "ai_credits",
       "vision": true
     },
     {
@@ -410,28 +407,28 @@
         "xhigh",
         "max"
       ],
-      "toolCalls": true,
-      "tokenPriceUnit": "ai_credits",
-      "id": "gpt-6.1-sol",
-      "name": "GPT-6.1 Sol",
-      "policyState": "enabled",
-      "maxContextTokens": 1050000,
       "reasoningEffort": true,
+      "policyState": "enabled",
+      "toolCalls": true,
+      "name": "GPT-6.1 Sol",
+      "id": "gpt-6.1-sol",
+      "maxContextTokens": 1050000,
       "tokenPrices": {
-        "cacheReadPrice": 10,
-        "longContext": {
-          "maxPromptTokens": 922000,
-          "cacheWritePrice": 500,
-          "inputPrice": 400,
-          "cacheReadPrice": 20,
-          "outputPrice": 1500
-        },
         "outputPrice": 1000,
-        "maxPromptTokens": 272000,
-        "inputPrice": 200,
+        "cacheReadPrice": 10,
         "batchSize": 1000000,
+        "inputPrice": 200,
+        "maxPromptTokens": 272000,
+        "longContext": {
+          "cacheWritePrice": 500,
+          "outputPrice": 1500,
+          "maxPromptTokens": 922000,
+          "inputPrice": 400,
+          "cacheReadPrice": 20
+        },
         "cacheWritePrice": 250
       },
+      "tokenPriceUnit": "ai_credits",
       "vision": true
     },
     {
@@ -442,38 +439,38 @@
         "xhigh",
         "max"
       ],
-      "toolCalls": true,
-      "id": "gpt-6.1-terra",
-      "name": "GPT-6.1 Terra",
-      "tokenPriceUnit": "ai_credits",
-      "maxContextTokens": 1000000,
       "reasoningEffort": true,
-      "tokenPrices": {
-        "cacheReadPrice": 5,
-        "longContext": {
-          "maxPromptTokens": 1000000,
-          "cacheWritePrice": 250,
-          "inputPrice": 200,
-          "cacheReadPrice": 10,
-          "outputPrice": 750
-        },
-        "outputPrice": 500,
-        "maxPromptTokens": 272000,
-        "inputPrice": 100,
-        "batchSize": 1000000,
-        "cacheWritePrice": 125
-      },
       "selectability": {
         "reasonCode": "diagnostic_available",
-        "state": "selectable",
-        "schemaVersion": 1,
-        "source": "copilot-sdk session.providers.models.diagnose",
         "runtimeVersion": "1.0.125",
-        "providerId": "copilot",
+        "schemaVersion": 1,
         "selectionId": "gpt-6.1-terra",
+        "state": "selectable",
+        "source": "copilot-sdk session.providers.models.diagnose",
+        "providerId": "copilot",
         "sdkVersion": "2.0.12",
         "observedAtUtc": "2026-12-14T12:56:51.086Z"
       },
+      "toolCalls": true,
+      "name": "GPT-6.1 Terra",
+      "id": "gpt-6.1-terra",
+      "maxContextTokens": 1000000,
+      "tokenPrices": {
+        "outputPrice": 500,
+        "cacheReadPrice": 5,
+        "batchSize": 1000000,
+        "inputPrice": 100,
+        "maxPromptTokens": 272000,
+        "longContext": {
+          "cacheWritePrice": 250,
+          "outputPrice": 750,
+          "maxPromptTokens": 1000000,
+          "inputPrice": 200,
+          "cacheReadPrice": 10
+        },
+        "cacheWritePrice": 125
+      },
+      "tokenPriceUnit": "ai_credits",
       "vision": true
     },
     {
@@ -484,38 +481,38 @@
         "xhigh",
         "max"
       ],
-      "toolCalls": true,
-      "id": "gpt-6.2-astra",
-      "name": "GPT-6.2 Astra",
-      "tokenPriceUnit": "ai_credits",
-      "maxContextTokens": 1050000,
       "reasoningEffort": true,
-      "tokenPrices": {
-        "cacheReadPrice": 40,
-        "longContext": {
-          "maxPromptTokens": 1050000,
-          "cacheWritePrice": 2000,
-          "inputPrice": 1600,
-          "cacheReadPrice": 80,
-          "outputPrice": 6000
-        },
-        "outputPrice": 4000,
-        "maxPromptTokens": 272000,
-        "inputPrice": 800,
-        "batchSize": 1000000,
-        "cacheWritePrice": 1000
-      },
       "selectability": {
         "reasonCode": "diagnostic_available",
-        "state": "selectable",
-        "schemaVersion": 1,
-        "source": "copilot-sdk session.providers.models.diagnose",
         "runtimeVersion": "1.0.125",
-        "providerId": "copilot",
+        "schemaVersion": 1,
         "selectionId": "gpt-6.2-astra",
+        "state": "selectable",
+        "source": "copilot-sdk session.providers.models.diagnose",
+        "providerId": "copilot",
         "sdkVersion": "2.0.12",
         "observedAtUtc": "2026-12-14T12:56:51.084Z"
       },
+      "toolCalls": true,
+      "name": "GPT-6.2 Astra",
+      "id": "gpt-6.2-astra",
+      "maxContextTokens": 1050000,
+      "tokenPrices": {
+        "outputPrice": 4000,
+        "cacheReadPrice": 40,
+        "batchSize": 1000000,
+        "inputPrice": 800,
+        "maxPromptTokens": 272000,
+        "longContext": {
+          "cacheWritePrice": 2000,
+          "outputPrice": 6000,
+          "maxPromptTokens": 1050000,
+          "inputPrice": 1600,
+          "cacheReadPrice": 80
+        },
+        "cacheWritePrice": 1000
+      },
+      "tokenPriceUnit": "ai_credits",
       "vision": true
     },
     {
@@ -526,38 +523,38 @@
         "xhigh",
         "max"
       ],
-      "toolCalls": true,
-      "id": "gpt-6.2-sol",
-      "name": "GPT-6.2 Sol",
-      "tokenPriceUnit": "ai_credits",
-      "maxContextTokens": 1050000,
       "reasoningEffort": true,
-      "tokenPrices": {
-        "cacheReadPrice": 10,
-        "longContext": {
-          "maxPromptTokens": 1050000,
-          "cacheWritePrice": 500,
-          "inputPrice": 400,
-          "cacheReadPrice": 20,
-          "outputPrice": 1500
-        },
-        "outputPrice": 1000,
-        "maxPromptTokens": 272000,
-        "inputPrice": 200,
-        "batchSize": 1000000,
-        "cacheWritePrice": 250
-      },
       "selectability": {
         "reasonCode": "diagnostic_available",
-        "state": "selectable",
-        "schemaVersion": 1,
-        "source": "copilot-sdk session.providers.models.diagnose",
         "runtimeVersion": "1.0.125",
-        "providerId": "copilot",
+        "schemaVersion": 1,
         "selectionId": "gpt-6.2-sol",
+        "state": "selectable",
+        "source": "copilot-sdk session.providers.models.diagnose",
+        "providerId": "copilot",
         "sdkVersion": "2.0.12",
         "observedAtUtc": "2026-12-14T12:56:51.083Z"
       },
+      "toolCalls": true,
+      "name": "GPT-6.2 Sol",
+      "id": "gpt-6.2-sol",
+      "maxContextTokens": 1050000,
+      "tokenPrices": {
+        "outputPrice": 1000,
+        "cacheReadPrice": 10,
+        "batchSize": 1000000,
+        "inputPrice": 200,
+        "maxPromptTokens": 272000,
+        "longContext": {
+          "cacheWritePrice": 500,
+          "outputPrice": 1500,
+          "maxPromptTokens": 1050000,
+          "inputPrice": 400,
+          "cacheReadPrice": 20
+        },
+        "cacheWritePrice": 250
+      },
+      "tokenPriceUnit": "ai_credits",
       "vision": true
     },
     {
@@ -568,38 +565,38 @@
         "xhigh",
         "max"
       ],
-      "toolCalls": true,
-      "id": "gpt-6.3-astra",
-      "name": "GPT-6.3 Astra",
-      "tokenPriceUnit": "ai_credits",
-      "maxContextTokens": 1050000,
       "reasoningEffort": true,
-      "tokenPrices": {
-        "cacheReadPrice": 40,
-        "longContext": {
-          "maxPromptTokens": 1050000,
-          "cacheWritePrice": 2000,
-          "inputPrice": 1600,
-          "cacheReadPrice": 80,
-          "outputPrice": 6000
-        },
-        "outputPrice": 4000,
-        "maxPromptTokens": 272000,
-        "inputPrice": 800,
-        "batchSize": 1000000,
-        "cacheWritePrice": 1000
-      },
       "selectability": {
         "reasonCode": "diagnostic_available",
-        "state": "selectable",
-        "schemaVersion": 1,
-        "source": "copilot-sdk session.providers.models.diagnose",
         "runtimeVersion": "1.0.125",
-        "providerId": "copilot",
+        "schemaVersion": 1,
         "selectionId": "gpt-6.3-astra",
+        "state": "selectable",
+        "source": "copilot-sdk session.providers.models.diagnose",
+        "providerId": "copilot",
         "sdkVersion": "2.0.12",
         "observedAtUtc": "2026-12-14T12:56:51.097Z"
       },
+      "toolCalls": true,
+      "name": "GPT-6.3 Astra",
+      "id": "gpt-6.3-astra",
+      "maxContextTokens": 1050000,
+      "tokenPrices": {
+        "outputPrice": 4000,
+        "cacheReadPrice": 40,
+        "batchSize": 1000000,
+        "inputPrice": 800,
+        "maxPromptTokens": 272000,
+        "longContext": {
+          "cacheWritePrice": 2000,
+          "outputPrice": 6000,
+          "maxPromptTokens": 1050000,
+          "inputPrice": 1600,
+          "cacheReadPrice": 80
+        },
+        "cacheWritePrice": 1000
+      },
+      "tokenPriceUnit": "ai_credits",
       "vision": true
     },
     {
@@ -609,38 +606,38 @@
         "high",
         "xhigh"
       ],
-      "toolCalls": true,
-      "id": "grok-4.6",
-      "name": "Grok 4.6",
-      "tokenPriceUnit": "ai_credits",
-      "maxContextTokens": 500000,
       "reasoningEffort": true,
-      "tokenPrices": {
-        "cacheReadPrice": 50,
-        "longContext": {
-          "maxPromptTokens": 500000,
-          "cacheWritePrice": 0,
-          "inputPrice": 400,
-          "cacheReadPrice": 100,
-          "outputPrice": 1200
-        },
-        "outputPrice": 600,
-        "maxPromptTokens": 200000,
-        "inputPrice": 200,
-        "batchSize": 1000000,
-        "cacheWritePrice": 0
-      },
       "selectability": {
         "reasonCode": "diagnostic_available",
-        "state": "selectable",
-        "schemaVersion": 1,
-        "source": "copilot-sdk session.providers.models.diagnose",
         "runtimeVersion": "1.0.125",
-        "providerId": "copilot",
+        "schemaVersion": 1,
         "selectionId": "grok-4.6",
+        "state": "selectable",
+        "source": "copilot-sdk session.providers.models.diagnose",
+        "providerId": "copilot",
         "sdkVersion": "2.0.12",
         "observedAtUtc": "2026-12-14T12:56:51.096Z"
       },
+      "toolCalls": true,
+      "name": "Grok 4.6",
+      "id": "grok-4.6",
+      "maxContextTokens": 500000,
+      "tokenPrices": {
+        "outputPrice": 600,
+        "cacheReadPrice": 50,
+        "batchSize": 1000000,
+        "inputPrice": 200,
+        "maxPromptTokens": 200000,
+        "longContext": {
+          "cacheWritePrice": 0,
+          "outputPrice": 1200,
+          "maxPromptTokens": 500000,
+          "inputPrice": 400,
+          "cacheReadPrice": 100
+        },
+        "cacheWritePrice": 0
+      },
+      "tokenPriceUnit": "ai_credits",
       "vision": true
     },
     {
@@ -650,38 +647,38 @@
         "high",
         "xhigh"
       ],
-      "toolCalls": true,
-      "id": "grok-4.7",
-      "name": "Grok 4.7",
-      "tokenPriceUnit": "ai_credits",
-      "maxContextTokens": 500000,
       "reasoningEffort": true,
-      "tokenPrices": {
-        "cacheReadPrice": 50,
-        "longContext": {
-          "maxPromptTokens": 500000,
-          "cacheWritePrice": 0,
-          "inputPrice": 400,
-          "cacheReadPrice": 100,
-          "outputPrice": 1200
-        },
-        "outputPrice": 600,
-        "maxPromptTokens": 200000,
-        "inputPrice": 200,
-        "batchSize": 1000000,
-        "cacheWritePrice": 0
-      },
       "selectability": {
         "reasonCode": "diagnostic_available",
-        "state": "selectable",
-        "schemaVersion": 1,
-        "source": "copilot-sdk session.providers.models.diagnose",
         "runtimeVersion": "1.0.125",
-        "providerId": "copilot",
+        "schemaVersion": 1,
         "selectionId": "grok-4.7",
+        "state": "selectable",
+        "source": "copilot-sdk session.providers.models.diagnose",
+        "providerId": "copilot",
         "sdkVersion": "2.0.12",
         "observedAtUtc": "2026-12-14T12:56:51.095Z"
       },
+      "toolCalls": true,
+      "name": "Grok 4.7",
+      "id": "grok-4.7",
+      "maxContextTokens": 500000,
+      "tokenPrices": {
+        "outputPrice": 600,
+        "cacheReadPrice": 50,
+        "batchSize": 1000000,
+        "inputPrice": 200,
+        "maxPromptTokens": 200000,
+        "longContext": {
+          "cacheWritePrice": 0,
+          "outputPrice": 1200,
+          "maxPromptTokens": 500000,
+          "inputPrice": 400,
+          "cacheReadPrice": 100
+        },
+        "cacheWritePrice": 0
+      },
+      "tokenPriceUnit": "ai_credits",
       "vision": true
     },
     {
@@ -692,20 +689,20 @@
         "xhigh",
         "max"
       ],
-      "toolCalls": true,
-      "tokenPriceUnit": "ai_credits",
-      "id": "mai-code-2",
-      "name": "MAI Code 2",
-      "policyState": "enabled",
-      "maxContextTokens": 1050000,
       "reasoningEffort": true,
+      "policyState": "enabled",
+      "toolCalls": true,
+      "name": "MAI Code 2",
+      "id": "mai-code-2",
+      "maxContextTokens": 1050000,
       "tokenPrices": {
-        "batchSize": 1000000,
         "cacheWritePrice": 0,
+        "outputPrice": 500,
         "inputPrice": 100,
         "cacheReadPrice": 5,
-        "outputPrice": 500
+        "batchSize": 1000000
       },
+      "tokenPriceUnit": "ai_credits",
       "vision": true
     },
     {
@@ -716,44 +713,29 @@
         "xhigh",
         "max"
       ],
-      "toolCalls": true,
-      "tokenPriceUnit": "ai_credits",
-      "id": "mai-code-2-flash",
-      "name": "MAI Code 2 Flash",
-      "policyState": "enabled",
-      "maxContextTokens": 1050000,
       "reasoningEffort": true,
+      "policyState": "enabled",
+      "toolCalls": true,
+      "name": "MAI Code 2 Flash",
+      "id": "mai-code-2-flash",
+      "maxContextTokens": 1050000,
       "tokenPrices": {
-        "batchSize": 1000000,
         "cacheWritePrice": 0,
+        "outputPrice": 50,
         "inputPrice": 10,
         "cacheReadPrice": 1,
-        "outputPrice": 50
+        "batchSize": 1000000
       },
+      "tokenPriceUnit": "ai_credits",
       "vision": true
     }
   ],
-  "discoverySnapshot": {
-    "maxAgeDays": 7,
-    "message": "Local model-discovery snapshot is valid (validity: 7 days).",
-    "observedAtUtc": "2026-12-14T12:56:51.216Z",
-    "status": "valid"
-  },
-  "lifecycle": {
-    "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-    "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-    "status": "ok"
-  },
-  "changes": [],
+  "schemaVersion": 1,
   "models": [
     {
       "status": "blocked",
-      "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "name": "Auto",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "status": "not_listed"
-      },
+      "needsAttention": false,
+      "policyState": null,
       "reasons": [
         "denylisted_disabled_virtual_or_ambiguous",
         "capabilities_missing",
@@ -761,61 +743,64 @@
         "benchmark_aliases_missing; structured agent evidence is resolved separately"
       ],
       "helpListed": false,
-      "policyState": null,
-      "runtimeListed": true,
-      "model": "auto",
       "selectability": {
-        "reasonCode": "diagnostic_not_requested",
-        "evidence": null,
         "state": "unknown",
-        "source": "recorded runtime metadata"
+        "evidence": null,
+        "source": "recorded runtime metadata",
+        "reasonCode": "diagnostic_not_requested"
       },
-      "needsAttention": false
+      "lifecycle": {
+        "name": "Auto",
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "status": "not_listed"
+      },
+      "runtimeListed": true,
+      "model": "auto"
     },
     {
       "status": "partial",
+      "needsAttention": true,
+      "policyState": null,
+      "reasons": [
+        "enabled_runtime_metadata_missing; existing facts retain their original verification dates",
+        "benchmark_aliases_missing; structured agent evidence is resolved separately"
+      ],
+      "helpListed": true,
+      "selectability": null,
       "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
         "name": "Claude Fable 5",
         "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
         "status": "not_listed"
       },
-      "reasons": [
-        "enabled_runtime_metadata_missing; existing facts retain their original verification dates",
-        "benchmark_aliases_missing; structured agent evidence is resolved separately"
-      ],
-      "helpListed": true,
-      "policyState": null,
       "runtimeListed": false,
-      "model": "claude-fable-5",
-      "selectability": null,
-      "needsAttention": true
+      "model": "claude-fable-5"
     },
     {
       "status": "blocked",
+      "needsAttention": true,
+      "policyState": null,
+      "reasons": [
+        "enabled_runtime_metadata_missing; existing facts retain their original verification dates",
+        "capabilities_missing",
+        "benchmark_aliases_missing; structured agent evidence is resolved separately"
+      ],
+      "helpListed": true,
+      "selectability": null,
       "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
         "name": "Claude Fable 5.1",
         "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
         "status": "not_listed"
       },
-      "reasons": [
-        "enabled_runtime_metadata_missing; existing facts retain their original verification dates",
-        "capabilities_missing",
-        "benchmark_aliases_missing; structured agent evidence is resolved separately"
-      ],
-      "helpListed": true,
-      "policyState": null,
       "runtimeListed": false,
-      "model": "claude-fable-5.1",
-      "selectability": null,
-      "needsAttention": true
+      "model": "claude-fable-5.1"
     },
     {
       "status": "blocked",
-      "lifecycle": {
-        "status": "unknown"
-      },
+      "needsAttention": true,
+      "policyState": null,
       "reasons": [
         "enabled_runtime_metadata_missing; existing facts retain their original verification dates",
         "capabilities_missing",
@@ -823,1509 +808,1524 @@
         "benchmark_aliases_missing; structured agent evidence is resolved separately"
       ],
       "helpListed": true,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "claude-fable-5.2",
       "selectability": null,
-      "needsAttention": true
+      "lifecycle": {
+        "status": "unknown"
+      },
+      "runtimeListed": false,
+      "model": "claude-fable-5.2"
     },
     {
       "status": "ready_for_comparison",
+      "needsAttention": false,
+      "policyState": "enabled",
+      "reasons": [],
+      "helpListed": true,
+      "selectability": {
+        "state": "selectable",
+        "evidence": null,
+        "source": "runtime policy",
+        "reasonCode": "policy_enabled"
+      },
       "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
         "name": "Claude Haiku 4.5",
         "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
         "status": "not_listed"
       },
-      "reasons": [],
-      "helpListed": true,
-      "policyState": "enabled",
       "runtimeListed": true,
-      "model": "claude-haiku-4.5",
-      "selectability": {
-        "reasonCode": "policy_enabled",
-        "evidence": null,
-        "state": "selectable",
-        "source": "runtime policy"
-      },
-      "needsAttention": false
+      "model": "claude-haiku-4.5"
     },
     {
       "status": "ready_for_comparison",
-      "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "name": "Claude Haiku 5.5",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "status": "not_listed"
-      },
+      "needsAttention": false,
+      "policyState": "enabled",
       "reasons": [],
       "helpListed": true,
-      "policyState": "enabled",
-      "runtimeListed": true,
-      "model": "claude-haiku-5.5",
       "selectability": {
-        "reasonCode": "policy_enabled",
-        "evidence": null,
         "state": "selectable",
-        "source": "runtime policy"
+        "evidence": null,
+        "source": "runtime policy",
+        "reasonCode": "policy_enabled"
       },
-      "needsAttention": false
-    },
-    {
-      "status": "blocked",
       "lifecycle": {
-        "status": "unknown"
-      },
-      "reasons": [
-        "enabled_runtime_metadata_missing; existing facts retain their original verification dates",
-        "capabilities_missing",
-        "pricing_alias_missing",
-        "benchmark_aliases_missing; structured agent evidence is resolved separately"
-      ],
-      "helpListed": true,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "claude-mythos-5",
-      "selectability": null,
-      "needsAttention": true
-    },
-    {
-      "status": "blocked",
-      "lifecycle": {
-        "status": "unknown"
-      },
-      "reasons": [
-        "enabled_runtime_metadata_missing; existing facts retain their original verification dates",
-        "capabilities_missing",
-        "pricing_alias_missing",
-        "benchmark_aliases_missing; structured agent evidence is resolved separately"
-      ],
-      "helpListed": true,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "claude-mythos-5.1",
-      "selectability": null,
-      "needsAttention": true
-    },
-    {
-      "status": "blocked",
-      "lifecycle": {
-        "status": "unknown"
-      },
-      "reasons": [
-        "enabled_runtime_metadata_missing; existing facts retain their original verification dates",
-        "capabilities_missing",
-        "pricing_alias_missing",
-        "benchmark_aliases_missing; structured agent evidence is resolved separately"
-      ],
-      "helpListed": true,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "claude-mythos-5.2",
-      "selectability": null,
-      "needsAttention": true
-    },
-    {
-      "status": "partial",
-      "lifecycle": {
-        "status": "unknown"
-      },
-      "reasons": [
-        "enabled_runtime_metadata_missing; existing facts retain their original verification dates",
-        "pricing_alias_missing",
-        "benchmark_aliases_missing; structured agent evidence is resolved separately"
-      ],
-      "helpListed": false,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "claude-opus-4.5",
-      "selectability": null,
-      "needsAttention": true
-    },
-    {
-      "status": "partial",
-      "lifecycle": {
-        "status": "unknown"
-      },
-      "reasons": [
-        "enabled_runtime_metadata_missing; existing facts retain their original verification dates",
-        "pricing_alias_missing",
-        "benchmark_aliases_missing; structured agent evidence is resolved separately"
-      ],
-      "helpListed": false,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "claude-opus-4.6",
-      "selectability": null,
-      "needsAttention": true
-    },
-    {
-      "status": "blocked",
-      "lifecycle": {
-        "retirementDate": "2026-10-02",
-        "exceptionNotes": [],
-        "name": "Claude Opus 4.7",
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "name": "Claude Haiku 5.5",
         "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "suggestedAlternative": "Latest Claude Opus model",
-        "status": "retired"
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "status": "not_listed"
       },
+      "runtimeListed": true,
+      "model": "claude-haiku-5.5"
+    },
+    {
+      "status": "blocked",
+      "needsAttention": true,
+      "policyState": null,
+      "reasons": [
+        "enabled_runtime_metadata_missing; existing facts retain their original verification dates",
+        "capabilities_missing",
+        "pricing_alias_missing",
+        "benchmark_aliases_missing; structured agent evidence is resolved separately"
+      ],
+      "helpListed": true,
+      "selectability": null,
+      "lifecycle": {
+        "status": "unknown"
+      },
+      "runtimeListed": false,
+      "model": "claude-mythos-5"
+    },
+    {
+      "status": "blocked",
+      "needsAttention": true,
+      "policyState": null,
+      "reasons": [
+        "enabled_runtime_metadata_missing; existing facts retain their original verification dates",
+        "capabilities_missing",
+        "pricing_alias_missing",
+        "benchmark_aliases_missing; structured agent evidence is resolved separately"
+      ],
+      "helpListed": true,
+      "selectability": null,
+      "lifecycle": {
+        "status": "unknown"
+      },
+      "runtimeListed": false,
+      "model": "claude-mythos-5.1"
+    },
+    {
+      "status": "blocked",
+      "needsAttention": true,
+      "policyState": null,
+      "reasons": [
+        "enabled_runtime_metadata_missing; existing facts retain their original verification dates",
+        "capabilities_missing",
+        "pricing_alias_missing",
+        "benchmark_aliases_missing; structured agent evidence is resolved separately"
+      ],
+      "helpListed": true,
+      "selectability": null,
+      "lifecycle": {
+        "status": "unknown"
+      },
+      "runtimeListed": false,
+      "model": "claude-mythos-5.2"
+    },
+    {
+      "status": "partial",
+      "needsAttention": true,
+      "policyState": null,
+      "reasons": [
+        "enabled_runtime_metadata_missing; existing facts retain their original verification dates",
+        "pricing_alias_missing",
+        "benchmark_aliases_missing; structured agent evidence is resolved separately"
+      ],
+      "helpListed": false,
+      "selectability": null,
+      "lifecycle": {
+        "status": "unknown"
+      },
+      "runtimeListed": false,
+      "model": "claude-opus-4.5"
+    },
+    {
+      "status": "partial",
+      "needsAttention": true,
+      "policyState": null,
+      "reasons": [
+        "enabled_runtime_metadata_missing; existing facts retain their original verification dates",
+        "pricing_alias_missing",
+        "benchmark_aliases_missing; structured agent evidence is resolved separately"
+      ],
+      "helpListed": false,
+      "selectability": null,
+      "lifecycle": {
+        "status": "unknown"
+      },
+      "runtimeListed": false,
+      "model": "claude-opus-4.6"
+    },
+    {
+      "status": "blocked",
+      "needsAttention": false,
+      "policyState": null,
       "reasons": [
         "officially_retired_on_2026-10-02"
       ],
       "helpListed": false,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "claude-opus-4.7",
       "selectability": null,
-      "needsAttention": false
+      "lifecycle": {
+        "exceptionNotes": [],
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "status": "retired",
+        "suggestedAlternative": "Latest Claude Opus model",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "retirementDate": "2026-10-02",
+        "name": "Claude Opus 4.7"
+      },
+      "runtimeListed": false,
+      "model": "claude-opus-4.7"
     },
     {
       "status": "partial",
-      "lifecycle": {
-        "retirementDate": "2026-11-16",
-        "exceptionNotes": [
-          "Claude Opus 4.8 remains available to individual Copilot subscribers on annual plans. The retirement of Claude Opus 4.8 does not apply to these subscribers."
-        ],
-        "name": "Claude Opus 4.8",
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "suggestedAlternative": "Latest Claude Opus model",
-        "status": "conditional"
-      },
+      "needsAttention": true,
+      "policyState": null,
       "reasons": [
         "retirement_scope_unconfirmed; Claude Opus 4.8 remains available to individual Copilot subscribers on annual plans. The retirement of Claude Opus 4.8 does not apply to these subscribers.",
         "enabled_runtime_metadata_missing; existing facts retain their original verification dates"
       ],
       "helpListed": true,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "claude-opus-4.8",
       "selectability": null,
-      "needsAttention": true
+      "lifecycle": {
+        "exceptionNotes": [
+          "Claude Opus 4.8 remains available to individual Copilot subscribers on annual plans. The retirement of Claude Opus 4.8 does not apply to these subscribers."
+        ],
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "status": "conditional",
+        "suggestedAlternative": "Latest Claude Opus model",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "retirementDate": "2026-11-16",
+        "name": "Claude Opus 4.8"
+      },
+      "runtimeListed": false,
+      "model": "claude-opus-4.8"
     },
     {
       "status": "blocked",
-      "lifecycle": {
-        "retirementDate": "2026-11-30",
-        "exceptionNotes": [],
-        "name": "Claude Opus 4.8 (fast mode) (preview)",
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "suggestedAlternative": "Latest Claude Opus model",
-        "status": "retired"
-      },
+      "needsAttention": false,
+      "policyState": null,
       "reasons": [
         "officially_retired_on_2026-11-30",
         "benchmark_aliases_missing; structured agent evidence is resolved separately"
       ],
       "helpListed": true,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "claude-opus-4.8-fast",
       "selectability": null,
-      "needsAttention": false
+      "lifecycle": {
+        "exceptionNotes": [],
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "status": "retired",
+        "suggestedAlternative": "Latest Claude Opus model",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "retirementDate": "2026-11-30",
+        "name": "Claude Opus 4.8 (fast mode) (preview)"
+      },
+      "runtimeListed": false,
+      "model": "claude-opus-4.8-fast"
     },
     {
       "status": "blocked",
-      "lifecycle": {
-        "retirementDate": "2026-11-16",
-        "exceptionNotes": [],
-        "name": "Claude Opus 5",
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "suggestedAlternative": "Latest Claude Opus model",
-        "status": "retired"
-      },
+      "needsAttention": false,
+      "policyState": null,
       "reasons": [
         "officially_retired_on_2026-11-16"
       ],
       "helpListed": false,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "claude-opus-5",
       "selectability": null,
-      "needsAttention": false
+      "lifecycle": {
+        "exceptionNotes": [],
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "status": "retired",
+        "suggestedAlternative": "Latest Claude Opus model",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "retirementDate": "2026-11-16",
+        "name": "Claude Opus 5"
+      },
+      "runtimeListed": false,
+      "model": "claude-opus-5"
     },
     {
       "status": "ready_for_comparison",
-      "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "name": "Claude Opus 5.5",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "status": "not_listed"
-      },
+      "needsAttention": false,
+      "policyState": "enabled",
       "reasons": [],
       "helpListed": true,
-      "policyState": "enabled",
-      "runtimeListed": true,
-      "model": "claude-opus-5.5",
       "selectability": {
-        "reasonCode": "policy_enabled",
-        "evidence": null,
         "state": "selectable",
-        "source": "runtime policy"
+        "evidence": null,
+        "source": "runtime policy",
+        "reasonCode": "policy_enabled"
       },
-      "needsAttention": false
+      "lifecycle": {
+        "name": "Claude Opus 5.5",
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "status": "not_listed"
+      },
+      "runtimeListed": true,
+      "model": "claude-opus-5.5"
     },
     {
       "status": "partial",
-      "lifecycle": {
-        "status": "unknown"
-      },
+      "needsAttention": true,
+      "policyState": null,
       "reasons": [
         "enabled_runtime_metadata_missing; existing facts retain their original verification dates",
         "pricing_alias_missing",
         "benchmark_aliases_missing; structured agent evidence is resolved separately"
       ],
       "helpListed": false,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "claude-sonnet-4.5",
       "selectability": null,
-      "needsAttention": true
+      "lifecycle": {
+        "status": "unknown"
+      },
+      "runtimeListed": false,
+      "model": "claude-sonnet-4.5"
     },
     {
       "status": "partial",
-      "lifecycle": {
-        "retirementDate": "2026-09-01",
-        "exceptionNotes": [
-          "Claude Sonnet 4.6 remains available to individual Copilot subscribers on annual plans. The retirement of Claude Sonnet 4.6 does not apply to these subscribers."
-        ],
-        "name": "Claude Sonnet 4.6",
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "suggestedAlternative": "Latest Claude Sonnet model",
-        "status": "conditional"
-      },
+      "needsAttention": true,
+      "policyState": null,
       "reasons": [
         "retirement_scope_unconfirmed; Claude Sonnet 4.6 remains available to individual Copilot subscribers on annual plans. The retirement of Claude Sonnet 4.6 does not apply to these subscribers.",
         "enabled_runtime_metadata_missing; existing facts retain their original verification dates"
       ],
       "helpListed": true,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "claude-sonnet-4.6",
       "selectability": null,
-      "needsAttention": true
+      "lifecycle": {
+        "exceptionNotes": [
+          "Claude Sonnet 4.6 remains available to individual Copilot subscribers on annual plans. The retirement of Claude Sonnet 4.6 does not apply to these subscribers."
+        ],
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "status": "conditional",
+        "suggestedAlternative": "Latest Claude Sonnet model",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "retirementDate": "2026-09-01",
+        "name": "Claude Sonnet 4.6"
+      },
+      "runtimeListed": false,
+      "model": "claude-sonnet-4.6"
     },
     {
       "status": "partial",
-      "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "name": "Claude Sonnet 5",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "status": "not_listed"
-      },
+      "needsAttention": true,
+      "policyState": null,
       "reasons": [
         "enabled_runtime_metadata_missing; existing facts retain their original verification dates"
       ],
       "helpListed": true,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "claude-sonnet-5",
       "selectability": null,
-      "needsAttention": true
+      "lifecycle": {
+        "name": "Claude Sonnet 5",
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "status": "not_listed"
+      },
+      "runtimeListed": false,
+      "model": "claude-sonnet-5"
     },
     {
       "status": "ready_for_comparison",
-      "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "name": "Claude Sonnet 5.5",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "status": "not_listed"
-      },
+      "needsAttention": false,
+      "policyState": "enabled",
       "reasons": [],
       "helpListed": true,
-      "policyState": "enabled",
-      "runtimeListed": true,
-      "model": "claude-sonnet-5.5",
       "selectability": {
-        "reasonCode": "policy_enabled",
-        "evidence": null,
         "state": "selectable",
-        "source": "runtime policy"
+        "evidence": null,
+        "source": "runtime policy",
+        "reasonCode": "policy_enabled"
       },
-      "needsAttention": false
+      "lifecycle": {
+        "name": "Claude Sonnet 5.5",
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "status": "not_listed"
+      },
+      "runtimeListed": true,
+      "model": "claude-sonnet-5.5"
     },
     {
       "status": "partial",
-      "lifecycle": {
-        "status": "unknown"
-      },
+      "needsAttention": true,
+      "policyState": null,
       "reasons": [
         "enabled_runtime_metadata_missing; existing facts retain their original verification dates",
         "pricing_alias_missing",
         "benchmark_aliases_missing; structured agent evidence is resolved separately"
       ],
       "helpListed": false,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "gemini-3.1-pro-preview",
       "selectability": null,
-      "needsAttention": true
+      "lifecycle": {
+        "status": "unknown"
+      },
+      "runtimeListed": false,
+      "model": "gemini-3.1-pro-preview"
     },
     {
       "status": "blocked",
-      "lifecycle": {
-        "retirementDate": "2026-10-02",
-        "exceptionNotes": [],
-        "name": "Gemini 3.5 Flash",
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "suggestedAlternative": "Latest Gemini Flash model",
-        "status": "retired"
-      },
+      "needsAttention": false,
+      "policyState": null,
       "reasons": [
         "officially_retired_on_2026-10-02"
       ],
       "helpListed": false,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "gemini-3.5-flash",
       "selectability": null,
-      "needsAttention": false
+      "lifecycle": {
+        "exceptionNotes": [],
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "status": "retired",
+        "suggestedAlternative": "Latest Gemini Flash model",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "retirementDate": "2026-10-02",
+        "name": "Gemini 3.5 Flash"
+      },
+      "runtimeListed": false,
+      "model": "gemini-3.5-flash"
     },
     {
       "status": "blocked",
-      "lifecycle": {
-        "retirementDate": "2026-10-02",
-        "exceptionNotes": [],
-        "name": "Gemini 3.6 Flash",
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "suggestedAlternative": "Latest Gemini Flash model",
-        "status": "retired"
-      },
+      "needsAttention": false,
+      "policyState": null,
       "reasons": [
         "officially_retired_on_2026-10-02"
       ],
       "helpListed": false,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "gemini-3.6-flash",
       "selectability": null,
-      "needsAttention": false
+      "lifecycle": {
+        "exceptionNotes": [],
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "status": "retired",
+        "suggestedAlternative": "Latest Gemini Flash model",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "retirementDate": "2026-10-02",
+        "name": "Gemini 3.6 Flash"
+      },
+      "runtimeListed": false,
+      "model": "gemini-3.6-flash"
     },
     {
       "status": "blocked",
-      "lifecycle": {
-        "retirementDate": "2026-10-19",
-        "exceptionNotes": [],
-        "name": "Gemini 3.7 Flash",
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "suggestedAlternative": "Latest Gemini Flash model",
-        "status": "retired"
-      },
+      "needsAttention": false,
+      "policyState": null,
       "reasons": [
         "officially_retired_on_2026-10-19"
       ],
       "helpListed": false,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "gemini-3.7-flash",
       "selectability": null,
-      "needsAttention": false
+      "lifecycle": {
+        "exceptionNotes": [],
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "status": "retired",
+        "suggestedAlternative": "Latest Gemini Flash model",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "retirementDate": "2026-10-19",
+        "name": "Gemini 3.7 Flash"
+      },
+      "runtimeListed": false,
+      "model": "gemini-3.7-flash"
     },
     {
       "status": "partial",
-      "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "name": "Gemini 3.8 Flash",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "status": "not_listed"
-      },
+      "needsAttention": true,
+      "policyState": "enabled",
       "reasons": [
         "exact_pricing_identity_missing_or_conflicting"
       ],
       "helpListed": true,
-      "policyState": "enabled",
-      "runtimeListed": true,
-      "model": "gemini-3.8-flash",
       "selectability": {
-        "reasonCode": "policy_enabled",
-        "evidence": null,
         "state": "selectable",
-        "source": "runtime policy"
+        "evidence": null,
+        "source": "runtime policy",
+        "reasonCode": "policy_enabled"
       },
-      "needsAttention": true
+      "lifecycle": {
+        "name": "Gemini 3.8 Flash",
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "status": "not_listed"
+      },
+      "runtimeListed": true,
+      "model": "gemini-3.8-flash"
     },
     {
       "status": "partial",
-      "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "name": "Gemini 4 Argon",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "status": "not_listed"
-      },
+      "needsAttention": true,
+      "policyState": "enabled",
       "reasons": [
         "exact_pricing_identity_missing_or_conflicting",
         "benchmark_aliases_missing; structured agent evidence is resolved separately"
       ],
       "helpListed": true,
-      "policyState": "enabled",
-      "runtimeListed": true,
-      "model": "gemini-4-argon",
       "selectability": {
-        "reasonCode": "policy_enabled",
-        "evidence": null,
         "state": "selectable",
-        "source": "runtime policy"
+        "evidence": null,
+        "source": "runtime policy",
+        "reasonCode": "policy_enabled"
       },
-      "needsAttention": true
+      "lifecycle": {
+        "name": "Gemini 4 Argon",
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "status": "not_listed"
+      },
+      "runtimeListed": true,
+      "model": "gemini-4-argon"
     },
     {
       "status": "ready_for_comparison",
-      "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "name": "Gemini 4 Carbon",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "status": "not_listed"
-      },
+      "needsAttention": false,
+      "policyState": null,
       "reasons": [],
       "helpListed": true,
-      "policyState": null,
-      "runtimeListed": true,
-      "model": "gemini-4-carbon",
       "selectability": {
-        "reasonCode": "diagnostic_available",
+        "state": "selectable",
         "evidence": {
           "reasonCode": "diagnostic_available",
-          "state": "selectable",
-          "schemaVersion": 1,
-          "source": "copilot-sdk session.providers.models.diagnose",
           "runtimeVersion": "1.0.125",
-          "providerId": "copilot",
+          "schemaVersion": 1,
           "selectionId": "gemini-4-carbon",
+          "state": "selectable",
+          "source": "copilot-sdk session.providers.models.diagnose",
+          "providerId": "copilot",
           "sdkVersion": "2.0.12",
           "observedAtUtc": "2026-12-14T12:56:51.093Z"
         },
-        "state": "selectable",
-        "source": "copilot-sdk session.providers.models.diagnose"
+        "source": "copilot-sdk session.providers.models.diagnose",
+        "reasonCode": "diagnostic_available"
       },
-      "needsAttention": false
+      "lifecycle": {
+        "name": "Gemini 4 Carbon",
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "status": "not_listed"
+      },
+      "runtimeListed": true,
+      "model": "gemini-4-carbon"
     },
     {
       "status": "ready_for_comparison",
-      "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "name": "Gemini 4 Hydrogen",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "status": "not_listed"
-      },
+      "needsAttention": false,
+      "policyState": null,
       "reasons": [],
       "helpListed": true,
-      "policyState": null,
-      "runtimeListed": true,
-      "model": "gemini-4-hydrogen",
       "selectability": {
-        "reasonCode": "diagnostic_available",
+        "state": "selectable",
         "evidence": {
           "reasonCode": "diagnostic_available",
-          "state": "selectable",
-          "schemaVersion": 1,
-          "source": "copilot-sdk session.providers.models.diagnose",
           "runtimeVersion": "1.0.125",
-          "providerId": "copilot",
+          "schemaVersion": 1,
           "selectionId": "gemini-4-hydrogen",
+          "state": "selectable",
+          "source": "copilot-sdk session.providers.models.diagnose",
+          "providerId": "copilot",
           "sdkVersion": "2.0.12",
           "observedAtUtc": "2026-12-14T12:56:51.091Z"
         },
-        "state": "selectable",
-        "source": "copilot-sdk session.providers.models.diagnose"
+        "source": "copilot-sdk session.providers.models.diagnose",
+        "reasonCode": "diagnostic_available"
       },
-      "needsAttention": false
+      "lifecycle": {
+        "name": "Gemini 4 Hydrogen",
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "status": "not_listed"
+      },
+      "runtimeListed": true,
+      "model": "gemini-4-hydrogen"
     },
     {
       "status": "ready_for_comparison",
-      "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "name": "Gemini 4 Neon",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "status": "not_listed"
-      },
+      "needsAttention": false,
+      "policyState": null,
       "reasons": [],
       "helpListed": true,
-      "policyState": null,
-      "runtimeListed": true,
-      "model": "gemini-4-neon",
       "selectability": {
-        "reasonCode": "diagnostic_available",
+        "state": "selectable",
         "evidence": {
           "reasonCode": "diagnostic_available",
-          "state": "selectable",
-          "schemaVersion": 1,
-          "source": "copilot-sdk session.providers.models.diagnose",
           "runtimeVersion": "1.0.125",
-          "providerId": "copilot",
+          "schemaVersion": 1,
           "selectionId": "gemini-4-neon",
+          "state": "selectable",
+          "source": "copilot-sdk session.providers.models.diagnose",
+          "providerId": "copilot",
           "sdkVersion": "2.0.12",
           "observedAtUtc": "2026-12-14T12:56:51.090Z"
         },
-        "state": "selectable",
-        "source": "copilot-sdk session.providers.models.diagnose"
+        "source": "copilot-sdk session.providers.models.diagnose",
+        "reasonCode": "diagnostic_available"
       },
-      "needsAttention": false
+      "lifecycle": {
+        "name": "Gemini 4 Neon",
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "status": "not_listed"
+      },
+      "runtimeListed": true,
+      "model": "gemini-4-neon"
     },
     {
       "status": "blocked",
-      "lifecycle": {
-        "retirementDate": "2026-10-19",
-        "exceptionNotes": [],
-        "name": "GPT-5 mini",
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "suggestedAlternative": "Latest GPT Luna model",
-        "status": "retired"
-      },
+      "needsAttention": false,
+      "policyState": null,
       "reasons": [
         "officially_retired_on_2026-10-19",
         "benchmark_aliases_missing; structured agent evidence is resolved separately"
       ],
       "helpListed": false,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "gpt-5-mini",
       "selectability": null,
-      "needsAttention": false
+      "lifecycle": {
+        "exceptionNotes": [],
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "status": "retired",
+        "suggestedAlternative": "Latest GPT Luna model",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "retirementDate": "2026-10-19",
+        "name": "GPT-5 mini"
+      },
+      "runtimeListed": false,
+      "model": "gpt-5-mini"
     },
     {
       "status": "partial",
-      "lifecycle": {
-        "status": "unknown"
-      },
+      "needsAttention": true,
+      "policyState": null,
       "reasons": [
         "enabled_runtime_metadata_missing; existing facts retain their original verification dates",
         "pricing_alias_missing",
         "benchmark_aliases_missing; structured agent evidence is resolved separately"
       ],
       "helpListed": false,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "gpt-5.2",
       "selectability": null,
-      "needsAttention": true
-    },
-    {
-      "status": "partial",
       "lifecycle": {
         "status": "unknown"
       },
+      "runtimeListed": false,
+      "model": "gpt-5.2"
+    },
+    {
+      "status": "partial",
+      "needsAttention": true,
+      "policyState": null,
       "reasons": [
         "enabled_runtime_metadata_missing; existing facts retain their original verification dates",
         "pricing_alias_missing",
         "benchmark_aliases_missing; structured agent evidence is resolved separately"
       ],
       "helpListed": false,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "gpt-5.2-codex",
       "selectability": null,
-      "needsAttention": true
+      "lifecycle": {
+        "status": "unknown"
+      },
+      "runtimeListed": false,
+      "model": "gpt-5.2-codex"
     },
     {
       "status": "ready_for_comparison",
-      "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "name": "GPT-5.3-Codex",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "status": "not_listed"
-      },
+      "needsAttention": false,
+      "policyState": null,
       "reasons": [],
       "helpListed": true,
-      "policyState": null,
-      "runtimeListed": true,
-      "model": "gpt-5.3-codex",
       "selectability": {
-        "reasonCode": "diagnostic_available",
+        "state": "selectable",
         "evidence": {
           "reasonCode": "diagnostic_available",
-          "state": "selectable",
-          "schemaVersion": 1,
-          "source": "copilot-sdk session.providers.models.diagnose",
           "runtimeVersion": "1.0.125",
-          "providerId": "copilot",
+          "schemaVersion": 1,
           "selectionId": "gpt-5.3-codex",
+          "state": "selectable",
+          "source": "copilot-sdk session.providers.models.diagnose",
+          "providerId": "copilot",
           "sdkVersion": "2.0.12",
           "observedAtUtc": "2026-12-14T12:56:51.088Z"
         },
-        "state": "selectable",
-        "source": "copilot-sdk session.providers.models.diagnose"
+        "source": "copilot-sdk session.providers.models.diagnose",
+        "reasonCode": "diagnostic_available"
       },
-      "needsAttention": false
+      "lifecycle": {
+        "name": "GPT-5.3-Codex",
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "status": "not_listed"
+      },
+      "runtimeListed": true,
+      "model": "gpt-5.3-codex"
     },
     {
       "status": "blocked",
-      "lifecycle": {
-        "retirementDate": "2026-10-19",
-        "exceptionNotes": [],
-        "name": "GPT-5.4",
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "suggestedAlternative": "Latest GPT Sol model",
-        "status": "retired"
-      },
+      "needsAttention": false,
+      "policyState": null,
       "reasons": [
         "officially_retired_on_2026-10-19"
       ],
       "helpListed": false,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "gpt-5.4",
       "selectability": null,
-      "needsAttention": false
+      "lifecycle": {
+        "exceptionNotes": [],
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "status": "retired",
+        "suggestedAlternative": "Latest GPT Sol model",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "retirementDate": "2026-10-19",
+        "name": "GPT-5.4"
+      },
+      "runtimeListed": false,
+      "model": "gpt-5.4"
     },
     {
       "status": "blocked",
+      "needsAttention": false,
+      "policyState": null,
+      "reasons": [
+        "officially_retired_on_2026-10-19"
+      ],
+      "helpListed": false,
+      "selectability": null,
       "lifecycle": {
-        "retirementDate": "2026-10-19",
         "exceptionNotes": [],
-        "name": "GPT-5.4 mini",
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
         "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "status": "retired",
         "suggestedAlternative": "Latest GPT Luna model",
-        "status": "retired"
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "retirementDate": "2026-10-19",
+        "name": "GPT-5.4 mini"
       },
-      "reasons": [
-        "officially_retired_on_2026-10-19"
-      ],
-      "helpListed": false,
-      "policyState": null,
       "runtimeListed": false,
-      "model": "gpt-5.4-mini",
-      "selectability": null,
-      "needsAttention": false
+      "model": "gpt-5.4-mini"
     },
     {
       "status": "blocked",
-      "lifecycle": {
-        "retirementDate": "2026-10-19",
-        "exceptionNotes": [],
-        "name": "GPT-5.5",
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "suggestedAlternative": "Latest GPT Sol model",
-        "status": "retired"
-      },
+      "needsAttention": false,
+      "policyState": null,
       "reasons": [
         "officially_retired_on_2026-10-19"
       ],
       "helpListed": false,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "gpt-5.5",
       "selectability": null,
-      "needsAttention": false
+      "lifecycle": {
+        "exceptionNotes": [],
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "status": "retired",
+        "suggestedAlternative": "Latest GPT Sol model",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "retirementDate": "2026-10-19",
+        "name": "GPT-5.5"
+      },
+      "runtimeListed": false,
+      "model": "gpt-5.5"
     },
     {
       "status": "partial",
+      "needsAttention": true,
+      "policyState": null,
+      "reasons": [
+        "enabled_runtime_metadata_missing; existing facts retain their original verification dates"
+      ],
+      "helpListed": true,
+      "selectability": null,
       "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
         "name": "GPT-5.6 Luna",
         "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
         "status": "not_listed"
       },
-      "reasons": [
-        "enabled_runtime_metadata_missing; existing facts retain their original verification dates"
-      ],
-      "helpListed": true,
-      "policyState": null,
       "runtimeListed": false,
-      "model": "gpt-5.6-luna",
-      "selectability": null,
-      "needsAttention": true
+      "model": "gpt-5.6-luna"
     },
     {
       "status": "partial",
-      "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "name": "GPT-5.6 Sol",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "status": "not_listed"
-      },
+      "needsAttention": true,
+      "policyState": null,
       "reasons": [
         "enabled_runtime_metadata_missing; existing facts retain their original verification dates"
       ],
       "helpListed": true,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "gpt-5.6-sol",
       "selectability": null,
-      "needsAttention": true
+      "lifecycle": {
+        "name": "GPT-5.6 Sol",
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "status": "not_listed"
+      },
+      "runtimeListed": false,
+      "model": "gpt-5.6-sol"
     },
     {
       "status": "blocked",
-      "lifecycle": {
-        "retirementDate": "2026-11-16",
-        "exceptionNotes": [],
-        "name": "GPT-5.6 Terra",
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "suggestedAlternative": "Latest GPT Terra model",
-        "status": "retired"
-      },
+      "needsAttention": false,
+      "policyState": null,
       "reasons": [
         "officially_retired_on_2026-11-16"
       ],
       "helpListed": false,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "gpt-5.6-terra",
       "selectability": null,
-      "needsAttention": false
+      "lifecycle": {
+        "exceptionNotes": [],
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "status": "retired",
+        "suggestedAlternative": "Latest GPT Terra model",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "retirementDate": "2026-11-16",
+        "name": "GPT-5.6 Terra"
+      },
+      "runtimeListed": false,
+      "model": "gpt-5.6-terra"
     },
     {
       "status": "ready_for_comparison",
+      "needsAttention": false,
+      "policyState": "enabled",
+      "reasons": [],
+      "helpListed": true,
+      "selectability": {
+        "state": "selectable",
+        "evidence": null,
+        "source": "runtime policy",
+        "reasonCode": "policy_enabled"
+      },
       "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
         "name": "GPT-6 Astra",
         "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
         "status": "not_listed"
       },
-      "reasons": [],
-      "helpListed": true,
-      "policyState": "enabled",
       "runtimeListed": true,
-      "model": "gpt-6-astra",
-      "selectability": {
-        "reasonCode": "policy_enabled",
-        "evidence": null,
-        "state": "selectable",
-        "source": "runtime policy"
-      },
-      "needsAttention": false
+      "model": "gpt-6-astra"
     },
     {
       "status": "ready_for_comparison",
-      "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "name": "GPT-6 Luna",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "status": "not_listed"
-      },
+      "needsAttention": false,
+      "policyState": "enabled",
       "reasons": [],
       "helpListed": true,
-      "policyState": "enabled",
-      "runtimeListed": true,
-      "model": "gpt-6-luna",
       "selectability": {
-        "reasonCode": "policy_enabled",
-        "evidence": null,
         "state": "selectable",
-        "source": "runtime policy"
+        "evidence": null,
+        "source": "runtime policy",
+        "reasonCode": "policy_enabled"
       },
-      "needsAttention": false
+      "lifecycle": {
+        "name": "GPT-6 Luna",
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "status": "not_listed"
+      },
+      "runtimeListed": true,
+      "model": "gpt-6-luna"
     },
     {
       "status": "partial",
-      "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "name": "GPT-6 Sol",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "status": "not_listed"
-      },
+      "needsAttention": true,
+      "policyState": null,
       "reasons": [
         "enabled_runtime_metadata_missing; existing facts retain their original verification dates"
       ],
       "helpListed": true,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "gpt-6-sol",
       "selectability": null,
-      "needsAttention": true
+      "lifecycle": {
+        "name": "GPT-6 Sol",
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "status": "not_listed"
+      },
+      "runtimeListed": false,
+      "model": "gpt-6-sol"
     },
     {
       "status": "ready_for_comparison",
+      "needsAttention": false,
+      "policyState": "enabled",
+      "reasons": [],
+      "helpListed": true,
+      "selectability": {
+        "state": "selectable",
+        "evidence": null,
+        "source": "runtime policy",
+        "reasonCode": "policy_enabled"
+      },
       "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
         "name": "GPT-6.1 Sol",
         "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
         "status": "not_listed"
       },
-      "reasons": [],
-      "helpListed": true,
-      "policyState": "enabled",
       "runtimeListed": true,
-      "model": "gpt-6.1-sol",
-      "selectability": {
-        "reasonCode": "policy_enabled",
-        "evidence": null,
-        "state": "selectable",
-        "source": "runtime policy"
-      },
-      "needsAttention": false
+      "model": "gpt-6.1-sol"
     },
     {
       "status": "ready_for_comparison",
-      "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "name": "GPT-6.1 Terra",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "status": "not_listed"
-      },
+      "needsAttention": false,
+      "policyState": null,
       "reasons": [],
       "helpListed": true,
-      "policyState": null,
-      "runtimeListed": true,
-      "model": "gpt-6.1-terra",
       "selectability": {
-        "reasonCode": "diagnostic_available",
+        "state": "selectable",
         "evidence": {
           "reasonCode": "diagnostic_available",
-          "state": "selectable",
-          "schemaVersion": 1,
-          "source": "copilot-sdk session.providers.models.diagnose",
           "runtimeVersion": "1.0.125",
-          "providerId": "copilot",
+          "schemaVersion": 1,
           "selectionId": "gpt-6.1-terra",
+          "state": "selectable",
+          "source": "copilot-sdk session.providers.models.diagnose",
+          "providerId": "copilot",
           "sdkVersion": "2.0.12",
           "observedAtUtc": "2026-12-14T12:56:51.086Z"
         },
-        "state": "selectable",
-        "source": "copilot-sdk session.providers.models.diagnose"
+        "source": "copilot-sdk session.providers.models.diagnose",
+        "reasonCode": "diagnostic_available"
       },
-      "needsAttention": false
+      "lifecycle": {
+        "name": "GPT-6.1 Terra",
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "status": "not_listed"
+      },
+      "runtimeListed": true,
+      "model": "gpt-6.1-terra"
     },
     {
       "status": "partial",
-      "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "name": "GPT-6.2 Astra",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "status": "not_listed"
-      },
+      "needsAttention": true,
+      "policyState": null,
       "reasons": [
         "benchmark_aliases_missing; structured agent evidence is resolved separately"
       ],
       "helpListed": true,
-      "policyState": null,
-      "runtimeListed": true,
-      "model": "gpt-6.2-astra",
       "selectability": {
-        "reasonCode": "diagnostic_available",
+        "state": "selectable",
         "evidence": {
           "reasonCode": "diagnostic_available",
-          "state": "selectable",
-          "schemaVersion": 1,
-          "source": "copilot-sdk session.providers.models.diagnose",
           "runtimeVersion": "1.0.125",
-          "providerId": "copilot",
+          "schemaVersion": 1,
           "selectionId": "gpt-6.2-astra",
+          "state": "selectable",
+          "source": "copilot-sdk session.providers.models.diagnose",
+          "providerId": "copilot",
           "sdkVersion": "2.0.12",
           "observedAtUtc": "2026-12-14T12:56:51.084Z"
         },
-        "state": "selectable",
-        "source": "copilot-sdk session.providers.models.diagnose"
+        "source": "copilot-sdk session.providers.models.diagnose",
+        "reasonCode": "diagnostic_available"
       },
-      "needsAttention": true
+      "lifecycle": {
+        "name": "GPT-6.2 Astra",
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "status": "not_listed"
+      },
+      "runtimeListed": true,
+      "model": "gpt-6.2-astra"
     },
     {
       "status": "ready_for_comparison",
-      "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "name": "GPT-6.2 Sol",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "status": "not_listed"
-      },
+      "needsAttention": false,
+      "policyState": null,
       "reasons": [],
       "helpListed": true,
-      "policyState": null,
-      "runtimeListed": true,
-      "model": "gpt-6.2-sol",
       "selectability": {
-        "reasonCode": "diagnostic_available",
+        "state": "selectable",
         "evidence": {
           "reasonCode": "diagnostic_available",
-          "state": "selectable",
-          "schemaVersion": 1,
-          "source": "copilot-sdk session.providers.models.diagnose",
           "runtimeVersion": "1.0.125",
-          "providerId": "copilot",
+          "schemaVersion": 1,
           "selectionId": "gpt-6.2-sol",
+          "state": "selectable",
+          "source": "copilot-sdk session.providers.models.diagnose",
+          "providerId": "copilot",
           "sdkVersion": "2.0.12",
           "observedAtUtc": "2026-12-14T12:56:51.083Z"
         },
-        "state": "selectable",
-        "source": "copilot-sdk session.providers.models.diagnose"
+        "source": "copilot-sdk session.providers.models.diagnose",
+        "reasonCode": "diagnostic_available"
       },
-      "needsAttention": false
+      "lifecycle": {
+        "name": "GPT-6.2 Sol",
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "status": "not_listed"
+      },
+      "runtimeListed": true,
+      "model": "gpt-6.2-sol"
     },
     {
       "status": "ready_for_comparison",
-      "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "name": "GPT-6.3 Astra",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "status": "not_listed"
-      },
+      "needsAttention": false,
+      "policyState": null,
       "reasons": [],
       "helpListed": false,
-      "policyState": null,
-      "runtimeListed": true,
-      "model": "gpt-6.3-astra",
       "selectability": {
-        "reasonCode": "diagnostic_available",
+        "state": "selectable",
         "evidence": {
           "reasonCode": "diagnostic_available",
-          "state": "selectable",
-          "schemaVersion": 1,
-          "source": "copilot-sdk session.providers.models.diagnose",
           "runtimeVersion": "1.0.125",
-          "providerId": "copilot",
+          "schemaVersion": 1,
           "selectionId": "gpt-6.3-astra",
+          "state": "selectable",
+          "source": "copilot-sdk session.providers.models.diagnose",
+          "providerId": "copilot",
           "sdkVersion": "2.0.12",
           "observedAtUtc": "2026-12-14T12:56:51.097Z"
         },
-        "state": "selectable",
-        "source": "copilot-sdk session.providers.models.diagnose"
+        "source": "copilot-sdk session.providers.models.diagnose",
+        "reasonCode": "diagnostic_available"
       },
-      "needsAttention": false
+      "lifecycle": {
+        "name": "GPT-6.3 Astra",
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "status": "not_listed"
+      },
+      "runtimeListed": true,
+      "model": "gpt-6.3-astra"
     },
     {
       "status": "partial",
-      "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "name": "Grok 4.5",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "status": "not_listed"
-      },
+      "needsAttention": true,
+      "policyState": null,
       "reasons": [
         "enabled_runtime_metadata_missing; existing facts retain their original verification dates"
       ],
       "helpListed": false,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "grok-4.5",
       "selectability": null,
-      "needsAttention": true
+      "lifecycle": {
+        "name": "Grok 4.5",
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "status": "not_listed"
+      },
+      "runtimeListed": false,
+      "model": "grok-4.5"
     },
     {
       "status": "partial",
-      "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "name": "Grok 4.6",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "status": "not_listed"
-      },
+      "needsAttention": true,
+      "policyState": null,
       "reasons": [
         "exact_pricing_identity_missing_or_conflicting"
       ],
       "helpListed": true,
-      "policyState": null,
-      "runtimeListed": true,
-      "model": "grok-4.6",
       "selectability": {
-        "reasonCode": "diagnostic_available",
+        "state": "selectable",
         "evidence": {
           "reasonCode": "diagnostic_available",
-          "state": "selectable",
-          "schemaVersion": 1,
-          "source": "copilot-sdk session.providers.models.diagnose",
           "runtimeVersion": "1.0.125",
-          "providerId": "copilot",
+          "schemaVersion": 1,
           "selectionId": "grok-4.6",
+          "state": "selectable",
+          "source": "copilot-sdk session.providers.models.diagnose",
+          "providerId": "copilot",
           "sdkVersion": "2.0.12",
           "observedAtUtc": "2026-12-14T12:56:51.096Z"
         },
-        "state": "selectable",
-        "source": "copilot-sdk session.providers.models.diagnose"
+        "source": "copilot-sdk session.providers.models.diagnose",
+        "reasonCode": "diagnostic_available"
       },
-      "needsAttention": true
+      "lifecycle": {
+        "name": "Grok 4.6",
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "status": "not_listed"
+      },
+      "runtimeListed": true,
+      "model": "grok-4.6"
     },
     {
       "status": "ready_for_comparison",
-      "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "name": "Grok 4.7",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "status": "not_listed"
-      },
+      "needsAttention": false,
+      "policyState": null,
       "reasons": [],
       "helpListed": true,
-      "policyState": null,
-      "runtimeListed": true,
-      "model": "grok-4.7",
       "selectability": {
-        "reasonCode": "diagnostic_available",
+        "state": "selectable",
         "evidence": {
           "reasonCode": "diagnostic_available",
-          "state": "selectable",
-          "schemaVersion": 1,
-          "source": "copilot-sdk session.providers.models.diagnose",
           "runtimeVersion": "1.0.125",
-          "providerId": "copilot",
+          "schemaVersion": 1,
           "selectionId": "grok-4.7",
+          "state": "selectable",
+          "source": "copilot-sdk session.providers.models.diagnose",
+          "providerId": "copilot",
           "sdkVersion": "2.0.12",
           "observedAtUtc": "2026-12-14T12:56:51.095Z"
         },
-        "state": "selectable",
-        "source": "copilot-sdk session.providers.models.diagnose"
+        "source": "copilot-sdk session.providers.models.diagnose",
+        "reasonCode": "diagnostic_available"
       },
-      "needsAttention": false
+      "lifecycle": {
+        "name": "Grok 4.7",
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "status": "not_listed"
+      },
+      "runtimeListed": true,
+      "model": "grok-4.7"
     },
     {
       "status": "blocked",
-      "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "name": "Kimi K3",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "status": "not_listed"
-      },
+      "needsAttention": true,
+      "policyState": null,
       "reasons": [
         "enabled_runtime_metadata_missing; existing facts retain their original verification dates",
         "capabilities_missing",
         "benchmark_aliases_missing; structured agent evidence is resolved separately"
       ],
       "helpListed": true,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "kimi-k3",
       "selectability": null,
-      "needsAttention": true
+      "lifecycle": {
+        "name": "Kimi K3",
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "status": "not_listed"
+      },
+      "runtimeListed": false,
+      "model": "kimi-k3"
     },
     {
       "status": "blocked",
-      "lifecycle": {
-        "retirementDate": "2026-09-10",
-        "exceptionNotes": [],
-        "name": "MAI-Code-1-Flash",
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "suggestedAlternative": "Latest MAI-Code model",
-        "status": "retired"
-      },
+      "needsAttention": false,
+      "policyState": null,
       "reasons": [
         "officially_retired_on_2026-09-10",
         "benchmark_aliases_missing; structured agent evidence is resolved separately"
       ],
       "helpListed": false,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "mai-code-1-flash-picker",
       "selectability": null,
-      "needsAttention": false
+      "lifecycle": {
+        "exceptionNotes": [],
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "status": "retired",
+        "suggestedAlternative": "Latest MAI-Code model",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "retirementDate": "2026-09-10",
+        "name": "MAI-Code-1-Flash"
+      },
+      "runtimeListed": false,
+      "model": "mai-code-1-flash-picker"
     },
     {
       "status": "partial",
-      "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "name": "MAI-Code-1.1-Flash",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "status": "not_listed"
-      },
+      "needsAttention": true,
+      "policyState": null,
       "reasons": [
         "enabled_runtime_metadata_missing; existing facts retain their original verification dates",
         "benchmark_aliases_missing; structured agent evidence is resolved separately"
       ],
       "helpListed": true,
-      "policyState": null,
-      "runtimeListed": false,
-      "model": "mai-code-1.1-flash",
       "selectability": null,
-      "needsAttention": true
+      "lifecycle": {
+        "name": "MAI-Code-1.1-Flash",
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "status": "not_listed"
+      },
+      "runtimeListed": false,
+      "model": "mai-code-1.1-flash"
     },
     {
       "status": "partial",
+      "needsAttention": true,
+      "policyState": "enabled",
+      "reasons": [
+        "benchmark_aliases_missing; structured agent evidence is resolved separately"
+      ],
+      "helpListed": true,
+      "selectability": {
+        "state": "selectable",
+        "evidence": null,
+        "source": "runtime policy",
+        "reasonCode": "policy_enabled"
+      },
       "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
         "name": "MAI Code 2",
         "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
         "status": "not_listed"
       },
-      "reasons": [
-        "benchmark_aliases_missing; structured agent evidence is resolved separately"
-      ],
-      "helpListed": true,
-      "policyState": "enabled",
       "runtimeListed": true,
-      "model": "mai-code-2",
-      "selectability": {
-        "reasonCode": "policy_enabled",
-        "evidence": null,
-        "state": "selectable",
-        "source": "runtime policy"
-      },
-      "needsAttention": true
+      "model": "mai-code-2"
     },
     {
       "status": "partial",
-      "lifecycle": {
-        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-        "name": "MAI Code 2 Flash",
-        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
-        "status": "not_listed"
-      },
+      "needsAttention": true,
+      "policyState": "enabled",
       "reasons": [
         "benchmark_aliases_missing; structured agent evidence is resolved separately"
       ],
       "helpListed": true,
-      "policyState": "enabled",
-      "runtimeListed": true,
-      "model": "mai-code-2-flash",
       "selectability": {
-        "reasonCode": "policy_enabled",
-        "evidence": null,
         "state": "selectable",
-        "source": "runtime policy"
+        "evidence": null,
+        "source": "runtime policy",
+        "reasonCode": "policy_enabled"
       },
-      "needsAttention": true
+      "lifecycle": {
+        "name": "MAI Code 2 Flash",
+        "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+        "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+        "status": "not_listed"
+      },
+      "runtimeListed": true,
+      "model": "mai-code-2-flash"
     },
     {
       "model": "Claude Fable 5.2",
+      "runtimeListed": false,
+      "helpListed": false,
       "reasons": [
         "unmapped_public_pricing_identity; runtime identity required"
       ],
-      "runtimeListed": false,
-      "helpListed": false,
       "status": "discovered_only"
     },
     {
       "model": "Claude Sonnet 4",
+      "runtimeListed": false,
+      "helpListed": false,
       "reasons": [
         "unmapped_public_pricing_identity; runtime identity required"
       ],
-      "runtimeListed": false,
-      "helpListed": false,
       "status": "discovered_only"
     },
     {
       "model": "GPT-5.4 nano",
+      "runtimeListed": false,
+      "helpListed": false,
       "reasons": [
         "unmapped_public_pricing_identity; runtime identity required"
       ],
-      "runtimeListed": false,
-      "helpListed": false,
       "status": "discovered_only"
     },
     {
       "model": "Kimi K3.1 Pro",
+      "runtimeListed": false,
+      "helpListed": false,
       "reasons": [
         "unmapped_public_pricing_identity; runtime identity required"
       ],
-      "runtimeListed": false,
-      "helpListed": false,
       "status": "discovered_only"
     }
   ],
-  "diagnostics": [],
-  "runtimeAuthenticated": true,
   "rejectedMappings": [],
+  "runtimeStatus": "ok",
+  "discoverySnapshot": {
+    "message": "Local model-discovery snapshot is valid (validity: 7 days).",
+    "observedAtUtc": "2026-12-14T12:56:51.216Z",
+    "maxAgeDays": 7,
+    "status": "valid"
+  },
+  "runtimeFetchedAtUtc": "2026-12-14T12:56:51.216Z",
+  "generatedAtUtc": "2026-12-17T11:49:42.6534655Z",
   "unmappedBenchmarkVariants": [
     {
+      "source": "artificialAnalysisComponents",
       "alias": "amazon-ergo",
-      "source": "artificialAnalysisComponents",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "artificialAnalysisComponents",
       "alias": "claude-4-5-haiku-reasoning",
-      "source": "artificialAnalysisComponents",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "artificialAnalysisComponents",
       "alias": "deepseek-v4-1-flash",
-      "source": "artificialAnalysisComponents",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "artificialAnalysisComponents",
       "alias": "glm-5-4",
-      "source": "artificialAnalysisComponents",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "artificialAnalysisComponents",
       "alias": "inkling-2-small",
-      "source": "artificialAnalysisComponents",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "artificialAnalysisComponents",
       "alias": "k2-horizon-375b-a23b",
-      "source": "artificialAnalysisComponents",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "artificialAnalysisComponents",
       "alias": "kimi-k3-1-pro",
-      "source": "artificialAnalysisComponents",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "artificialAnalysisComponents",
       "alias": "ling-3-2-flash",
-      "source": "artificialAnalysisComponents",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "artificialAnalysisComponents",
       "alias": "minimax-m4",
-      "source": "artificialAnalysisComponents",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "artificialAnalysisComponents",
       "alias": "mistral-large-4",
-      "source": "artificialAnalysisComponents",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "artificialAnalysisComponents",
       "alias": "muse-ember-1-1",
-      "source": "artificialAnalysisComponents",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "artificialAnalysisComponents",
       "alias": "muse-wonder",
-      "source": "artificialAnalysisComponents",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "artificialAnalysisComponents",
       "alias": "muse-wonder-full",
-      "source": "artificialAnalysisComponents",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "artificialAnalysisComponents",
       "alias": "nemotron-3-5-super-vl",
-      "source": "artificialAnalysisComponents",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "artificialAnalysisComponents",
       "alias": "qwen4-35b-a3b",
-      "source": "artificialAnalysisComponents",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "artificialAnalysisComponents",
       "alias": "qwen4-max",
-      "source": "artificialAnalysisComponents",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "artificialAnalysisComponents",
       "alias": "reflection-beam",
-      "source": "artificialAnalysisComponents",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "artificialAnalysisComponents",
       "alias": "solar-mini-4-5",
-      "source": "artificialAnalysisComponents",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "artificialAnalysisComponents",
       "alias": "tencent-hy4",
-      "source": "artificialAnalysisComponents",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "claude-fable-5-1-max-effort",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "claude-fable-5-max-effort",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "claude-opus-4-5-20251101-thinking-64k-high-effort",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "claude-opus-4-6-thinking-auto-high-effort",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "deepseek-v4-flash",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "deepseek-v4-flash-0731",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "deepseek-v4-flash-vision-exp",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "deepseek-v4-pro",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "deepseek-v4-pro-0813",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "deepseek-v4.1-flash-max",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "gemini-3.1-pro-preview-high",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "gemini-3.5-flash-lite-high",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "glm-5.2",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "glm-5.3",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "glm-5.3-flash",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "gpt-5.2-2025-12-11-high",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "gpt-5.2-codex",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "gpt-5.4-nano-xhigh",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "grok-4.3",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "grok-4.5",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "grok-4.6",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "grok-build-0.1",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "inkling-xhigh",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "kimi-k2.6-thinking",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "kimi-k2.7-code",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "kimi-k3",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "minimax-m3",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "mistral-large-4-high",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "muse-spark-1.1-xhigh",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "muse-spark-1.2-xhigh",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "muse-spark-1.3-xhigh",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "muse-wonder-1.0-max",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "nemotron-3-ultra-550b-a55b",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "nemotron-3.5-lightning-30b-a3b",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "ox-alpha-max",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "qwen3.6-27b",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "qwen3.6-plus",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "qwen3.7-max",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "qwen3.8-27b",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "qwen3.8-flash-next",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "qwen3.8-max",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "smaug-agentic",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
+      "source": "liveBench",
       "alias": "smaug-flash",
-      "source": "liveBench",
       "status": "unmapped_variant; not proof of Copilot availability"
     },
     {
-      "alias": "smaug-mini",
       "source": "liveBench",
+      "alias": "smaug-mini",
       "status": "unmapped_variant; not proof of Copilot availability"
     }
-  ]
+  ],
+  "changes": [],
+  "lifecycle": {
+    "fetchedAtUtc": "2026-12-14T12:56:53.2207368Z",
+    "sourceUrl": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+    "status": "ok"
+  },
+  "runtimeAuthenticated": true
 }
