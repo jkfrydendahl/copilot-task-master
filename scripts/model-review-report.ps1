@@ -73,6 +73,62 @@ function Format-ModelReportNumber {
     return ([double]$Value).ToString("G12", [Globalization.CultureInfo]::InvariantCulture)
 }
 
+function Get-ModelBriefBenchmarkCitation {
+    param($Evidence, $EvidenceMetrics)
+
+    # The AA API and bulk model-page URLs record acquisition, not public benchmark results.
+    $url = switch ($Evidence.metricKey) {
+        "artificialAnalysis.intelligenceIndex" { "https://artificialanalysis.ai/leaderboards/models" }
+        "artificialAnalysisComponents.automationBench" { "https://artificialanalysis.ai/evaluations/automationbench-aa" }
+        "artificialAnalysisComponents.enterpriseOpsGym" { "https://artificialanalysis.ai/evaluations/enterprise-ops-gym-aa" }
+        "artificialAnalysisComponents.lcr" { "https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning" }
+        "artificialAnalysisComponents.mmmuPro" { "https://artificialanalysis.ai/evaluations/mmmu-pro" }
+        default { $Evidence.sourceUrl }
+    }
+    return @{label=$EvidenceMetrics[$Evidence.metricKey].label;url=$url}
+}
+
+function Get-ModelRecommendationBrief {
+    param($Profiles, $Results, $Sources, $Pricing, $EvidenceMetrics)
+
+    $byProfile = @{}
+    foreach ($result in $Results) { $byProfile.Add($result.key, $result) }
+    $rows = @(foreach ($profile in $Profiles) {
+        $result = $byProfile[$profile.key]
+        $recommendation = $result.recommendation
+        $model = $null
+        $fallback = $false
+        $citations = @()
+        if ($recommendation.status -eq "Provisional") {
+            $model = $recommendation.candidate.configuration.model
+            $citations = @(Get-ModelBriefBenchmarkCitation $recommendation.candidate.evidence $EvidenceMetrics)
+        } elseif ($result.currentEligible) {
+            $model = $result.currentConfiguration.model
+            $fallback = $true
+            $citations = @(switch ($recommendation.status) {
+                "Close call" { Get-ModelBriefBenchmarkCitation $recommendation.closeCall.shortlisted.evidence $EvidenceMetrics }
+                "Quality only" {
+                    foreach ($leader in $recommendation.qualityLeaders) {
+                        Get-ModelBriefBenchmarkCitation $leader.evidence $EvidenceMetrics
+                    }
+                }
+            })
+        }
+        @{
+            label=$profile.label;description=$profile.description;model=$model;fallback=$fallback;sources=$citations
+        }
+    })
+    $sharedSources = @(
+        if ($Results.recommendation.status -contains "Provisional" -or $Results.recommendation.status -contains "Close call") {
+            @{label="Artificial Analysis task-cost data";url=$Sources.artificialAnalysisTaskCosts.sourceUrl}
+        }
+        if ($Results.verdicts | Where-Object { $null -ne $_.pricing } | Select-Object -First 1) {
+            @{label="GitHub Copilot pricing";url=$Pricing.snapshot.sourceUrl}
+        }
+    )
+    return @{profiles=$rows;sharedSources=$sharedSources}
+}
+
 function Get-AdvisoryTaskProfileReport {
     param($Results, $Pricing, $Sources, $SourceDiagnostics, $Availability, [datetime]$NowUtc,
         $Onboarding, [object[]]$NeedsAttention, [switch]$UpdateProfiles)
