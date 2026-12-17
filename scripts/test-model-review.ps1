@@ -13,6 +13,15 @@ function Get-FixtureAATaskCosts($Rows) {
     Get-AATaskCostData -FetchText { param($url) @{status="ok";content=$html} }
 }
 
+function Read-FixtureRecommendationBrief($InputPath) {
+    $pdfPath = [IO.Path]::ChangeExtension($InputPath, ".pdf")
+    & node (Join-Path $PSScriptRoot "model-recommendation-brief.mjs") $InputPath $pdfPath
+    Assert-True ($LASTEXITCODE -eq 0) "Could not render the Model recommendation brief"
+    $inspection = & node (Join-Path $PSScriptRoot "fixtures\inspect-recommendation-brief.mjs") $pdfPath
+    Assert-True ($LASTEXITCODE -eq 0) "Could not inspect the Model recommendation brief PDF"
+    return $inspection | ConvertFrom-Json
+}
+
 $aaa = Get-FixtureAATaskCosts @(
     (New-TaskCostRow "alpha" "max" 3.16), (New-TaskCostRow "beta" "max" 1.014),
     (New-TaskCostRow "zero" "none" 0), (New-TaskCostRow "invalid" "max" "0"),
@@ -51,14 +60,16 @@ try {
         @{schemaVersion=2;generatedDate=$date;freshnessThresholdDays=60;models=$caps}
     Write-ModelJsonAtomic (Join-Path $root "config\model-ranking-aliases.json") @{schemaVersion=2;aliases=$aliases;onboardingProofs=$proofs}
     Write-ModelJsonAtomic (Join-Path $root "config\model-pricing-aliases.json") @{schemaVersion=1;aliases=$prices}
+    $componentUrl = "https://example.com/analysis/components"
+    $liveBenchUrl = "https://example.com/analysis/livebench"
     $sources = @{
         artificialAnalysisTaskCosts=$aaa
-        artificialAnalysisComponents=@{status="ok";fetchedAtUtc=$date;models=@{
+        artificialAnalysisComponents=@{status="ok";sourceUrl=$componentUrl;fetchedAtUtc=$date;models=@{
             alpha=@{name="alpha (max)";effort="max";automationBench=0.79;lcr=0.87;mmmuPro=0.83}
             beta=@{name="beta (max)";effort="max";automationBench=0.713}
             denied=@{name="denied (max)";effort="max";automationBench=0.99}
         }}
-        liveBench=@{status="ok";fetchedAtUtc=$date;models=@{
+        liveBench=@{status="ok";sourceUrl=$liveBenchUrl;fetchedAtUtc=$date;models=@{
             alpha=@{coding=88;reasoning=92;instructionFollowing=90;agenticCoding=79}
             beta=@{coding=90;reasoning=89;instructionFollowing=70;agenticCoding=82}
             gamma=@{coding=86;reasoning=80;instructionFollowing=84;agenticCoding=64}
@@ -75,7 +86,8 @@ try {
 '@}}
         NowUtc=$now
     }
-    $run = Invoke-TaskProfileReview @params -Sources $sources
+    $briefInputPath = Join-Path $root "brief-input.json"
+    $run = Invoke-TaskProfileReview @params -Sources $sources -RecommendationBriefInputPath $briefInputPath
     $orch = $run.results | Where-Object key -eq "orchestrator"
     $rec = $orch.recommendation
     Assert-True ($run.results.Count -eq 9 -and @($run.results | Where-Object {
@@ -106,6 +118,23 @@ try {
         "No value winner","AA USD per task (default context)")) {
         Assert-True ($report.Contains($phrase)) "Advisory report lacks $phrase"
     }
+    $brief = Read-FixtureRecommendationBrief $briefInputPath
+    Assert-True ($brief.pages -eq 1) "The Model recommendation brief did not fit on one PDF page"
+    $previousRow = -1
+    foreach ($profile in $beforeProfiles) {
+        $row = $brief.text.IndexOf("$($profile.label) $($profile.description)", [StringComparison]::Ordinal)
+        Assert-True ($row -gt $previousRow) "The PDF did not show the label and description for '$($profile.key)' in catalog order"
+        $previousRow = $row
+    }
+    Assert-True ($brief.text.Contains("$($beforeOrch.label) $($beforeOrch.description) beta AA AutomationBench") -and
+        $brief.links -contains $componentUrl) "The PDF did not cite the deciding benchmark for the actual Orchestrator pick"
+    Assert-True ($brief.text.Contains("$($beforeDeep.label) $($beforeDeep.description) No recommendation -")) `
+        "The PDF replaced an ineligible default with a benchmark leader"
+    Assert-True (@($brief.links | Where-Object { $_ -eq $aaa.sourceUrl }).Count -eq 1 -and
+        @($brief.links | Where-Object { $_ -eq "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing" }).Count -eq 1) `
+        "The PDF did not link shared analysis inputs exactly once"
+    Assert-True ($brief.text -notmatch 'confidence|0\.713|1\.014|/ max /|USD per task|Quality alternative') `
+        "The brief included details that belong only in the full Profile review"
 
     $updateParams = $params.Clone()
     $first = Invoke-TaskProfileReview @updateParams -Sources $sources -UpdateProfiles
@@ -171,8 +200,20 @@ try {
     Copy-Item -LiteralPath (Join-Path $repo "task-profiles.json") -Destination $profilesPath
     $sources.artificialAnalysisComponents.fetchedAtUtc = $date
 
+    $closeProfiles = @(Get-Content -LiteralPath $profilesPath -Raw | ConvertFrom-Json)
+    foreach ($profile in ($closeProfiles | Where-Object { $_.key -in @("orchestrator", "deep-reasoning") })) {
+        $profile.model = "gamma"
+        $profile.effort = "max"
+    }
+    Write-ModelJsonAtomic $profilesPath $closeProfiles
     $sources.artificialAnalysisComponents.models.alpha.automationBench = 0.793
-    $closeRun = Invoke-TaskProfileReview @params -Sources $sources
+    $closeInputPath = Join-Path $root "close-brief-input.json"
+    $indexUrl = "https://example.com/analysis/intelligence-index"
+    $closeSources = $sources.Clone()
+    $closeSources.artificialAnalysis = @{status="ok";sourceUrl=$indexUrl;fetchedAtUtc=$date;models=@{
+        alpha=@{name="alpha (max)";intelligenceIndex=91}
+    }}
+    $closeRun = Invoke-TaskProfileReview @params -Sources $closeSources -RecommendationBriefInputPath $closeInputPath
     $close = ($closeRun.results | Where-Object key -eq "orchestrator").recommendation
     $closeReport = Get-Content (Join-Path $root "reports\task-profile-review.md") -Raw
     Assert-True ($close.status -eq "Close call" -and $null -eq $close.candidate -and
@@ -180,6 +221,14 @@ try {
         $closeReport.Contains("| Shortlisted | alpha / max / default | 0.793 | 3.16 |") -and
         $closeReport.Contains("| Cheaper, just outside shortlist | beta / max / default | 0.713 | 1.014 |")) `
         "A narrow miss with a large task-cost premium did not show both options without a winner"
+    $closeBrief = Read-FixtureRecommendationBrief $closeInputPath
+    Assert-True ($closeBrief.pages -eq 1 -and
+        $closeBrief.text.Contains("$($beforeOrch.label) $($beforeOrch.description) gamma Launcher fallback AA AutomationBench") -and
+        $closeBrief.links -contains $componentUrl) "The close call did not cite its benchmark alongside the eligible launcher fallback"
+    Assert-True ($closeBrief.text.Contains("$($beforeDeep.label) $($beforeDeep.description) gamma Launcher fallback LiveBench Reasoning AA Intelligence Index") -and
+        $closeBrief.links -contains $liveBenchUrl -and $closeBrief.links -contains $indexUrl) `
+        "The quality-only comparison did not cite its benchmarks alongside the eligible launcher fallback"
+    Copy-Item -LiteralPath (Join-Path $repo "task-profiles.json") -Destination $profilesPath
     $sources.artificialAnalysisComponents.models.alpha.automationBench = 0.79
 
     $aaa.models.beta.releaseId = "different-release"
@@ -349,25 +398,48 @@ try {
     $orchProfile = $profiles | Where-Object key -eq "orchestrator"
     $orchProfile.model = "beta"
     $orchProfile.effort = "max"
+    $quickProfile = $profiles | Where-Object key -eq "quick"
+    $quickProfile.model = "beta"
+    $quickProfile.effort = "high"
     Write-ModelJsonAtomic $profilesPath $profiles
     $policyPath = Join-Path $root "config\model-policy.json"
     $policy = Get-Content $policyPath -Raw | ConvertFrom-Json -AsHashtable
     $policy.profileRequirements.orchestrator.allowedEfforts = @("high")
+    $policy.profileRequirements.quick.allowedEfforts = @("high")
     Write-ModelJsonAtomic $policyPath $policy
-    $restricted = (Invoke-TaskProfileReview @params -Sources $sources).results | Where-Object key -eq "orchestrator"
+    $restrictedBriefInputPath = Join-Path $root "restricted-brief-input.json"
+    $restricted = (Invoke-TaskProfileReview @params -Sources $sources -RecommendationBriefInputPath $restrictedBriefInputPath).results |
+        Where-Object key -eq "orchestrator"
     Assert-True ($restricted.currentConfiguration.effort -eq "max" -and
         $restricted.recommendation.status -eq "Trial only" -and $restricted.recommendation.candidate.configuration.effort -eq "high") `
         "The current assignment bypassed the recommendation's allowed effort range"
+    $restrictedBrief = Read-FixtureRecommendationBrief $restrictedBriefInputPath
+    $development = $profiles | Where-Object key -eq "default-development"
+    Assert-True ($restrictedBrief.text.Contains("$($quickProfile.label) $($quickProfile.description) beta Launcher fallback $($development.label)")) `
+        "The PDF did not use only the eligible fallback when there was no comparable benchmark"
+    Assert-True ($restrictedBrief.text.Contains("$($orchProfile.label) $($orchProfile.description) No recommendation -")) `
+        "The PDF promoted a trial or a launcher default outside the allowed effort range"
+
+    $orchProfile.description = ('An oversized description for testing the one-page PDF limit. ' * 100)
+    Write-ModelJsonAtomic $profilesPath $profiles
+    $overflowInput = Join-Path $root "overflow-brief-input.json"
+    $overflowPdf = Join-Path $root "overflow-brief.pdf"
+    Invoke-TaskProfileReview @params -Sources $sources -RecommendationBriefInputPath $overflowInput | Out-Null
+    $overflowError = & node (Join-Path $PSScriptRoot "model-recommendation-brief.mjs") $overflowInput $overflowPdf 2>&1 | Out-String
+    Assert-True ($LASTEXITCODE -ne 0 -and $overflowError.Contains("does not fit on one PDF page") -and
+        -not (Test-Path -LiteralPath $overflowPdf)) "The renderer did not reject an oversized brief without writing a PDF"
 
     $policy.evidenceMetrics.Remove("artificialAnalysisComponents.automationBench")
     Write-ModelJsonAtomic $policyPath $policy
     $invalidPolicyParams = $params.Clone()
     $invalidPolicyParams.FetchPricing = { throw "Pricing fetch should not run with an invalid advisory policy." }
+    $failedBriefInput = Join-Path $root "failed-brief-input.json"
     $errorMessage = $null
-    try { Invoke-TaskProfileReview @invalidPolicyParams -Sources $sources | Out-Null }
+    try { Invoke-TaskProfileReview @invalidPolicyParams -Sources $sources -RecommendationBriefInputPath $failedBriefInput | Out-Null }
     catch { $errorMessage = $_.Exception.Message }
     Assert-True ($errorMessage -eq "Missing advisory evidence metric 'artificialAnalysisComponents.automationBench' for profile 'orchestrator'.") `
         "Missing advisory metric was not diagnosed before acquisition"
+    Assert-True (-not (Test-Path -LiteralPath $failedBriefInput)) "A failed Profile review left fresh brief input"
 } finally {
     foreach ($file in (Get-ChildItem -LiteralPath $root -File -Recurse)) { Remove-Item -LiteralPath $file.FullName }
     foreach ($dir in @("config","data","reports")) { Remove-Item -LiteralPath (Join-Path $root $dir) }
@@ -386,6 +458,15 @@ $generation = $monthly.IndexOf('.\scripts\review-task-profiles.ps1')
 $publication = $monthly.IndexOf('- name: Create/update PR')
 Assert-True ($generation -ge 0 -and $publication -gt $generation -and
     $monthly.Substring($generation, $publication-$generation) -match 'run:\s*\.\\scripts\\test-all\.ps1') "Workflow does not validate generated evidence before publishing"
+$briefRender = $monthly.IndexOf('.\scripts\model-recommendation-brief.mjs')
+$briefUpload = $monthly.IndexOf('uses: actions/upload-artifact@')
+Assert-True ($monthly -match '(?m)^  schedule:' -and $monthly -match '(?m)^  workflow_dispatch:' -and
+    $monthly.Substring($generation, $publication-$generation) -match '-RecommendationBriefInputPath' -and
+    $briefRender -gt $publication -and $briefUpload -gt $briefRender -and
+    $monthly.Substring($briefUpload) -match '(?m)^\s+path:.*model-recommendation-brief\.pdf\s*$' -and
+    $monthly.Substring($briefUpload) -match '(?m)^\s+if-no-files-found:\s*error\s*$' -and
+    $monthly -notmatch '(?m)^\s+(if:.*always\(\)|continue-on-error:\s*true)') `
+    "Scheduled and manual reviews must upload only the new PDF after a successful review, validation, PR step, and render"
 $pr = Get-Content (Join-Path $repo ".github\workflows\pr-project-checks.yml") -Raw
 Assert-True ($pr -match '(?m)^  pull_request:' -and $pr -match '(?m)^permissions:\r?\n  contents: read' -and
     $pr -match 'persist-credentials:\s*false' -and $pr -match 'run:\s*npm ci --ignore-scripts --no-audit --no-fund' -and

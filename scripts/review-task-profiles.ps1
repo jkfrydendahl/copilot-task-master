@@ -1,4 +1,9 @@
-param([switch]$RequireFreshDiscovery, [switch]$UpdateProfiles, [switch]$ForceProfileUpdate)
+param(
+    [switch]$RequireFreshDiscovery,
+    [switch]$UpdateProfiles,
+    [switch]$ForceProfileUpdate,
+    [string]$RecommendationBriefInputPath
+)
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
@@ -70,7 +75,8 @@ function Invoke-TaskProfileReview {
         [switch]$RequireFreshDiscovery,
         [switch]$UpdateProfiles,
         [switch]$ForceProfileUpdate,
-        [datetime]$NowUtc = [datetime]::UtcNow
+        [datetime]$NowUtc = [datetime]::UtcNow,
+        [string]$RecommendationBriefInputPath
     )
     if ($ForceProfileUpdate -and -not $UpdateProfiles) { throw "-ForceProfileUpdate requires -UpdateProfiles." }
     if ($UpdateProfiles -and $null -eq $Availability) { $RequireFreshDiscovery = $true }
@@ -233,8 +239,9 @@ function Invoke-TaskProfileReview {
             $_.modelId -eq $profile.model -and $_.effort -eq $currentConfiguration.effort -and $_.context -eq $currentConfiguration.context
         })[0]
         $allowedIds = @($candidates.configurations | ForEach-Object configurationId)
+        $currentInScope = $currentConfiguration.configurationId -in $allowedIds
         $recommendationVerdicts = @(
-            if ($currentConfiguration.configurationId -in $allowedIds) { $verdicts }
+            if ($currentInScope) { $verdicts }
             else { $verdicts | Where-Object { $_ -ne $currentVerdict } }
         )
         $evidence = Get-ProfileBenchmarkEvidence -Profile $profile -Configurations $candidates.configurations -Sources $resolvedSources `
@@ -258,6 +265,7 @@ function Invoke-TaskProfileReview {
             key = $profile.key
             currentConfiguration = $currentConfiguration
             currentVerdict = $currentVerdict
+            currentEligible = $currentInScope -and $currentVerdict.admissible
             recommendation = $recommendation
             profileUpdate = $profileUpdate
             evidence = $evidence
@@ -332,6 +340,10 @@ function Invoke-TaskProfileReview {
         Write-ModelJsonAtomic -SnapshotPath $profilesPath -SnapshotObject $profiles
         Write-Host "Updated $($profileChanges.Count) launch configurations in $profilesPath"
     }
+    if ($RecommendationBriefInputPath) {
+        $brief = Get-ModelRecommendationBrief -Profiles $profiles -Results @($results) -Sources $resolvedSources -Pricing $pricing
+        Write-ModelJsonAtomic -SnapshotPath $RecommendationBriefInputPath -SnapshotObject $brief -NoClobber
+    }
     if($needsAttention.Count){Write-Warning "Needs attention: $($needsAttention.Count) model/profile observations. See $reportPath for reasons and next actions."}
     Write-Host "Updated pricing, ranking snapshot and $reportPath"
     return [pscustomobject]@{
@@ -345,5 +357,5 @@ function Invoke-TaskProfileReview {
 
 if ($MyInvocation.InvocationName -ne '.') {
     Invoke-TaskProfileReview -RequireFreshDiscovery:$RequireFreshDiscovery -UpdateProfiles:$UpdateProfiles `
-        -ForceProfileUpdate:$ForceProfileUpdate | Out-Null
+        -ForceProfileUpdate:$ForceProfileUpdate -RecommendationBriefInputPath $RecommendationBriefInputPath | Out-Null
 }

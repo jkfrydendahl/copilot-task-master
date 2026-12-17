@@ -43,7 +43,8 @@ jobs:
       - name: Review using committed local model metadata
         shell: pwsh
         run: |
-          .\scripts\review-task-profiles.ps1 -RequireFreshDiscovery -UpdateProfiles -ForceProfileUpdate:($env:FORCE_BENCHMARK_CONSENSUS -eq 'true')
+          .\scripts\review-task-profiles.ps1 -RequireFreshDiscovery -UpdateProfiles -ForceProfileUpdate:($env:FORCE_BENCHMARK_CONSENSUS -eq 'true') `
+            -RecommendationBriefInputPath (Join-Path $env:RUNNER_TEMP "model-recommendation-brief.json")
         env:
           FORCE_BENCHMARK_CONSENSUS: ${{ github.event_name == 'workflow_dispatch' && inputs.force_benchmark_consensus }}
           GH_TOKEN: ${{ github.token }}
@@ -85,3 +86,17 @@ jobs:
             - locally verified runtime capabilities, exact source mappings and unresolved onboarding blockers
             - required manual check against:
               https://docs.github.com/en/copilot/reference/ai-models/model-comparison
+
+      - name: Render the model recommendation brief
+        shell: pwsh
+        run: |
+          node .\scripts\model-recommendation-brief.mjs `
+            (Join-Path $env:RUNNER_TEMP "model-recommendation-brief.json") `
+            (Join-Path $env:RUNNER_TEMP "model-recommendation-brief.pdf")
+
+      - name: Upload the model recommendation brief
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ runner.temp }}\model-recommendation-brief.pdf
+          archive: false
+          if-no-files-found: error

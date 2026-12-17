@@ -40,14 +40,22 @@ Establishing the verified identity, **Model selectability** and capability facts
 needed to compare a discovered model. Onboarding alone does not establish
 **Role qualification**.
 
+**Task profile**:
+A kind of work with its own requirements and a default model configuration.
+
 **Role qualification**:
 An assessment that a model configuration satisfies every required evidence and
-quality dimension for a task profile.
+quality dimension for a **Task profile**.
 
 **Profile review**:
-An evaluation of model configurations against a task profile's eligibility,
+An evaluation of model configurations against a **Task profile**'s eligibility,
 evidence and value criteria. It may retain the current configuration without
 certifying its **Role qualification**.
+
+**Model recommendation brief**:
+A shareable summary of each **Task profile**, its model guidance and the
+analysis sources. It distinguishes the **Profile review**'s recommendation from
+a launcher-default fallback.
 
 **Needs attention**:
 An outcome indicating that incomplete evidence prevents **Model onboarding** or
