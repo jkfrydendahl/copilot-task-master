@@ -341,7 +341,8 @@ function Invoke-TaskProfileReview {
         Write-Host "Updated $($profileChanges.Count) launch configurations in $profilesPath"
     }
     if ($RecommendationBriefInputPath) {
-        $brief = Get-ModelRecommendationBrief -Profiles $profiles -Results @($results) -Sources $resolvedSources -Pricing $pricing
+        $brief = Get-ModelRecommendationBrief -Profiles $profiles -Results @($results) -Sources $resolvedSources `
+            -Pricing $pricing -EvidenceMetrics $policy.evidenceMetrics
         Write-ModelJsonAtomic -SnapshotPath $RecommendationBriefInputPath -SnapshotObject $brief -NoClobber
     }
     if($needsAttention.Count){Write-Warning "Needs attention: $($needsAttention.Count) model/profile observations. See $reportPath for reasons and next actions."}

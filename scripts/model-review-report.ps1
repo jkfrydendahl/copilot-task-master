@@ -74,25 +74,22 @@ function Format-ModelReportNumber {
 }
 
 function Get-ModelBriefBenchmarkCitation {
-    param($Evidence)
+    param($Evidence, $EvidenceMetrics)
 
-    $label = switch ($Evidence.metricKey) {
-        "artificialAnalysis.intelligenceIndex" { "AA Intelligence Index" }
-        "artificialAnalysisCodingAgents.codingAgentIndex" { "AA Coding Agent Index" }
-        "artificialAnalysisComponents.automationBench" { "AA AutomationBench" }
-        "artificialAnalysisComponents.enterpriseOpsGym" { "AA Enterprise Ops Gym" }
-        "artificialAnalysisComponents.mmmuPro" { "AA MMMU-Pro" }
-        "liveBench.agenticCoding" { "LiveBench Agentic Coding" }
-        "liveBench.coding" { "LiveBench Coding" }
-        "liveBench.instructionFollowing" { "LiveBench Instruction Following" }
-        "liveBench.reasoning" { "LiveBench Reasoning" }
-        default { $Evidence.metricKey }
+    # The AA API and bulk model-page URLs record acquisition, not public benchmark results.
+    $url = switch ($Evidence.metricKey) {
+        "artificialAnalysis.intelligenceIndex" { "https://artificialanalysis.ai/leaderboards/models" }
+        "artificialAnalysisComponents.automationBench" { "https://artificialanalysis.ai/evaluations/automationbench-aa" }
+        "artificialAnalysisComponents.enterpriseOpsGym" { "https://artificialanalysis.ai/evaluations/enterprise-ops-gym-aa" }
+        "artificialAnalysisComponents.lcr" { "https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning" }
+        "artificialAnalysisComponents.mmmuPro" { "https://artificialanalysis.ai/evaluations/mmmu-pro" }
+        default { $Evidence.sourceUrl }
     }
-    return @{label=$label;url=$Evidence.sourceUrl}
+    return @{label=$EvidenceMetrics[$Evidence.metricKey].label;url=$url}
 }
 
 function Get-ModelRecommendationBrief {
-    param($Profiles, $Results, $Sources, $Pricing)
+    param($Profiles, $Results, $Sources, $Pricing, $EvidenceMetrics)
 
     $byProfile = @{}
     foreach ($result in $Results) { $byProfile.Add($result.key, $result) }
@@ -104,15 +101,15 @@ function Get-ModelRecommendationBrief {
         $citations = @()
         if ($recommendation.status -eq "Provisional") {
             $model = $recommendation.candidate.configuration.model
-            $citations = @(Get-ModelBriefBenchmarkCitation $recommendation.candidate.evidence)
+            $citations = @(Get-ModelBriefBenchmarkCitation $recommendation.candidate.evidence $EvidenceMetrics)
         } elseif ($result.currentEligible) {
             $model = $result.currentConfiguration.model
             $fallback = $true
             $citations = @(switch ($recommendation.status) {
-                "Close call" { Get-ModelBriefBenchmarkCitation $recommendation.closeCall.shortlisted.evidence }
+                "Close call" { Get-ModelBriefBenchmarkCitation $recommendation.closeCall.shortlisted.evidence $EvidenceMetrics }
                 "Quality only" {
                     foreach ($leader in $recommendation.qualityLeaders) {
-                        Get-ModelBriefBenchmarkCitation $leader.evidence
+                        Get-ModelBriefBenchmarkCitation $leader.evidence $EvidenceMetrics
                     }
                 }
             })

@@ -60,11 +60,12 @@ try {
         @{schemaVersion=2;generatedDate=$date;freshnessThresholdDays=60;models=$caps}
     Write-ModelJsonAtomic (Join-Path $root "config\model-ranking-aliases.json") @{schemaVersion=2;aliases=$aliases;onboardingProofs=$proofs}
     Write-ModelJsonAtomic (Join-Path $root "config\model-pricing-aliases.json") @{schemaVersion=1;aliases=$prices}
-    $componentUrl = "https://example.com/analysis/components"
+    $componentFetchUrl = "https://artificialanalysis.ai/models/claude-4-5-haiku"
+    $automationBenchUrl = "https://artificialanalysis.ai/evaluations/automationbench-aa"
     $liveBenchUrl = "https://example.com/analysis/livebench"
     $sources = @{
         artificialAnalysisTaskCosts=$aaa
-        artificialAnalysisComponents=@{status="ok";sourceUrl=$componentUrl;fetchedAtUtc=$date;models=@{
+        artificialAnalysisComponents=@{status="ok";sourceUrl=$componentFetchUrl;fetchedAtUtc=$date;models=@{
             alpha=@{name="alpha (max)";effort="max";automationBench=0.79;lcr=0.87;mmmuPro=0.83}
             beta=@{name="beta (max)";effort="max";automationBench=0.713}
             denied=@{name="denied (max)";effort="max";automationBench=0.99}
@@ -126,8 +127,10 @@ try {
         Assert-True ($row -gt $previousRow) "The PDF did not show the label and description for '$($profile.key)' in catalog order"
         $previousRow = $row
     }
-    Assert-True ($brief.text.Contains("$($beforeOrch.label) $($beforeOrch.description) beta AA AutomationBench") -and
-        $brief.links -contains $componentUrl) "The PDF did not cite the deciding benchmark for the actual Orchestrator pick"
+    Assert-True ($brief.links -contains $automationBenchUrl -and $brief.links -notcontains $componentFetchUrl) `
+        "The PDF cited a bulk-fetch model page instead of the public AutomationBench-AA benchmark"
+    Assert-True ($brief.text.Contains("$($beforeOrch.label) $($beforeOrch.description) beta AutomationBench-AA")) `
+        "The PDF did not cite the deciding benchmark for the actual Orchestrator pick"
     Assert-True ($brief.text.Contains("$($beforeDeep.label) $($beforeDeep.description) No recommendation -")) `
         "The PDF replaced an ineligible default with a benchmark leader"
     Assert-True (@($brief.links | Where-Object { $_ -eq $aaa.sourceUrl }).Count -eq 1 -and
@@ -208,9 +211,10 @@ try {
     Write-ModelJsonAtomic $profilesPath $closeProfiles
     $sources.artificialAnalysisComponents.models.alpha.automationBench = 0.793
     $closeInputPath = Join-Path $root "close-brief-input.json"
-    $indexUrl = "https://example.com/analysis/intelligence-index"
+    $indexFetchUrl = "https://artificialanalysis.ai/api/v2/language/models/free"
+    $indexUrl = "https://artificialanalysis.ai/leaderboards/models"
     $closeSources = $sources.Clone()
-    $closeSources.artificialAnalysis = @{status="ok";sourceUrl=$indexUrl;fetchedAtUtc=$date;models=@{
+    $closeSources.artificialAnalysis = @{status="ok";sourceUrl=$indexFetchUrl;fetchedAtUtc=$date;models=@{
         alpha=@{name="alpha (max)";intelligenceIndex=91}
     }}
     $closeRun = Invoke-TaskProfileReview @params -Sources $closeSources -RecommendationBriefInputPath $closeInputPath
@@ -223,10 +227,10 @@ try {
         "A narrow miss with a large task-cost premium did not show both options without a winner"
     $closeBrief = Read-FixtureRecommendationBrief $closeInputPath
     Assert-True ($closeBrief.pages -eq 1 -and
-        $closeBrief.text.Contains("$($beforeOrch.label) $($beforeOrch.description) gamma Launcher fallback AA AutomationBench") -and
-        $closeBrief.links -contains $componentUrl) "The close call did not cite its benchmark alongside the eligible launcher fallback"
+        $closeBrief.text.Contains("$($beforeOrch.label) $($beforeOrch.description) gamma Launcher fallback AutomationBench-AA") -and
+        $closeBrief.links -contains $automationBenchUrl) "The close call did not cite its benchmark alongside the eligible launcher fallback"
     Assert-True ($closeBrief.text.Contains("$($beforeDeep.label) $($beforeDeep.description) gamma Launcher fallback LiveBench Reasoning AA Intelligence Index") -and
-        $closeBrief.links -contains $liveBenchUrl -and $closeBrief.links -contains $indexUrl) `
+        $closeBrief.links -contains $liveBenchUrl -and $closeBrief.links -contains $indexUrl -and $closeBrief.links -notcontains $indexFetchUrl) `
         "The quality-only comparison did not cite its benchmarks alongside the eligible launcher fallback"
     Copy-Item -LiteralPath (Join-Path $repo "task-profiles.json") -Destination $profilesPath
     $sources.artificialAnalysisComponents.models.alpha.automationBench = 0.79
