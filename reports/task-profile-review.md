@@ -1,4 +1,4 @@
-# Monthly task profile review (2026-12-16)
+# Monthly task profile review (2026-12-17)
 
 Eligible confirmed or forced model/effort changes are written to `task-profiles.json` for review. Context tiers stay fixed. Merge a pending observation into the workflow base branch before running again to confirm it.
 Availability: **True** (local model-discovery snapshot; status=valid; observed=2026-12-14T12:56:51.216Z; validity=7 days; not live-verified by this review; recorded runtime reconciled); not live-verified.
@@ -242,11 +242,11 @@ GitHub [pricing](https://docs.github.com/en/copilot/reference/copilot-billing/mo
 
 | Source | Status | Suite | Retrieved | URL |
 |---|---|---|---|---|
-| artificialAnalysis | ok | n/a | 2026-12-16T14:47:06.2598734Z | https://artificialanalysis.ai/api/v2/language/models/free |
-| artificialAnalysisCodingAgents | ok | n/a | 2026-12-16T14:47:08.6837812Z | https://artificialanalysis.ai/agents/coding-agents |
-| artificialAnalysisComponents | ok | n/a | 2026-12-16T14:47:10.3039055Z | https://artificialanalysis.ai/models/claude-4-5-haiku |
-| artificialAnalysisTaskCosts | ok | Artificial Analysis Intelligence Index v5.0.2 | 2026-12-16T14:47:10.7646585Z | https://artificialanalysis.ai/en/evaluations/artificial-analysis-intelligence-index |
-| liveBench | ok | 2026-06-25 | 2026-12-16T14:47:10.8250122Z | https://livebench.ai/v1/table_2026_06_25.csv |
+| artificialAnalysis | ok | n/a | 2026-12-17T11:49:37.2053338Z | https://artificialanalysis.ai/api/v2/language/models/free |
+| artificialAnalysisCodingAgents | ok | n/a | 2026-12-17T11:49:39.8181694Z | https://artificialanalysis.ai/agents/coding-agents |
+| artificialAnalysisComponents | ok | n/a | 2026-12-17T11:49:41.3328388Z | https://artificialanalysis.ai/models/claude-4-5-haiku |
+| artificialAnalysisTaskCosts | ok | Artificial Analysis Intelligence Index v5.0.2 | 2026-12-17T11:49:41.7918489Z | https://artificialanalysis.ai/en/evaluations/artificial-analysis-intelligence-index |
+| liveBench | ok | 2026-06-25 | 2026-12-17T11:49:41.8520562Z | https://livebench.ai/v1/table_2026_06_25.csv |
 
 <details>
 <summary>Grouped coverage and exclusions</summary>
@@ -280,7 +280,9 @@ GitHub [pricing](https://docs.github.com/en/copilot/reference/copilot-billing/mo
 | evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: 291529f5989be92da6395f4bb93da395: model_or_provider_unresolved | agentic-implementation |
 | evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: 37d7db5622db33bcc5c6824d564246e7: composite_or_ambiguous_model_label 'Claude Fable 5.2 (High, Default Fallback)' | agentic-implementation |
 | evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: 4553886307abc03b6a785a5e0a54bcec: model_identity_unresolved_or_ambiguous 'DeepSeek V4.1 Flash 1017 (Max)' | agentic-implementation |
+| evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: 45dbb3a650507c245c8c41f002b48efb: composite_or_ambiguous_model_label 'Claude Sonnet 5.5 (Medium, Default Fallback)' | agentic-implementation |
 | evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: 4d278d53a18fbdcb5138d11466ea0b1b: composite_or_ambiguous_model_label 'Claude Sonnet 5.5 (Max, Default Fallback)' | agentic-implementation |
+| evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: 50bbc9b99245e3d4c258a6fbd7af8575: composite_or_ambiguous_model_label 'Claude Opus 5.5 (Medium, Default Fallback)' | agentic-implementation |
 | evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: 5188996d2a6dad5165cdeebb51f983fe: model_identity_unresolved_or_ambiguous 'GLM-5.3 (Max)' | agentic-implementation |
 | evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: 53505a729c3f149f67bdea5edc344694: model_or_provider_unresolved | agentic-implementation |
 | evidence gap | n/a / n/a / n/a | artificialAnalysisCodingAgents: 537f87161342041f30c641448bc50d80: model_or_provider_unresolved | agentic-implementation |
