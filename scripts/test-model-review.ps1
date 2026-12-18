@@ -7,8 +7,8 @@ function New-TaskCostRow($Slug, $Effort, $Cost, $Release = $Slug) {
     @{slug=$Slug;name="$Slug ($Effort)";release=@{slug=$Release};effort=@{slug=$Effort};
         evalCost=@{total=999};costPerTask=@{cost=@{total=$Cost}}}
 }
-function Get-FixtureAATaskCosts($Rows) {
-    $payload = @{ title="Artificial Analysis Intelligence Index v5.0.2"; initialModels=@($Rows) } | ConvertTo-Json -Depth 10 -Compress
+function Get-FixtureAATaskCosts($Rows, $Title = "Artificial Analysis Intelligence Index v5.0.2") {
+    $payload = @{ title=$Title; initialModels=@($Rows) } | ConvertTo-Json -Depth 10 -Compress
     $html = "<script>self.__next_f.push([1,$(ConvertTo-Json -InputObject $payload -Compress)])</script>"
     Get-AATaskCostData -FetchText { param($url) @{status="ok";content=$html} }
 }
@@ -30,8 +30,16 @@ $aaa = Get-FixtureAATaskCosts @(
 Assert-True ($aaa.status -eq "ok" -and $aaa.models.beta.usdPerTask -eq 1.014 -and
     $aaa.models.zero.usdPerTask -eq 0 -and -not $aaa.models.ContainsKey("conflict") -and
     -not $aaa.models.ContainsKey("invalid") -and $aaa.diagnostics.Count -eq 1) "AA chart did not preserve typed task costs and reject conflicts"
-$broken = Get-AATaskCostData -FetchText { param($url) @{status="ok";content="<html>no chart</html>"} }
-Assert-True ($broken.status -eq "error" -and $broken.message) "Broken chart supplied cost data"
+$v51 = "Artificial Analysis Intelligence Index v5.1"
+$rows = @((New-TaskCostRow "alpha" "max" 3.16))
+$twoPart = Get-FixtureAATaskCosts $rows $v51
+Assert-True ($twoPart.status -eq "ok" -and $twoPart.datasetVersion -eq $v51 -and $twoPart.models.alpha.usdPerTask -eq 3.16) `
+    "AA v5.1 chart did not preserve its version and task costs: $($twoPart.message)"
+foreach ($title in @("Unversioned chart", "$v51; previously Artificial Analysis Intelligence Index v5.0.2")) {
+    $broken = Get-FixtureAATaskCosts $rows $title
+    Assert-True ($broken.status -eq "error" -and $broken.models.Count -eq 0 -and
+        $broken.message -like "*Expected one versioned AA Intelligence Index chart*") "Missing or ambiguous version was not rejected: $title"
+}
 
 $repo = Split-Path $PSScriptRoot -Parent
 $root = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString("N"))

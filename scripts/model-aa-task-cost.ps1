@@ -17,7 +17,8 @@ function Get-AATaskCostData {
     }
     try {
         $text = Get-PageJsonPayload $fetch.content
-        $versions = @([regex]::Matches($text, 'Artificial Analysis Intelligence Index v\d+\.\d+\.\d+\b').Value | Sort-Object -Unique)
+        $versionPattern = 'Artificial Analysis Intelligence Index v\d+\.\d+(?:\.\d+)?\b(?!\.\d)'
+        $versions = @([regex]::Matches($text, $versionPattern) | ForEach-Object Value | Sort-Object -Unique)
         $tables = [regex]::Matches($text, '"initialModels"\s*:\s*\[')
         if ($versions.Count -ne 1 -or $tables.Count -ne 1) { throw "Expected one versioned AA Intelligence Index chart." }
         $table = $tables[0]
