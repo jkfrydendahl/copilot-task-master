@@ -131,13 +131,15 @@ try {
     Assert-True ($brief.pages -eq 1) "The Model recommendation brief did not fit on one PDF page"
     $previousRow = -1
     foreach ($profile in $beforeProfiles) {
-        $row = $brief.text.IndexOf("$($profile.label) $($profile.description)", [StringComparison]::Ordinal)
+        $briefDescription = $profile.PSObject.Properties["briefDescription"]
+        $description = if ($null -eq $briefDescription) { $profile.description } else { $briefDescription.Value }
+        $row = $brief.text.IndexOf("$($profile.label) $description", [StringComparison]::Ordinal)
         Assert-True ($row -gt $previousRow) "The PDF did not show the label and description for '$($profile.key)' in catalog order"
         $previousRow = $row
     }
     Assert-True ($brief.links -contains $automationBenchUrl -and $brief.links -notcontains $componentFetchUrl) `
         "The PDF cited a bulk-fetch model page instead of the public AutomationBench-AA benchmark"
-    Assert-True ($brief.text.Contains("$($beforeOrch.label) $($beforeOrch.description) beta AutomationBench-AA")) `
+    Assert-True ($brief.text.Contains("$($beforeOrch.label) $($beforeOrch.briefDescription) beta AutomationBench-AA")) `
         "The PDF did not cite the deciding benchmark for the actual Orchestrator pick"
     Assert-True ($brief.text.Contains("$($beforeDeep.label) $($beforeDeep.description) No recommendation -")) `
         "The PDF replaced an ineligible default with a benchmark leader"
@@ -235,7 +237,7 @@ try {
         "A narrow miss with a large task-cost premium did not show both options without a winner"
     $closeBrief = Read-FixtureRecommendationBrief $closeInputPath
     Assert-True ($closeBrief.pages -eq 1 -and $closeBrief.text -notmatch 'Launcher fallback' -and
-        $closeBrief.text.Contains("$($beforeOrch.label) $($beforeOrch.description) gamma AutomationBench-AA") -and
+        $closeBrief.text.Contains("$($beforeOrch.label) $($beforeOrch.briefDescription) gamma AutomationBench-AA") -and
         $closeBrief.links -contains $automationBenchUrl) "The close call did not show the eligible launcher model ID and its benchmark without a fallback label"
     Assert-True ($closeBrief.text.Contains("$($beforeDeep.label) $($beforeDeep.description) gamma LiveBench Reasoning AA Intelligence Index") -and
         $closeBrief.links -contains $liveBenchUrl -and $closeBrief.links -contains $indexUrl -and $closeBrief.links -notcontains $indexFetchUrl) `
@@ -429,10 +431,10 @@ try {
     $development = $profiles | Where-Object key -eq "default-development"
     Assert-True ($restrictedBrief.text.Contains("$($quickProfile.label) $($quickProfile.description) beta - $($development.label)")) `
         "The PDF did not show the eligible launcher model ID with a dash when no benchmark was comparable"
-    Assert-True ($restrictedBrief.text.Contains("$($orchProfile.label) $($orchProfile.description) No recommendation -")) `
+    Assert-True ($restrictedBrief.text.Contains("$($orchProfile.label) $($orchProfile.briefDescription) No recommendation -")) `
         "The PDF promoted a trial or a launcher default outside the allowed effort range"
 
-    $orchProfile.description = ('An oversized description for testing the one-page PDF limit. ' * 100)
+    $orchProfile.briefDescription = ('An oversized description for testing the one-page PDF limit. ' * 100)
     Write-ModelJsonAtomic $profilesPath $profiles
     $overflowInput = Join-Path $root "overflow-brief-input.json"
     $overflowPdf = Join-Path $root "overflow-brief.pdf"
