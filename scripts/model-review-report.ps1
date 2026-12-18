@@ -112,8 +112,9 @@ function Get-ModelRecommendationBrief {
                 }
             })
         }
+        $description = if (Test-ObjectMember $profile "briefDescription") { $profile.briefDescription } else { $profile.description }
         @{
-            label=$profile.label;description=$profile.description;model=$model;sources=$citations
+            label=$profile.label;description=$description;model=$model;sources=$citations
         }
     })
     $sharedSources = @(
