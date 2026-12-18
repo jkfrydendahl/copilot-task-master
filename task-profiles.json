@@ -31,8 +31,8 @@
     "label": "Agentic implementation",
     "description": "Multi-file implementation, edit/test loops, repo exploration, coordinated layered changes.",
     "hint": "Describe the feature or change and any approved plan; execution follows the active delivery stage.",
-    "model": "gpt-6.3-astra",
-    "effort": "max",
+    "model": "gemini-4-neon",
+    "effort": "xhigh",
     "context": "default"
   },
   {
